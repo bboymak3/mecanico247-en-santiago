@@ -92,21 +92,7 @@ function initNavbar() {
 async function initHome() {
   if (!$('#featuredGrid')) return;
 
-  // Load categories into search dropdown
-  try {
-    const cats = await apiFetch('/api/categories');
-    const selectCat = $('#searchCategoria');
-    if (selectCat && cats.categories) {
-      cats.categories.forEach((c) => {
-        const opt = document.createElement('option');
-        opt.value = c.slug;
-        opt.textContent = c.name + (c.business_count ? ` (${c.business_count})` : '');
-        selectCat.appendChild(opt);
-      });
-    }
-  } catch (e) { /* silent */ }
-
-  // Populate comunas
+  // Populate comunas dropdown (estático)
   const selectComuna = $('#searchComuna');
   if (selectComuna) {
     const comunas = [
@@ -126,29 +112,41 @@ async function initHome() {
     });
   }
 
-  // Cargar negocios destacados
+  // Cargar todos los datos agregados en una sola llamada
   try {
-    const data = await apiFetch('/api/businesses?featured=1&limit=8');
-    renderBusinessCards('#featuredGrid', data.businesses || []);
+    const data = await apiFetch('/api/home-data');
+
+    // Categorías: dropdown + grid + stat
+    const cats = data.categories || [];
+    const selectCat = $('#searchCategoria');
+    if (selectCat) {
+      cats.forEach((c) => {
+        const opt = document.createElement('option');
+        opt.value = c.slug;
+        opt.textContent = c.name + (c.business_count ? ` (${c.business_count})` : '');
+        selectCat.appendChild(opt);
+      });
+    }
+    renderCategories('#categoriesGrid', cats);
+
+    // Negocios destacados
+    renderBusinessCards('#featuredGrid', data.featured_businesses || []);
+
+    // Productos destacados
+    renderProductCards('#featuredProductsGrid', data.featured_products || []);
+
+    // Stats
+    const stats = data.stats || {};
     const statBiz = $('#statBusinesses');
-    if (statBiz) statBiz.textContent = data.total || (data.businesses || []).length;
-  } catch (e) {
-    $('#featuredGrid').innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><h3>No se pudieron cargar los negocios</h3><p>Intenta más tarde.</p></div>';
-  }
-
-  // Cargar categorías
-  try {
-    const data = await apiFetch('/api/categories');
-    renderCategories('#categoriesGrid', data.categories || []);
+    if (statBiz) statBiz.textContent = stats.total_businesses || (data.featured_businesses || []).length;
     const statCat = $('#statCategories');
-    if (statCat) statCat.textContent = (data.categories || []).length;
-  } catch (e) { /* silent */ }
-
-  // Cargar productos destacados
-  try {
-    const data = await apiFetch('/api/products?featured=1&limit=8');
-    renderProductCards('#featuredProductsGrid', data.products || []);
+    if (statCat) statCat.textContent = stats.total_categories || cats.length;
+    const statCom = $('#statComunas');
+    if (statCom) statCom.textContent = '52';
   } catch (e) {
+    console.error('home-data error:', e);
+    $('#featuredGrid').innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><h3>No se pudieron cargar los datos</h3><p>Intenta más tarde.</p></div>';
+    $('#categoriesGrid').innerHTML = '<div class="empty-state"><i class="fas fa-th-large"></i><h3>Sin categorías</h3></div>';
     $('#featuredProductsGrid').innerHTML = '<div class="empty-state"><i class="fas fa-box-open"></i><h3>Pronto tendrá productos</h3></div>';
   }
 }
