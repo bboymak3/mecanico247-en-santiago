@@ -5,6 +5,21 @@
    → servicios → info contacto → productos → similares */
 
 function getQueryParam(name) { return new URLSearchParams(window.location.search).get(name); }
+function getSlug() {
+  // 1) Query param ?slug=X (formato antiguo /X)
+  const fromQuery = getQueryParam('slug');
+  if (fromQuery) return fromQuery;
+  // 2) Extraer del path (formato limpio /gruas-en-santiago)
+  const path = window.location.pathname;
+  const segments = path.split('/').filter(Boolean);
+  // Si el path tiene 1 segmento y no es una ruta conocida, es un slug
+  if (segments.length === 1) {
+    const slug = segments[0];
+    const reserved = ['search','marketplace','login','admin','business','api','css','js','images','manifest.json','favicon.svg','favicon.png'];
+    if (!reserved.includes(slug)) return slug;
+  }
+  return null;
+}
 function escapeHtml(s) { if (s === null || s === undefined) return ''; return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c])); }
 function formatPrice(p) { if (!p) return ''; const n = typeof p === 'number' ? p : parseInt(p, 10); return isNaN(n) ? p : '$' + n.toLocaleString('es-CL'); }
 function normalizeWa(wa) {
@@ -17,7 +32,7 @@ function normalizeWa(wa) {
 }
 
 async function initBusiness() {
-  const slug = getQueryParam('slug');
+  const slug = getSlug();
   if (!slug) { window.location.href = '/search'; return; }
 
   try {
@@ -192,12 +207,12 @@ async function initBusiness() {
                   <div class="business-card-img" style="${s.logo ? `background-image:url('/api/serve?key=${encodeURIComponent(s.logo)}')` : ''}"></div>
                   <div class="business-card-body">
                     <div class="business-card-category">${escapeHtml(s.categoria_nombre || s.categoria_slug || '')}</div>
-                    <a href="/business?slug=${encodeURIComponent(s.slug)}" class="business-card-title">${escapeHtml(s.name)}</a>
+                    <a href="/${encodeURIComponent(s.slug)}" class="business-card-title">${escapeHtml(s.name)}</a>
                     <p class="business-card-desc">${escapeHtml(s.short_description || s.description || '')}</p>
                     <div class="business-card-meta">
                       ${s.comuna ? `<span><i class="fas fa-map-marker-alt"></i> ${escapeHtml(s.comuna)}</span>` : ''}
                     </div>
-                    <a href="/business?slug=${encodeURIComponent(s.slug)}" class="btn-secondary" style="margin-top:8px;"><i class="fas fa-eye"></i> Ver ficha</a>
+                    <a href="/${encodeURIComponent(s.slug)}" class="btn-secondary" style="margin-top:8px;"><i class="fas fa-eye"></i> Ver ficha</a>
                   </div>
                 </article>
               `).join('')}
