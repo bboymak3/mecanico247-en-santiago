@@ -1,5 +1,16 @@
-{
-  "name": "mecanico247-en-santiago",
-  "compatibility_date": "2026-12-01",
-  "pages_build_output_dir": "."
-}
+name = "mecanico247"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "generico_db"
+database_id = "38dd85ba-03dc-4937-af19-4d1c41a18f27"
+
+[[r2_buckets]]
+binding = "IMAGES_BUCKET"
+bucket_name = "ensan-meca-images"
+
+[vars]
+JWT_SECRET = "mecanico247_jwt_secret_2026_enSantiago"
+SITE_NAME = "Mecanico247 En Santiago"
