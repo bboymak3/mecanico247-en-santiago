@@ -1,0 +1,264 @@
+/* admin.js — Panel de administración Mecánico247 */
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => document.querySelectorAll(s);
+
+function getToken() { return localStorage.getItem('mecanico247_token'); }
+function authHeaders() {
+  return { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (getToken() || '') };
+}
+function showErr(msg) { const el = $('#adminError'); el.textContent = msg; el.classList.remove('hidden'); setTimeout(() => el.classList.add('hidden'), 5000); }
+function showOk(msg) { const el = $('#adminSuccess'); el.textContent = msg; el.classList.remove('hidden'); setTimeout(() => el.classList.add('hidden'), 3000); }
+
+// ─── Auth check ─────────────────────────────────────────────
+async function checkAuth() {
+  const token = getToken();
+  if (!token) { window.location.href = '/login.html'; return false; }
+  try {
+    const res = await fetch('/api/auth/me', { headers: authHeaders() });
+    const data = await res.json();
+    if (!data.authenticated) { window.location.href = '/login.html'; return false; }
+    return true;
+  } catch (e) { window.location.href = '/login.html'; return false; }
+}
+
+// ─── Tabs ───────────────────────────────────────────────────
+$$('.admin-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    $$('.admin-tab').forEach(t => t.classList.remove('active'));
+    $$('.admin-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    $('#panel-' + tab.dataset.tab).classList.add('active');
+  });
+});
+
+// ─── Logout ─────────────────────────────────────────────────
+$('#navLogout').addEventListener('click', () => {
+  localStorage.removeItem('mecanico247_token');
+  window.location.href = '/login.html';
+});
+
+// ─── Cargar categorías ──────────────────────────────────────
+let categoriesCache = [];
+async function loadCategories() {
+  try {
+    const res = await fetch('/api/categories');
+    const data = await res.json();
+    categoriesCache = data.categories || [];
+    // Populate selects
+    const bizCat = $('#bizCategoria');
+    if (bizCat) {
+      bizCat.innerHTML = '<option value="">Selecciona categoría</option>' +
+        categoriesCache.map(c => `<option value="${c.slug}">${c.name}</option>`).join('');
+    }
+    // Render category table
+    const tbody = $('#categoryTableBody');
+    if (tbody) {
+      tbody.innerHTML = categoriesCache.map(c => `
+        <tr>
+          <td><i class="fas ${c.icon}"></i> ${c.name}</td>
+          <td><code>${c.slug}</code></td>
+          <td><code>${c.icon}</code></td>
+          <td>${c.sort_order}</td>
+          <td>${c.business_count || 0}</td>
+        </tr>
+      `).join('');
+    }
+  } catch (e) { showErr('Error cargando categorías: ' + e.message); }
+}
+
+// ─── Cargar negocios ────────────────────────────────────────
+async function loadBusinesses() {
+  const tbody = $('#businessTableBody');
+  if (!tbody) return;
+  try {
+    const res = await fetch('/api/businesses?status=approved,pending,rejected&limit=100', { headers: authHeaders() });
+    const data = await res.json();
+    const biz = data.businesses || [];
+    if (!biz.length) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--gray-500);">Aún no hay negocios. Crea el primero.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = biz.map(b => `
+      <tr>
+        <td><strong>${b.name}</strong><br><small style="color:var(--gray-500);">/${b.slug}</small></td>
+        <td>${b.categoria_nombre || b.categoria_slug || '—'}</td>
+        <td>${b.comuna || '—'}</td>
+        <td>${b.phone || '—'}</td>
+        <td><span class="status-badge status-${b.status}">${b.status}</span></td>
+        <td>${b.featured ? '<span class="status-badge status-featured">Sí</span>' : '—'}</td>
+        <td>
+          <button class="btn-secondary" onclick="editBusiness('${b.slug}')" style="padding:6px 10px;font-size:0.8rem;"><i class="fas fa-edit"></i></button>
+          <button class="btn-outline" onclick="deleteBusiness('${b.slug}')" style="padding:6px 10px;font-size:0.8rem;border-color:var(--red);color:var(--red);"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>
+    `).join('');
+
+    // Populate product business select
+    const prodBiz = $('#prodBusiness');
+    if (prodBiz) {
+      prodBiz.innerHTML = '<option value="">Selecciona taller</option>' +
+        biz.map(b => `<option value="${b.id}">${b.name}</option>`).join('');
+    }
+  } catch (e) { showErr('Error cargando negocios: ' + e.message); }
+}
+
+// ─── Cargar productos ───────────────────────────────────────
+async function loadProducts() {
+  const tbody = $('#productTableBody');
+  if (!tbody) return;
+  try {
+    const res = await fetch('/api/products?limit=100');
+    const data = await res.json();
+    const prods = data.products || [];
+    if (!prods.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:30px;color:var(--gray-500);">Aún no hay productos. Crea el primero.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = prods.map(p => `
+      <tr>
+        <td><strong>${p.name}</strong></td>
+        <td>${p.business_name || '—'}</td>
+        <td>${p.category || '—'}</td>
+        <td>${p.price ? '$' + Number(p.price).toLocaleString('es-CL') : '—'}</td>
+        <td>${p.featured ? '<span class="status-badge status-featured">Sí</span>' : '—'}</td>
+        <td>
+          <button class="btn-outline" onclick="deleteProduct(${p.id})" style="padding:6px 10px;font-size:0.8rem;border-color:var(--red);color:var(--red);"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>
+    `).join('');
+  } catch (e) { showErr('Error cargando productos: ' + e.message); }
+}
+
+// ─── Business modal ─────────────────────────────────────────
+function openBizModal() {
+  $('#businessModalTitle').textContent = 'Nuevo taller';
+  $('#businessForm').reset();
+  $('#bizId').value = '';
+  $('#businessModal').style.display = 'flex';
+}
+function closeBizModal() { $('#businessModal').style.display = 'none'; }
+window.closeBizModal = closeBizModal;
+window.openBizModal = openBizModal;
+
+async function editBusiness(slug) {
+  try {
+    const res = await fetch('/api/businesses/' + slug, { headers: authHeaders() });
+    const b = await res.json();
+    $('#businessModalTitle').textContent = 'Editar: ' + b.name;
+    $('#bizId').value = b.id;
+    $('#bizName').value = b.name || '';
+    $('#bizCategoria').value = b.categoria_slug || '';
+    $('#bizShortDesc').value = b.short_description || '';
+    $('#bizDesc').value = b.description || '';
+    $('#bizPhone').value = b.phone || '';
+    $('#bizWhatsapp').value = b.whatsapp || '';
+    $('#bizEmail').value = b.email || '';
+    $('#bizWebsite').value = b.website || '';
+    $('#bizAddress').value = b.address || '';
+    $('#bizComuna').value = b.comuna || '';
+    $('#bizLogo').value = b.logo || '';
+    $('#bizStatus').value = b.status || 'pending';
+    $('#bizFeatured').checked = !!b.featured;
+    $('#businessModal').style.display = 'flex';
+  } catch (e) { showErr('Error: ' + e.message); }
+}
+window.editBusiness = editBusiness;
+
+async function deleteBusiness(slug) {
+  if (!confirm('¿Eliminar este taller? Esta acción no se puede deshacer.')) return;
+  try {
+    const res = await fetch('/api/businesses/' + slug, { method: 'DELETE', headers: authHeaders() });
+    if (!res.ok) throw new Error('Error al eliminar');
+    showOk('Taller eliminado');
+    loadBusinesses();
+  } catch (e) { showErr(e.message); }
+}
+window.deleteBusiness = deleteBusiness;
+
+$('#btnNewBusiness').addEventListener('click', openBizModal);
+
+$('#businessForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const id = $('#bizId').value;
+  const body = {
+    name: $('#bizName').value,
+    categoria_slug: $('#bizCategoria').value,
+    short_description: $('#bizShortDesc').value,
+    description: $('#bizDesc').value,
+    phone: $('#bizPhone').value,
+    whatsapp: $('#bizWhatsapp').value,
+    email: $('#bizEmail').value,
+    website: $('#bizWebsite').value,
+    address: $('#bizAddress').value,
+    comuna: $('#bizComuna').value,
+    logo: $('#bizLogo').value,
+    status: $('#bizStatus').value,
+    featured: $('#bizFeatured').checked,
+  };
+  try {
+    if (id) {
+      // Update
+      const res = await fetch('/api/businesses/' + body.slug || id, {
+        method: 'PUT', headers: authHeaders(), body: JSON.stringify(body),
+      });
+      if (!res.ok) { const d = await res.json(); throw new Error(d.error); }
+      showOk('Taller actualizado');
+    } else {
+      // Create — POST requires slug in URL or use index endpoint
+      const res = await fetch('/api/businesses', {
+        method: 'POST', headers: authHeaders(), body: JSON.stringify(body),
+      });
+      if (!res.ok) { const d = await res.json(); throw new Error(d.error); }
+      showOk('Taller creado');
+    }
+    closeBizModal();
+    loadBusinesses();
+  } catch (e) { showErr(e.message); }
+});
+
+// ─── Product modal ──────────────────────────────────────────
+function openProdModal() { $('#productForm').reset(); $('#productModal').style.display = 'flex'; }
+function closeProdModal() { $('#productModal').style.display = 'none'; }
+window.closeProdModal = closeProdModal;
+window.openProdModal = openProdModal;
+$('#btnNewProduct').addEventListener('click', openProdModal);
+
+$('#productForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const body = {
+    business_id: $('#prodBusiness').value,
+    name: $('#prodName').value,
+    description: $('#prodDesc').value,
+    price: $('#prodPrice').value,
+    category: $('#prodCategory').value,
+    image: $('#prodImage').value,
+    featured: $('#prodFeatured').checked,
+  };
+  try {
+    const res = await fetch('/api/products', { method: 'POST', headers: authHeaders(), body: JSON.stringify(body) });
+    if (!res.ok) { const d = await res.json(); throw new Error(d.error); }
+    showOk('Producto creado');
+    closeProdModal();
+    loadProducts();
+  } catch (e) { showErr(e.message); }
+});
+
+async function deleteProduct(id) {
+  if (!confirm('¿Eliminar este producto?')) return;
+  try {
+    const res = await fetch('/api/products/' + id, { method: 'DELETE', headers: authHeaders() });
+    if (!res.ok) throw new Error('Error al eliminar');
+    showOk('Producto eliminado');
+    loadProducts();
+  } catch (e) { showErr(e.message); }
+}
+window.deleteProduct = deleteProduct;
+
+// ─── Init ───────────────────────────────────────────────────
+(async () => {
+  const ok = await checkAuth();
+  if (!ok) return;
+  await loadCategories();
+  await loadBusinesses();
+  await loadProducts();
+})();

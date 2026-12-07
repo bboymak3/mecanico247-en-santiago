@@ -1,0 +1,12 @@
+{
+  "name": "Mecánico247 En Santiago",
+  "short_name": "Mecánico247",
+  "description": "Directorio de talleres mecánicos en Santiago",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#dc2626",
+  "icons": [
+    { "src": "/images/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

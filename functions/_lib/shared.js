@@ -1,0 +1,203 @@
+// functions/_lib/shared.js — utilidades compartidas
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+};
+
+export const cors = corsHeaders;
+
+export function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+  });
+}
+
+export function error(message, status = 400) {
+  return json({ error: message }, status);
+}
+
+export async function sha256(message) {
+  const msgBuffer = new TextEncoder().encode(message);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function base64url(data) {
+  const str = typeof data === 'string' ? data : JSON.stringify(data);
+  return btoa(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function base64urlDecode(str) {
+  let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
+  const pad = base64.length % 4;
+  if (pad) base64 += '='.repeat(4 - pad);
+  return JSON.parse(atob(base64));
+}
+
+export async function createJWT(payload, secret) {
+  const header = { alg: 'HS256', typ: 'JWT' };
+  const headerB64 = base64url(header);
+  const payloadB64 = base64url(payload);
+  const data = `${headerB64}.${payloadB64}`;
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const signature = await crypto.subtle.sign('HMAC', key, encoder.encode(data));
+  const signatureB64 = base64url(String.fromCharCode(...new Uint8Array(signature)));
+  return `${data}.${signatureB64}`;
+}
+
+export async function verifyJWT(token, secret) {
+  if (!token) return null;
+  const parts = token.split('.');
+  if (parts.length !== 3) return null;
+  const [headerB64, payloadB64, signatureB64] = parts;
+  const data = `${headerB64}.${payloadB64}`;
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify']);
+  let sigBase64 = signatureB64.replace(/-/g, '+').replace(/_/g, '/');
+  const sigPad = sigBase64.length % 4;
+  if (sigPad) sigBase64 += '='.repeat(4 - sigPad);
+  const sigBytes = Uint8Array.from(atob(sigBase64), (c) => c.charCodeAt(0));
+  const isValid = await crypto.subtle.verify('HMAC', key, sigBytes, encoder.encode(data));
+  if (!isValid) return null;
+  const payload = base64urlDecode(payloadB64);
+  if (payload.exp && payload.exp < Math.floor(Date.now() / 1000)) return null;
+  return payload;
+}
+
+export function getAuthFromRequest(request) {
+  const auth = request.headers.get('Authorization') || '';
+  const match = auth.match(/^Bearer\s+(.+)$/);
+  return match ? match[1] : null;
+}
+
+export async function requireAuth(request, env) {
+  const token = getAuthFromRequest(request);
+  if (!token) return null;
+  const secret = env.JWT_SECRET || 'mecanico247_default_secret_2026';
+  return await verifyJWT(token, secret);
+}
+
+export function slugify(text) {
+  return String(text || '')
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .substring(0, 80);
+}
+
+export async function ensureSchema(env) {
+  const stmts = [
+    `CREATE TABLE IF NOT EXISTS EnsanMeca_users (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      email TEXT UNIQUE NOT NULL,
+      password_hash TEXT NOT NULL,
+      name TEXT,
+      role TEXT DEFAULT 'admin',
+      created_at TEXT DEFAULT (datetime('now')),
+      updated_at TEXT DEFAULT (datetime('now'))
+    )`,
+    `CREATE TABLE IF NOT EXISTS EnsanMeca_categories (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      slug TEXT UNIQUE NOT NULL,
+      icon TEXT DEFAULT 'fa-wrench',
+      description TEXT,
+      sort_order INTEGER DEFAULT 0,
+      is_active INTEGER DEFAULT 1,
+      created_at TEXT DEFAULT (datetime('now'))
+    )`,
+    `CREATE TABLE IF NOT EXISTS EnsanMeca_businesses (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER,
+      name TEXT NOT NULL,
+      slug TEXT UNIQUE NOT NULL,
+      description TEXT,
+      short_description TEXT,
+      categoria_slug TEXT,
+      categoria_id INTEGER,
+      phone TEXT,
+      whatsapp TEXT,
+      email TEXT,
+      website TEXT,
+      address TEXT,
+      comuna TEXT,
+      ciudad TEXT DEFAULT 'Santiago',
+      region TEXT DEFAULT 'Región Metropolitana',
+      logo TEXT,
+      banner TEXT,
+      services TEXT,
+      hours TEXT,
+      status TEXT DEFAULT 'pending',
+      featured INTEGER DEFAULT 0,
+      views INTEGER DEFAULT 0,
+      expires_at TEXT,
+      created_at TEXT DEFAULT (datetime('now')),
+      updated_at TEXT DEFAULT (datetime('now'))
+    )`,
+    `CREATE TABLE IF NOT EXISTS EnsanMeca_products (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      business_id INTEGER NOT NULL,
+      name TEXT NOT NULL,
+      slug TEXT,
+      description TEXT,
+      price INTEGER,
+      currency TEXT DEFAULT 'CLP',
+      category TEXT,
+      image TEXT,
+      stock INTEGER DEFAULT 1,
+      status TEXT DEFAULT 'active',
+      featured INTEGER DEFAULT 0,
+      views INTEGER DEFAULT 0,
+      created_at TEXT DEFAULT (datetime('now')),
+      updated_at TEXT DEFAULT (datetime('now'))
+    )`,
+    `CREATE TABLE IF NOT EXISTS EnsanMeca_images (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      business_id INTEGER,
+      product_id INTEGER,
+      r2_key TEXT NOT NULL,
+      alt TEXT,
+      sort_order INTEGER DEFAULT 0,
+      created_at TEXT DEFAULT (datetime('now'))
+    )`,
+    `CREATE TABLE IF NOT EXISTS EnsanMeca_settings (
+      key TEXT PRIMARY KEY,
+      value TEXT,
+      updated_at TEXT DEFAULT (datetime('now'))
+    )`,
+  ];
+  for (const sql of stmts) {
+    try { await env.DB.prepare(sql).run(); } catch (e) { /* already exists */ }
+  }
+
+  // Seed categories if empty
+  const row = await env.DB.prepare('SELECT COUNT(*) as count FROM EnsanMeca_categories').first();
+  if (!row || !row.count) {
+    const cats = [
+      ['Mecánico a Domicilio', 'mecanico-domicilio', 'fa-house-user', 1],
+      ['Electromecánico', 'electromecanico', 'fa-bolt', 2],
+      ['Taller Mecánico', 'taller-mecanico', 'fa-tools', 3],
+      ['Grúas 24/7', 'gruas', 'fa-truck-pickup', 4],
+      ['Autolavado y Detailing', 'autolavado', 'fa-car-side', 5],
+      ['Tapizado de Volantes', 'tapizado-volantes', 'fa-hands', 6],
+      ['Scanner y Diagnóstico', 'scanner-diagnostico', 'fa-laptop-medical', 7],
+      ['Frenos y Suspensión', 'frenos-suspension', 'fa-disc-drive', 8],
+      ['Cambio de Aceite', 'cambio-aceite', 'fa-oil-can', 9],
+      ['Distribución y Embrague', 'distribucion-embrague', 'fa-cogs', 10],
+      ['Aire Acondicionado', 'aire-acondicionado', 'fa-snowflake', 11],
+      ['Car Audio y Alarmas', 'car-audio-alarmas', 'fa-volume-up', 12],
+      ['Neumáticos y Alineación', 'neumaticos-alineacion', 'fa-circle-notch', 13],
+      ['Mecánico Chino', 'mecanico-chino', 'fa-car', 14],
+      ['Camionetas y 4x4', 'camionetas-4x4', 'fa-truck-monster', 15],
+      ['Repuestos y Accesorios', 'repuestos-accesorios', 'fa-shopping-bag', 16],
+    ];
+    for (const [name, slug, icon, sort] of cats) {
+      await env.DB.prepare('INSERT OR IGNORE INTO EnsanMeca_categories (name, slug, icon, sort_order) VALUES (?, ?, ?, ?)').bind(name, slug, icon, sort).run();
+    }
+  }
+}

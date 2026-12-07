@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Productos — Mecánico247 En Santiago</title>
+<meta name="description" content="Marketplace de repuestos, accesorios y productos automotrices de los talleres en Santiago.">
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<meta name="theme-color" content="#dc2626">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="/css/styles.css?v=1">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-logo"><i class="fas fa-wrench"></i><span>Mecánico<span class="logo-accent">247</span></span><small>En Santiago</small></a>
+    <ul class="nav-menu">
+      <li><a href="/" class="nav-link">Inicio</a></li>
+      <li><a href="/search.html" class="nav-link">Talleres</a></li>
+      <li><a href="/marketplace.html" class="nav-link">Productos</a></li>
+      <li><a href="/login.html" class="nav-link nav-btn">Acceso</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="search-wrap">
+  <h1 style="margin-bottom:24px;">Productos Automotrices</h1>
+  <div class="grid grid-products" id="productsGrid">
+    <div class="loading">Cargando productos...</div>
+  </div>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+function escapeHtml(s) { if(!s) return ''; return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c])); }
+function formatPrice(p) { if (!p) return ''; const n = typeof p === 'number' ? p : parseInt(p, 10); return isNaN(n) ? p : '$' + n.toLocaleString('es-CL'); }
+
+async function loadProducts() {
+  try {
+    const res = await fetch('/api/products?limit=100');
+    const data = await res.json();
+    const prods = data.products || [];
+    if (!prods.length) {
+      $('#productsGrid').innerHTML = '<div class="empty-state"><i class="fas fa-box-open"></i><h3>Pronto tendrá productos</h3><p>Los talleres están cargando su catálogo.</p></div>';
+      return;
+    }
+    $('#productsGrid').innerHTML = prods.map(p => `
+      <article class="product-card">
+        <div class="product-card-img" style="${p.image ? `background-image:url('/api/serve?key=${encodeURIComponent(p.image)}')` : ''}"></div>
+        <div class="product-card-body">
+          <div class="product-card-title">${escapeHtml(p.name)}</div>
+          ${p.business_name ? `<div class="product-card-business">${escapeHtml(p.business_name)}</div>` : ''}
+          ${p.description ? `<div style="font-size:0.8rem;color:var(--gray-500);margin-bottom:6px;">${escapeHtml(p.description)}</div>` : ''}
+          ${p.price ? `<div class="product-card-price">${formatPrice(p.price)}</div>` : ''}
+        </div>
+      </article>
+    `).join('');
+  } catch (e) {
+    $('#productsGrid').innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><h3>Error</h3><p>${e.message}</p></div>`;
+  }
+}
+
+document.addEventListener('DOMContentLoaded', loadProducts);
+</script>
+</body>
+</html>

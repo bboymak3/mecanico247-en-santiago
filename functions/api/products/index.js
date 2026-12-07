@@ -1,0 +1,88 @@
+// functions/api/products/index.js — Listar y crear productos
+import { cors, json, error, requireAuth, ensureSchema, slugify } from '../../_lib/shared.js';
+
+export async function onRequestOptions() {
+  return new Response(null, { headers: cors });
+}
+
+// ─── GET ─────────────────────────────────────────────────────
+export async function onRequestGet(context) {
+  const { request, env } = context;
+  try {
+    await ensureSchema(env);
+    const url = new URL(request.url);
+    const p = url.searchParams;
+
+    const conditions = ['p.status = ?'];
+    const bindings = ['active'];
+
+    if (p.get('featured')) { conditions.push('p.featured = 1'); }
+    if (p.get('business_id')) { conditions.push('p.business_id = ?'); bindings.push(parseInt(p.get('business_id'), 10)); }
+    if (p.get('category')) { conditions.push('p.category = ?'); bindings.push(p.get('category')); }
+    if (p.get('search')) {
+      conditions.push('(p.name LIKE ? OR p.description LIKE ?)');
+      const q = '%' + p.get('search') + '%';
+      bindings.push(q, q);
+    }
+
+    const page = parseInt(p.get('page') || '1', 10);
+    const limit = Math.min(parseInt(p.get('limit') || '12', 10), 100);
+    const offset = (page - 1) * limit;
+
+    const where = conditions.join(' AND ');
+    const rows = await env.DB.prepare(`
+      SELECT p.id, p.name, p.slug, p.description, p.price, p.image, p.category, p.featured,
+             b.name as business_name, b.slug as business_slug
+      FROM EnsanMeca_products p
+      LEFT JOIN EnsanMeca_businesses b ON p.business_id = b.id
+      WHERE ${where}
+      ORDER BY p.featured DESC, p.created_at DESC
+      LIMIT ? OFFSET ?
+    `).bind(...bindings, limit, offset).all();
+
+    const countRow = await env.DB.prepare(`SELECT COUNT(*) as total FROM EnsanMeca_products p WHERE ${where}`).bind(...bindings).first();
+
+    return json({
+      products: rows.results || [],
+      total: (countRow && countRow.total) || 0,
+      page, limit,
+    });
+  } catch (e) {
+    return error('Error: ' + e.message, 500);
+  }
+}
+
+// ─── POST ────────────────────────────────────────────────────
+export async function onRequestPost(context) {
+  const { request, env } = context;
+  try {
+    await ensureSchema(env);
+    const payload = await requireAuth(request, env);
+    if (!payload) return error('No autorizado', 401);
+
+    const body = await request.json();
+    if (!body.name) return error('Nombre es requerido');
+    if (!body.business_id) return error('business_id es requerido');
+
+    const slug = slugify(body.name) + '-' + Math.random().toString(36).slice(2, 6);
+    const result = await env.DB.prepare(`
+      INSERT INTO EnsanMeca_products (business_id, name, slug, description, price, category, image, stock, status, featured)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).bind(
+      parseInt(body.business_id, 10),
+      body.name,
+      slug,
+      body.description || null,
+      body.price ? parseInt(body.price, 10) : null,
+      body.category || null,
+      body.image || null,
+      body.stock ? parseInt(body.stock, 10) : 1,
+      body.status || 'active',
+      body.featured ? 1 : 0
+    ).run();
+
+    return json({ success: true, id: result.meta.last_row_id, slug });
+  } catch (e) {
+    return error('Error: ' + e.message, 500);
+  }
+}

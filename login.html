@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acceso Negocios — Mecánico247 En Santiago</title>
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<meta name="theme-color" content="#dc2626">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="/css/styles.css?v=1">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-logo"><i class="fas fa-wrench"></i><span>Mecánico<span class="logo-accent">247</span></span><small>En Santiago</small></a>
+  </div>
+</nav>
+
+<div class="auth-wrap">
+  <h1>Acceso Negocios</h1>
+  <p>Ingresa con tu cuenta admin para gestionar tu taller y productos.</p>
+
+  <div id="setupMsg" class="form-success hidden"></div>
+  <div id="errorMsg" class="form-error hidden"></div>
+
+  <form id="loginForm">
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required autocomplete="email">
+    </div>
+    <div class="form-group">
+      <label for="password">Contraseña</label>
+      <input type="password" id="password" name="password" required autocomplete="current-password">
+    </div>
+    <button type="submit" class="btn-primary btn-block btn-large"><i class="fas fa-sign-in-alt"></i> Ingresar</button>
+  </form>
+
+  <p class="mt-24 text-center" style="font-size:0.85rem; color: var(--gray-500);">
+    ¿Aún no tienes cuenta? <a href="#" id="showSetup"><i class="fas fa-plus-circle"></i> Crear usuario admin</a>
+  </p>
+
+  <form id="setupForm" class="hidden mt-24">
+    <h2 style="font-size:1.1rem; margin-bottom:12px;">Crear usuario admin</h2>
+    <div class="form-group">
+      <label for="setupName">Nombre</label>
+      <input type="text" id="setupName" name="name">
+    </div>
+    <div class="form-group">
+      <label for="setupEmail">Email</label>
+      <input type="email" id="setupEmail" name="email" required>
+    </div>
+    <div class="form-group">
+      <label for="setupPassword">Contraseña (mín 6 caracteres)</label>
+      <input type="password" id="setupPassword" name="password" required minlength="6">
+    </div>
+    <button type="submit" class="btn-secondary btn-block"><i class="fas fa-user-plus"></i> Crear cuenta</button>
+    <p style="margin-top:8px; font-size:0.8rem; color: var(--gray-500);">
+      Solo se permite 1 usuario admin. Si ya existe, no se podrá crear otro.
+    </p>
+  </form>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => document.querySelectorAll(s);
+
+function showError(msg) {
+  const el = $('#errorMsg');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+}
+function hideError() { $('#errorMsg').classList.add('hidden'); }
+function showSetupMsg(msg) {
+  const el = $('#setupMsg');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+}
+
+// Toggle setup form
+$('#showSetup').addEventListener('click', (e) => {
+  e.preventDefault();
+  $('#setupForm').classList.toggle('hidden');
+});
+
+// Login
+$('#loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  hideError();
+  const email = $('#email').value.trim().toLowerCase();
+  const password = $('#password').value;
+  try {
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Error');
+    localStorage.setItem('mecanico247_token', data.token);
+    window.location.href = '/admin.html';
+  } catch (err) {
+    showError(err.message);
+  }
+});
+
+// Setup
+$('#setupForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  hideError();
+  const name = $('#setupName').value.trim();
+  const email = $('#setupEmail').value.trim().toLowerCase();
+  const password = $('#setupPassword').value;
+  try {
+    const res = await fetch('/api/auth/setup', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, password }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Error');
+    localStorage.setItem('mecanico247_token', data.token);
+    showSetupMsg('Cuenta creada. Redirigiendo...');
+    setTimeout(() => window.location.href = '/admin.html', 1000);
+  } catch (err) {
+    showError(err.message);
+  }
+});
+
+// Redirect if already logged in
+fetch('/api/auth/me', { headers: { 'Authorization': 'Bearer ' + (localStorage.getItem('mecanico247_token') || '') } })
+  .then(r => r.json())
+  .then(data => { if (data.authenticated) window.location.href = '/admin.html'; })
+  .catch(() => {});
+</script>
+</body>
+</html>

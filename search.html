@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buscar Talleres Mecánicos — Mecánico247 En Santiago</title>
+<meta name="description" content="Busca talleres mecánicos en Santiago por categoría, comuna o nombre. Mecánico a domicilio, grúas, autolavado y más.">
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<meta name="theme-color" content="#dc2626">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="/css/styles.css?v=1">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-logo"><i class="fas fa-wrench"></i><span>Mecánico<span class="logo-accent">247</span></span><small>En Santiago</small></a>
+    <ul class="nav-menu">
+      <li><a href="/" class="nav-link">Inicio</a></li>
+      <li><a href="/search.html" class="nav-link">Talleres</a></li>
+      <li><a href="/marketplace.html" class="nav-link">Productos</a></li>
+      <li><a href="/login.html" class="nav-link nav-btn">Acceso</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="search-wrap">
+  <h1 style="margin-bottom:24px;">Talleres Mecánicos en Santiago</h1>
+  <div class="search-layout">
+    <aside class="search-sidebar">
+      <h3>Filtros</h3>
+      <div class="form-group">
+        <label>Buscar</label>
+        <input type="text" id="filterSearch" placeholder="Nombre o palabra">
+      </div>
+      <div class="form-group">
+        <label>Categoría</label>
+        <select id="filterCategoria"><option value="">Todas</option></select>
+      </div>
+      <div class="form-group">
+        <label>Comuna</label>
+        <select id="filterComuna"><option value="">Toda Santiago</option></select>
+      </div>
+      <button class="btn-primary btn-block" id="btnFilter"><i class="fas fa-search"></i> Aplicar</button>
+    </aside>
+    <div>
+      <div class="search-results-info" id="resultsInfo">Cargando...</div>
+      <div class="grid grid-cards" id="resultsGrid"></div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/search.js?v=1"></script>
+</body>
+</html>

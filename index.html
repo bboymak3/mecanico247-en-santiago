@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mecánico247 En Santiago — Directorio de Talleres Mecánicos</title>
+<meta name="description" content="Directorio comercial de talleres mecánicos, electromecánicos, grúas, autolavado y servicios automotrices en Santiago de Chile. Encuentra mecánicos a domicilio, talleres y repuestos.">
+<meta name="keywords" content="mecanico santiago, taller mecanico, mecanico a domicilio, grúas santiago, autolavado, electromecanico, directorio automotriz">
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<meta name="theme-color" content="#dc2626">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="/images/icon-192.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="canonical" href="https://mecanico247.en-santiago.com/">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="/css/styles.css?v=1">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Directory",
+  "name": "Mecánico247 En Santiago",
+  "description": "Directorio comercial de talleres mecánicos y servicios automotrices en Santiago de Chile.",
+  "url": "https://mecanico247.en-santiago.com/"
+}</script>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-logo">
+      <i class="fas fa-wrench"></i>
+      <span>Mecánico<span class="logo-accent">247</span></span>
+      <small>En Santiago</small>
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="/" class="nav-link">Inicio</a></li>
+      <li><a href="/search.html" class="nav-link">Talleres</a></li>
+      <li><a href="/marketplace.html" class="nav-link">Productos</a></li>
+      <li><a href="/login.html" class="nav-link nav-btn" id="navLoginItem">Acceso</a></li>
+      <li class="hidden" id="navUserItem">
+        <a href="/admin.html" class="nav-link" id="navUserName">Panel</a>
+        <button class="nav-link btn-logout" id="navLogout"><i class="fas fa-sign-out-alt"></i></button>
+      </li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menú"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <h1>Talleres Mecánicos en Santiago</h1>
+    <p>El directorio automotriz más completo de la Región Metropolitana. Mecánicos a domicilio, electromecánicos, grúas 24/7, autolavado y más.</p>
+    <form class="hero-search" id="heroSearchForm" action="/search.html" method="GET">
+      <div class="search-input-wrap">
+        <i class="fas fa-search"></i>
+        <input type="text" name="q" id="searchQuery" placeholder="Busca taller, servicio o comuna...">
+      </div>
+      <select name="categoria" id="searchCategoria">
+        <option value="">Todas las categorías</option>
+      </select>
+      <select name="comuna" id="searchComuna">
+        <option value="">Toda Santiago</option>
+      </select>
+      <button type="submit" class="btn-primary"><i class="fas fa-search"></i> Buscar</button>
+    </form>
+    <div class="hero-stats">
+      <div><strong id="statBusinesses">—</strong><span>Negocios</span></div>
+      <div><strong id="statCategories">—</strong><span>Categorías</span></div>
+      <div><strong id="statComunas">52</strong><span>Comunas</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEGOCIOS DESTACADOS -->
+<section class="section" id="featuredSection">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2><i class="fas fa-star"></i> Talleres Destacados</h2>
+        <p>Los talleres mecánicos más recomendados en Santiago</p>
+      </div>
+      <a href="/search.html?featured=1" class="link-more">Ver todos <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="grid grid-cards" id="featuredGrid">
+      <div class="loading">Cargando negocios...</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORÍAS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2><i class="fas fa-th-large"></i> Explora por Categoría</h2>
+        <p>Encuentra el tipo de servicio automotriz que necesitas</p>
+      </div>
+    </div>
+    <div class="grid grid-categories" id="categoriesGrid">
+      <div class="loading">Cargando categorías...</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTOS DESTACADOS -->
+<section class="section" id="featuredProductsSection">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2><i class="fas fa-tag"></i> Productos Destacados</h2>
+        <p>Repuestos, accesorios y productos de los talleres</p>
+      </div>
+      <a href="/marketplace.html" class="link-more">Ver todos <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="grid grid-products" id="featuredProductsGrid">
+      <div class="loading">Cargando productos...</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA REGISTRO -->
+<section class="cta-register">
+  <div class="container">
+    <h2>¿Tienes un taller mecánico en Santiago?</h2>
+    <p>Registra tu negocio gratis y llega a miles de clientes buscando servicios automotrices</p>
+    <a href="/login.html" class="btn-primary btn-large"><i class="fas fa-plus"></i> Registrar mi taller</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3><i class="fas fa-wrench"></i> Mecánico247</h3>
+        <p>Directorio comercial de talleres mecánicos y servicios automotrices en Santiago de Chile.</p>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="/">Inicio</a></li>
+          <li><a href="/search.html">Talleres</a></li>
+          <li><a href="/marketplace.html">Productos</a></li>
+          <li><a href="/login.html">Acceso negocios</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Categorías</h4>
+        <ul id="footerCategories">
+          <li><a href="/search.html?categoria=mecanico-domicilio">Mecánico a domicilio</a></li>
+          <li><a href="/search.html?categoria=electromecanico">Electromecánico</a></li>
+          <li><a href="/search.html?categoria=gruas">Grúas 24/7</a></li>
+          <li><a href="/search.html?categoria=autolavado">Autolavado</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="currentYear"></span> Mecánico247 En Santiago · Directorio automotriz</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/app.js?v=1"></script>
+</body>
+</html>

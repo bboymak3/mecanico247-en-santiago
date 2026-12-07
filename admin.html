@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Admin — Mecánico247 En Santiago</title>
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<meta name="theme-color" content="#dc2626">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="/css/styles.css?v=1">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-logo"><i class="fas fa-wrench"></i><span>Mecánico<span class="logo-accent">247</span></span><small>En Santiago</small></a>
+    <ul class="nav-menu">
+      <li><a href="/" class="nav-link">Ver sitio</a></li>
+      <li><button class="nav-link btn-logout" id="navLogout"><i class="fas fa-sign-out-alt"></i> Salir</button></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="admin-wrap">
+  <div class="admin-header">
+    <h1>Panel de administración</h1>
+    <div>
+      <button class="btn-primary" id="btnNewBusiness"><i class="fas fa-plus"></i> Nuevo taller</button>
+      <button class="btn-secondary" id="btnNewProduct"><i class="fas fa-tag"></i> Nuevo producto</button>
+    </div>
+  </div>
+
+  <div id="adminError" class="form-error hidden"></div>
+  <div id="adminSuccess" class="form-success hidden"></div>
+
+  <div class="admin-tabs">
+    <button class="admin-tab active" data-tab="businesses"><i class="fas fa-store"></i> Talleres</button>
+    <button class="admin-tab" data-tab="products"><i class="fas fa-tag"></i> Productos</button>
+    <button class="admin-tab" data-tab="categories"><i class="fas fa-th-large"></i> Categorías</button>
+  </div>
+
+  <!-- PANEL: BUSINESSES -->
+  <div class="admin-panel active" id="panel-businesses">
+    <div class="admin-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th><th>Categoría</th><th>Comuna</th><th>Teléfono</th><th>Estado</th><th>Destacado</th><th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="businessTableBody">
+          <tr><td colspan="7" class="loading">Cargando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PANEL: PRODUCTS -->
+  <div class="admin-panel" id="panel-products">
+    <div class="admin-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Producto</th><th>Taller</th><th>Categoría</th><th>Precio</th><th>Destacado</th><th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="productTableBody">
+          <tr><td colspan="6" class="loading">Cargando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PANEL: CATEGORIES -->
+  <div class="admin-panel" id="panel-categories">
+    <div class="admin-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Categoría</th><th>Slug</th><th>Icono</th><th>Orden</th><th>Negocios</th>
+          </tr>
+        </thead>
+        <tbody id="categoryTableBody">
+          <tr><td colspan="5" class="loading">Cargando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: NEW/EDIT BUSINESS -->
+<div id="businessModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:white;border-radius:12px;padding:24px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;">
+    <h2 id="businessModalTitle" style="margin-bottom:16px;">Nuevo taller</h2>
+    <form id="businessForm">
+      <input type="hidden" id="bizId">
+      <div class="form-group"><label>Nombre *</label><input type="text" id="bizName" required></div>
+      <div class="form-group"><label>Categoría</label><select id="bizCategoria"></select></div>
+      <div class="form-group"><label>Descripción corta</label><input type="text" id="bizShortDesc" maxlength="160"></div>
+      <div class="form-group"><label>Descripción larga</label><textarea id="bizDesc" rows="4"></textarea></div>
+      <div class="form-group"><label>Teléfono</label><input type="text" id="bizPhone"></div>
+      <div class="form-group"><label>WhatsApp</label><input type="text" id="bizWhatsapp" placeholder="56912345678"></div>
+      <div class="form-group"><label>Email</label><input type="email" id="bizEmail"></div>
+      <div class="form-group"><label>Sitio web</label><input type="url" id="bizWebsite"></div>
+      <div class="form-group"><label>Dirección</label><input type="text" id="bizAddress"></div>
+      <div class="form-group"><label>Comuna</label><input type="text" id="bizComuna"></div>
+      <div class="form-group"><label>Logo (URL R2)</label><input type="text" id="bizLogo" placeholder="mecanico247/businesses/.../file.jpg"></div>
+      <div class="form-group"><label>Estado</label>
+        <select id="bizStatus">
+          <option value="pending">Pendiente</option>
+          <option value="approved">Aprobado</option>
+          <option value="rejected">Rechazado</option>
+        </select>
+      </div>
+      <div class="form-group"><label><input type="checkbox" id="bizFeatured"> Destacado</label></div>
+      <div style="display:flex;gap:8px;margin-top:16px;">
+        <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Guardar</button>
+        <button type="button" class="btn-secondary" onclick="closeBizModal()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: NEW PRODUCT -->
+<div id="productModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:white;border-radius:12px;padding:24px;max-width:500px;width:100%;max-height:90vh;overflow-y:auto;">
+    <h2 style="margin-bottom:16px;">Nuevo producto</h2>
+    <form id="productForm">
+      <div class="form-group"><label>Taller *</label><select id="prodBusiness" required></select></div>
+      <div class="form-group"><label>Nombre *</label><input type="text" id="prodName" required></div>
+      <div class="form-group"><label>Descripción</label><textarea id="prodDesc" rows="3"></textarea></div>
+      <div class="form-group"><label>Precio (CLP)</label><input type="number" id="prodPrice" min="0"></div>
+      <div class="form-group"><label>Categoría producto</label>
+        <select id="prodCategory">
+          <option value="repuestos">Repuestos</option>
+          <option value="accesorios">Accesorios</option>
+          <option value="herramientas">Herramientas</option>
+          <option value="lubricantes">Lubricantes</option>
+          <option value="audio">Audio</option>
+          <option value="alarmas">Alarmas</option>
+          <option value="otros">Otros</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Imagen (R2 key)</label><input type="text" id="prodImage" placeholder="mecanico247/products/.../file.jpg"></div>
+      <div class="form-group"><label><input type="checkbox" id="prodFeatured"> Destacado</label></div>
+      <div style="display:flex;gap:8px;margin-top:16px;">
+        <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Guardar</button>
+        <button type="button" class="btn-secondary" onclick="closeProdModal()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/js/admin.js?v=1"></script>
+</body>
+</html>
