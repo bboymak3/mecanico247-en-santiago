@@ -232,7 +232,13 @@ async function initBusiness() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  initNavbar();
+// Init — manejar caso donde DOMContentLoaded ya fired
+function initBusinessPage() {
+  if (typeof initNavbar === 'function') initNavbar();
   initBusiness();
-});
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initBusinessPage);
+} else {
+  initBusinessPage();
+}
