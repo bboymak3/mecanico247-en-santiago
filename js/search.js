@@ -1,5 +1,6 @@
+(function() {
+'use strict';
 /* search.js — Página de búsqueda de negocios */
-const $ = (s) => document.querySelector(s);
 function getQueryParam(name) { return new URLSearchParams(window.location.search).get(name); }
 function escapeHtml(s) { if(!s) return ''; return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c])); }
 
@@ -88,3 +89,5 @@ async function doSearch() {
 }
 
 document.addEventListener('DOMContentLoaded', initSearch);
+
+})();

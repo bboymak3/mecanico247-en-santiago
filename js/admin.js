@@ -1,6 +1,6 @@
+(function() {
+'use strict';
 /* admin.js — Panel de administración Mecánico247 */
-const $ = (s) => document.querySelector(s);
-const $$ = (s) => document.querySelectorAll(s);
 
 function getToken() { return localStorage.getItem('mecanico247_token'); }
 function authHeaders() {
@@ -261,4 +261,6 @@ window.deleteProduct = deleteProduct;
   await loadCategories();
   await loadBusinesses();
   await loadProducts();
+})();
+
 })();

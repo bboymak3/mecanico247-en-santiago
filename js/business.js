@@ -1,9 +1,9 @@
+(function() {
+'use strict';
 /* business.js — Ficha de negocio estilo en-santiago.com con CSS mecanico247
    Estructura: header (banner+logo+meta) → acciones → galería → descripción
    → servicios → info contacto → productos → similares */
 
-const $ = (s) => document.querySelector(s);
-const $$ = (s) => document.querySelectorAll(s);
 function getQueryParam(name) { return new URLSearchParams(window.location.search).get(name); }
 function escapeHtml(s) { if (s === null || s === undefined) return ''; return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c])); }
 function formatPrice(p) { if (!p) return ''; const n = typeof p === 'number' ? p : parseInt(p, 10); return isNaN(n) ? p : '$' + n.toLocaleString('es-CL'); }
@@ -242,3 +242,5 @@ if (document.readyState === 'loading') {
 } else {
   initBusinessPage();
 }
+
+})();
