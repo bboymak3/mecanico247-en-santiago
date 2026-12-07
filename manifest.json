@@ -1,7 +1,7 @@
 {
   "name": "Mecánico247 En Santiago",
   "short_name": "Mecánico247",
-  "description": "Directorio de talleres mecánicos en Santiago",
+  "description": "Directorio de talleres mecánicos y servicios automotrices en Santiago de Chile",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#000000",
