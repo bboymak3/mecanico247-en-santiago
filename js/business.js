@@ -1,12 +1,24 @@
-/* business.js — Detalle de negocio */
+/* business.js — Ficha de negocio estilo en-santiago.com con CSS mecanico247
+   Estructura: header (banner+logo+meta) → acciones → galería → descripción
+   → servicios → info contacto → productos → similares */
+
 const $ = (s) => document.querySelector(s);
+const $$ = (s) => document.querySelectorAll(s);
 function getQueryParam(name) { return new URLSearchParams(window.location.search).get(name); }
-function escapeHtml(s) { if(!s) return ''; return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c])); }
+function escapeHtml(s) { if (s === null || s === undefined) return ''; return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c])); }
 function formatPrice(p) { if (!p) return ''; const n = typeof p === 'number' ? p : parseInt(p, 10); return isNaN(n) ? p : '$' + n.toLocaleString('es-CL'); }
+function normalizeWa(wa) {
+  if (!wa) return '';
+  const digits = String(wa).replace(/[^0-9]/g, '');
+  if (!digits) return '';
+  if (digits.startsWith('56')) return digits;
+  if (digits.startsWith('9') && digits.length === 9) return '56' + digits;
+  return '56' + digits;
+}
 
 async function initBusiness() {
   const slug = getQueryParam('slug');
-  if (!slug) { window.location.href = '/search.html'; return; }
+  if (!slug) { window.location.href = '/search'; return; }
 
   try {
     const res = await fetch('/api/businesses/' + encodeURIComponent(slug));
@@ -16,29 +28,43 @@ async function initBusiness() {
     }
     const b = await res.json();
     document.title = b.name + ' — Mecánico247 En Santiago';
+    const metaDesc = document.getElementById('metaDescription');
+    if (metaDesc && b.short_description) metaDesc.setAttribute('content', b.short_description.slice(0, 160));
 
-    const services = Array.isArray(b.services) ? b.services : [];
+    const services = Array.isArray(b.services) ? b.services : (b.services ? JSON.parse(b.services) : []);
     const products = b.products || [];
+    const images = b.images || [];
+    const wa = normalizeWa(b.whatsapp || b.phone);
 
+    // Construir HTML completo
     $('#detailWrap').innerHTML = `
+      <!-- HEADER: banner + logo + meta -->
       <div class="detail-header">
         <div class="detail-banner" style="${b.banner ? `background-image:url('/api/serve?key=${encodeURIComponent(b.banner)}')` : `background:linear-gradient(135deg,var(--gray-900),var(--black));`}">
-          ${b.featured ? '<div style="position:absolute;top:10px;right:10px;background:var(--red);color:white;padding:6px 12px;border-radius:4px;font-weight:700;font-size:0.8rem;"><i class="fas fa-star"></i> DESTACADO</div>' : ''}
+          ${b.featured ? '<div class="detail-featured-badge"><i class="fas fa-star"></i> DESTACADO</div>' : ''}
         </div>
         <div class="detail-info">
-          <div class="detail-category">${escapeHtml(b.categoria_nombre || b.categoria_slug || 'Taller Mecánico')}</div>
-          <h1>${escapeHtml(b.name)}</h1>
-          ${b.short_description ? `<p style="color:var(--gray-600);margin-bottom:16px;">${escapeHtml(b.short_description)}</p>` : ''}
-          <div class="detail-meta">
-            ${b.comuna ? `<span><i class="fas fa-map-marker-alt"></i> ${escapeHtml(b.comuna)}, ${escapeHtml(b.ciudad || 'Santiago')}</span>` : ''}
-            ${b.phone ? `<span><i class="fas fa-phone"></i> <a href="tel:${b.phone}">${escapeHtml(b.phone)}</a></span>` : ''}
-            ${b.email ? `<span><i class="fas fa-envelope"></i> <a href="mailto:${b.email}">${escapeHtml(b.email)}</a></span>` : ''}
-            ${b.website ? `<span><i class="fas fa-globe"></i> <a href="${escapeHtml(b.website)}" target="_blank" rel="noopener">Sitio web</a></span>` : ''}
-            ${b.hours ? `<span><i class="fas fa-clock"></i> ${escapeHtml(b.hours)}</span>` : ''}
+          <div class="detail-info-grid">
+            <div class="detail-logo-wrap">
+              ${b.logo ? `<img src="/api/serve?key=${encodeURIComponent(b.logo)}" alt="${escapeHtml(b.name)}" class="detail-logo">` : `<div class="detail-logo detail-logo-placeholder"><i class="fas fa-wrench"></i></div>`}
+            </div>
+            <div class="detail-info-main">
+              <div class="detail-category">${escapeHtml(b.categoria_nombre || b.categoria_slug || 'Taller Mecánico')}</div>
+              <h1 class="detail-title">${escapeHtml(b.name)}</h1>
+              ${b.short_description ? `<p class="detail-short-desc">${escapeHtml(b.short_description)}</p>` : ''}
+              <div class="detail-meta">
+                ${b.comuna ? `<span><i class="fas fa-map-marker-alt"></i> ${escapeHtml(b.comuna)}, ${escapeHtml(b.ciudad || 'Santiago')}</span>` : ''}
+                ${b.phone ? `<span><i class="fas fa-phone"></i> <a href="tel:${escapeHtml(b.phone)}">${escapeHtml(b.phone)}</a></span>` : ''}
+                ${b.email ? `<span><i class="fas fa-envelope"></i> <a href="mailto:${escapeHtml(b.email)}">${escapeHtml(b.email)}</a></span>` : ''}
+                ${b.hours ? `<span><i class="fas fa-clock"></i> ${escapeHtml(b.hours)}</span>` : ''}
+                ${b.views ? `<span><i class="fas fa-eye"></i> ${b.views} visitas</span>` : ''}
+              </div>
+            </div>
           </div>
           <div class="detail-actions">
-            ${b.whatsapp ? `<a href="https://wa.me/${b.whatsapp.replace(/[^0-9]/g,'')}" target="_blank" rel="noopener" class="btn-primary btn-large"><i class="fab fa-whatsapp"></i> WhatsApp</a>` : ''}
-            ${b.phone ? `<a href="tel:${b.phone}" class="btn-secondary btn-large"><i class="fas fa-phone"></i> Llamar</a>` : ''}
+            ${wa ? `<a href="https://wa.me/${wa}" target="_blank" rel="noopener" class="btn-primary btn-large"><i class="fab fa-whatsapp"></i> WhatsApp</a>` : ''}
+            ${b.phone ? `<a href="tel:${escapeHtml(b.phone)}" class="btn-secondary btn-large"><i class="fas fa-phone"></i> Llamar</a>` : ''}
+            ${b.website ? `<a href="${escapeHtml(b.website)}" target="_blank" rel="noopener" class="btn-outline btn-large"><i class="fas fa-globe"></i> Sitio web</a>` : ''}
           </div>
         </div>
       </div>
@@ -46,22 +72,88 @@ async function initBusiness() {
       ${b.description ? `
         <div class="detail-section">
           <h2><i class="fas fa-info-circle"></i> Sobre el taller</h2>
-          <p style="line-height:1.7;color:var(--gray-700);">${escapeHtml(b.description)}</p>
+          <p class="detail-description">${escapeHtml(b.description)}</p>
         </div>
       ` : ''}
 
       ${services.length ? `
         <div class="detail-section">
           <h2><i class="fas fa-list-check"></i> Servicios</h2>
-          <ul>
-            ${services.map(s => `<li>${escapeHtml(s)}</li>`).join('')}
-          </ul>
+          <div class="services-grid">
+            ${services.map(s => `
+              <div class="service-item">
+                <i class="fas fa-circle-check service-check"></i>
+                <span>${escapeHtml(s)}</span>
+              </div>
+            `).join('')}
+          </div>
         </div>
       ` : ''}
 
+      ${images.length ? `
+        <div class="detail-section">
+          <h2><i class="fas fa-images"></i> Galería <span class="detail-count-badge">${images.length}</span></h2>
+          <div class="gallery-grid">
+            ${images.map((im, idx) => `
+              <div class="gallery-item" data-full="/api/serve?key=${encodeURIComponent(im.r2_key)}">
+                <img src="/api/serve?key=${encodeURIComponent(im.r2_key)}" alt="${escapeHtml(b.name)} - foto ${idx + 1}" loading="lazy">
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''}
+
+      <div class="detail-section detail-contact-section">
+        <h2><i class="fas fa-address-card"></i> Contacto y ubicación</h2>
+        <div class="contact-grid">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <div class="contact-label">Teléfono</div>
+              <div class="contact-value">${b.phone ? `<a href="tel:${escapeHtml(b.phone)}">${escapeHtml(b.phone)}</a>` : '<span class="muted">No disponible</span>'}</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+            <div>
+              <div class="contact-label">WhatsApp</div>
+              <div class="contact-value">${wa ? `<a href="https://wa.me/${wa}" target="_blank" rel="noopener">${escapeHtml(b.whatsapp || b.phone)}</a>` : '<span class="muted">No disponible</span>'}</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-value">${b.email ? `<a href="mailto:${escapeHtml(b.email)}">${escapeHtml(b.email)}</a>` : '<span class="muted">No disponible</span>'}</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <div class="contact-label">Dirección</div>
+              <div class="contact-value">${b.address ? escapeHtml(b.address) : '<span class="muted">No disponible</span>'}<br><small>${escapeHtml(b.comuna || '')}${b.comuna && b.ciudad ? ', ' : ''}${escapeHtml(b.ciudad || '')}</small></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <div class="contact-label">Horario</div>
+              <div class="contact-value">${b.hours ? escapeHtml(b.hours) : '<span class="muted">Consultar</span>'}</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-globe"></i></div>
+            <div>
+              <div class="contact-label">Sitio web</div>
+              <div class="contact-value">${b.website ? `<a href="${escapeHtml(b.website)}" target="_blank" rel="noopener">${escapeHtml(b.website.replace(/^https?:\/\//, ''))}</a>` : '<span class="muted">No disponible</span>'}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       ${products.length ? `
         <div class="detail-section">
-          <h2><i class="fas fa-tag"></i> Productos</h2>
+          <h2><i class="fas fa-tag"></i> Productos <span class="detail-count-badge">${products.length}</span></h2>
           <div class="grid grid-products">
             ${products.map(p => `
               <article class="product-card">
@@ -76,10 +168,71 @@ async function initBusiness() {
           </div>
         </div>
       ` : ''}
+
+      <div class="detail-back">
+        <a href="/search" class="btn-secondary"><i class="fas fa-arrow-left"></i> Volver al directorio</a>
+        <a href="/" class="btn-outline"><i class="fas fa-home"></i> Inicio</a>
+      </div>
     `;
+
+    // Cargar negocios similares (misma categoría)
+    if (b.categoria_slug) {
+      try {
+        const simRes = await fetch('/api/businesses?categoria=' + encodeURIComponent(b.categoria_slug) + '&limit=4');
+        const simData = await simRes.json();
+        const simBiz = (simData.businesses || []).filter(x => x.slug !== slug).slice(0, 4);
+        if (simBiz.length) {
+          const simSection = document.createElement('div');
+          simSection.className = 'detail-section detail-similar-section';
+          simSection.innerHTML = `
+            <h2><i class="fas fa-store"></i> Negocios similares</h2>
+            <div class="grid grid-cards">
+              ${simBiz.map(s => `
+                <article class="business-card">
+                  <div class="business-card-img" style="${s.logo ? `background-image:url('/api/serve?key=${encodeURIComponent(s.logo)}')` : ''}"></div>
+                  <div class="business-card-body">
+                    <div class="business-card-category">${escapeHtml(s.categoria_nombre || s.categoria_slug || '')}</div>
+                    <a href="/business?slug=${encodeURIComponent(s.slug)}" class="business-card-title">${escapeHtml(s.name)}</a>
+                    <p class="business-card-desc">${escapeHtml(s.short_description || s.description || '')}</p>
+                    <div class="business-card-meta">
+                      ${s.comuna ? `<span><i class="fas fa-map-marker-alt"></i> ${escapeHtml(s.comuna)}</span>` : ''}
+                    </div>
+                    <a href="/business?slug=${encodeURIComponent(s.slug)}" class="btn-secondary" style="margin-top:8px;"><i class="fas fa-eye"></i> Ver ficha</a>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          `;
+          $('#detailWrap').appendChild(simSection);
+        }
+      } catch (e) { /* silent */ }
+    }
+
+    // Lightbox básico para galería
+    $$('.gallery-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const full = item.getAttribute('data-full');
+        if (full) {
+          const lb = document.createElement('div');
+          lb.className = 'lightbox';
+          lb.innerHTML = `<img src="${full}" alt=""><button class="lightbox-close">&times;</button>`;
+          document.body.appendChild(lb);
+          lb.addEventListener('click', () => lb.remove());
+        }
+      });
+    });
   } catch (e) {
-    $('#detailWrap').innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><h3>Taller no encontrado</h3><p>${e.message}</p><a href="/search.html" class="btn-primary mt-16">Ver todos los talleres</a></div>`;
+    $('#detailWrap').innerHTML = `
+      <div class="empty-state">
+        <i class="fas fa-exclamation-triangle"></i>
+        <h3>Taller no encontrado</h3>
+        <p>${escapeHtml(e.message)}</p>
+        <a href="/search" class="btn-primary mt-16">Ver todos los talleres</a>
+      </div>`;
   }
 }
 
-document.addEventListener('DOMContentLoaded', initBusiness);
+document.addEventListener('DOMContentLoaded', () => {
+  initNavbar();
+  initBusiness();
+});

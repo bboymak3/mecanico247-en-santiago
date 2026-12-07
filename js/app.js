@@ -129,7 +129,7 @@ async function initHome() {
     }
     renderCategories('#categoriesGrid', cats);
 
-    // Negocios destacados
+    // Negocios destacados (4 con featured=1)
     renderBusinessCards('#featuredGrid', data.featured_businesses || []);
 
     // Productos destacados
@@ -149,6 +149,16 @@ async function initHome() {
     $('#categoriesGrid').innerHTML = '<div class="empty-state"><i class="fas fa-th-large"></i><h3>Sin categorías</h3></div>';
     $('#featuredProductsGrid').innerHTML = '<div class="empty-state"><i class="fas fa-box-open"></i><h3>Pronto tendrá productos</h3></div>';
   }
+
+  // Cargar TODOS los negocios aprobados (sección "Todos los Talleres")
+  try {
+    const allData = await apiFetch('/api/businesses?limit=100');
+    renderBusinessCards('#allBusinessesGrid', allData.businesses || []);
+  } catch (e) {
+    console.error('all businesses error:', e);
+    const grid = $('#allBusinessesGrid');
+    if (grid) grid.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><h3>No se pudieron cargar los talleres</h3></div>';
+  }
 }
 
 function renderBusinessCards(selector, businesses) {
@@ -165,7 +175,7 @@ function renderBusinessCards(selector, businesses) {
       </div>
       <div class="business-card-body">
         <div class="business-card-category">${escapeHtml(b.categoria_nombre || b.categoria || 'Taller')}</div>
-        <a href="/business.html?slug=${encodeURIComponent(b.slug)}" class="business-card-title">${escapeHtml(b.name)}</a>
+        <a href="/business?slug=${encodeURIComponent(b.slug)}" class="business-card-title">${escapeHtml(b.name)}</a>
         <p class="business-card-desc">${escapeHtml(b.description || 'Taller mecánico en Santiago')}</p>
         <div class="business-card-meta">
           ${b.comuna ? `<span><i class="fas fa-map-marker-alt"></i> ${escapeHtml(b.comuna)}</span>` : ''}
@@ -173,7 +183,7 @@ function renderBusinessCards(selector, businesses) {
         </div>
         <div class="business-card-actions">
           ${b.whatsapp ? `<a href="https://wa.me/${b.whatsapp.replace(/[^0-9]/g, '')}" target="_blank" rel="noopener" class="btn-primary"><i class="fab fa-whatsapp"></i> WhatsApp</a>` : ''}
-          <a href="/business.html?slug=${encodeURIComponent(b.slug)}" class="btn-secondary"><i class="fas fa-eye"></i> Ver</a>
+          <a href="/business?slug=${encodeURIComponent(b.slug)}" class="btn-secondary"><i class="fas fa-eye"></i> Ver</a>
         </div>
       </div>
     </article>
@@ -188,7 +198,7 @@ function renderCategories(selector, categories) {
     return;
   }
   grid.innerHTML = categories.map((c) => `
-    <a href="/search.html?categoria=${encodeURIComponent(c.slug)}" class="category-card">
+    <a href="/search?categoria=${encodeURIComponent(c.slug)}" class="category-card">
       <div class="category-card-icon"><i class="fas ${escapeHtml(c.icon || 'fa-wrench')}"></i></div>
       <div class="category-card-name">${escapeHtml(c.name)}</div>
       ${typeof c.business_count === 'number' ? `<div class="category-card-count">${c.business_count} negocios</div>` : ''}

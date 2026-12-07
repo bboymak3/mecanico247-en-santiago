@@ -4,20 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title id="pageTitle">Taller Mecánico — Mecánico247 En Santiago</title>
+<meta id="metaDescription" name="description" content="Ficha de taller mecánico en Santiago. Contacta directo, sin intermediarios.">
 <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
 <meta name="theme-color" content="#dc2626">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="/css/styles.css?v=1">
+<link rel="stylesheet" href="/css/styles.css?v=2">
 </head>
 <body>
 <nav class="navbar">
   <div class="nav-container">
     <a href="/" class="nav-logo"><i class="fas fa-wrench"></i><span>Mecánico<span class="logo-accent">247</span></span><small>En Santiago</small></a>
-    <ul class="nav-menu">
+    <ul class="nav-menu" id="navMenu">
       <li><a href="/" class="nav-link">Inicio</a></li>
-      <li><a href="/search.html" class="nav-link">Talleres</a></li>
-      <li><a href="/login.html" class="nav-link nav-btn">Acceso</a></li>
+      <li><a href="/search" class="nav-link">Talleres</a></li>
+      <li><a href="/marketplace" class="nav-link">Productos</a></li>
+      <li><a href="/login" class="nav-link nav-btn">Acceso</a></li>
     </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menú"><i class="fas fa-bars"></i></button>
   </div>
 </nav>
 
@@ -25,6 +28,7 @@
   <div class="loading">Cargando taller...</div>
 </div>
 
-<script src="/js/business.js?v=1"></script>
+<script src="/js/app.js?v=2"></script>
+<script src="/js/business.js?v=2"></script>
 </body>
 </html>

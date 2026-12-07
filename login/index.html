@@ -97,7 +97,7 @@ $('#loginForm').addEventListener('submit', async (e) => {
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Error');
     localStorage.setItem('mecanico247_token', data.token);
-    window.location.href = '/admin.html';
+    window.location.href = '/admin';
   } catch (err) {
     showError(err.message);
   }
@@ -120,7 +120,7 @@ $('#setupForm').addEventListener('submit', async (e) => {
     if (!res.ok) throw new Error(data.error || 'Error');
     localStorage.setItem('mecanico247_token', data.token);
     showSetupMsg('Cuenta creada. Redirigiendo...');
-    setTimeout(() => window.location.href = '/admin.html', 1000);
+    setTimeout(() => window.location.href = '/admin', 1000);
   } catch (err) {
     showError(err.message);
   }
@@ -129,7 +129,7 @@ $('#setupForm').addEventListener('submit', async (e) => {
 // Redirect if already logged in
 fetch('/api/auth/me', { headers: { 'Authorization': 'Bearer ' + (localStorage.getItem('mecanico247_token') || '') } })
   .then(r => r.json())
-  .then(data => { if (data.authenticated) window.location.href = '/admin.html'; })
+  .then(data => { if (data.authenticated) window.location.href = '/admin'; })
   .catch(() => {});
 </script>
 </body>

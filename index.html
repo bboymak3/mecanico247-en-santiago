@@ -34,11 +34,11 @@
     </a>
     <ul class="nav-menu" id="navMenu">
       <li><a href="/" class="nav-link">Inicio</a></li>
-      <li><a href="/search.html" class="nav-link">Talleres</a></li>
-      <li><a href="/marketplace.html" class="nav-link">Productos</a></li>
-      <li><a href="/login.html" class="nav-link nav-btn" id="navLoginItem">Acceso</a></li>
+      <li><a href="/search" class="nav-link">Talleres</a></li>
+      <li><a href="/marketplace" class="nav-link">Productos</a></li>
+      <li><a href="/login" class="nav-link nav-btn" id="navLoginItem">Acceso</a></li>
       <li class="hidden" id="navUserItem">
-        <a href="/admin.html" class="nav-link" id="navUserName">Panel</a>
+        <a href="/admin" class="nav-link" id="navUserName">Panel</a>
         <button class="nav-link btn-logout" id="navLogout"><i class="fas fa-sign-out-alt"></i></button>
       </li>
     </ul>
@@ -52,7 +52,7 @@
   <div class="hero-content">
     <h1>Talleres Mecánicos en Santiago</h1>
     <p>El directorio automotriz más completo de la Región Metropolitana. Mecánicos a domicilio, electromecánicos, grúas 24/7, autolavado y más.</p>
-    <form class="hero-search" id="heroSearchForm" action="/search.html" method="GET">
+    <form class="hero-search" id="heroSearchForm" action="/search" method="GET">
       <div class="search-input-wrap">
         <i class="fas fa-search"></i>
         <input type="text" name="q" id="searchQuery" placeholder="Busca taller, servicio o comuna...">
@@ -81,7 +81,7 @@
         <h2><i class="fas fa-star"></i> Talleres Destacados</h2>
         <p>Los talleres mecánicos más recomendados en Santiago</p>
       </div>
-      <a href="/search.html?featured=1" class="link-more">Ver todos <i class="fas fa-arrow-right"></i></a>
+      <a href="/search?featured=1" class="link-more">Ver todos <i class="fas fa-arrow-right"></i></a>
     </div>
     <div class="grid grid-cards" id="featuredGrid">
       <div class="loading">Cargando negocios...</div>
@@ -89,8 +89,27 @@
   </div>
 </section>
 
+<!-- TODOS LOS NEGOCIOS -->
+<section class="section section-alt" id="allBusinessesSection">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2><i class="fas fa-store"></i> Todos los Talleres</h2>
+        <p>Directorio completo de negocios en Santiago</p>
+      </div>
+      <a href="/search" class="link-more">Buscar con filtros <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="grid grid-cards" id="allBusinessesGrid">
+      <div class="loading">Cargando todos los negocios...</div>
+    </div>
+    <div class="text-center mt-24">
+      <button class="btn-outline" id="loadMoreBtn" style="display:none;"><i class="fas fa-plus"></i> Cargar más talleres</button>
+    </div>
+  </div>
+</section>
+
 <!-- CATEGORÍAS -->
-<section class="section section-alt">
+<section class="section">
   <div class="container">
     <div class="section-header">
       <div>
@@ -112,7 +131,7 @@
         <h2><i class="fas fa-tag"></i> Productos Destacados</h2>
         <p>Repuestos, accesorios y productos de los talleres</p>
       </div>
-      <a href="/marketplace.html" class="link-more">Ver todos <i class="fas fa-arrow-right"></i></a>
+      <a href="/marketplace" class="link-more">Ver todos <i class="fas fa-arrow-right"></i></a>
     </div>
     <div class="grid grid-products" id="featuredProductsGrid">
       <div class="loading">Cargando productos...</div>
@@ -125,7 +144,7 @@
   <div class="container">
     <h2>¿Tienes un taller mecánico en Santiago?</h2>
     <p>Registra tu negocio gratis y llega a miles de clientes buscando servicios automotrices</p>
-    <a href="/login.html" class="btn-primary btn-large"><i class="fas fa-plus"></i> Registrar mi taller</a>
+    <a href="/login" class="btn-primary btn-large"><i class="fas fa-plus"></i> Registrar mi taller</a>
   </div>
 </section>
 
@@ -141,18 +160,18 @@
         <h4>Navegación</h4>
         <ul>
           <li><a href="/">Inicio</a></li>
-          <li><a href="/search.html">Talleres</a></li>
-          <li><a href="/marketplace.html">Productos</a></li>
-          <li><a href="/login.html">Acceso negocios</a></li>
+          <li><a href="/search">Talleres</a></li>
+          <li><a href="/marketplace">Productos</a></li>
+          <li><a href="/login">Acceso negocios</a></li>
         </ul>
       </div>
       <div>
         <h4>Categorías</h4>
         <ul id="footerCategories">
-          <li><a href="/search.html?categoria=mecanico-domicilio">Mecánico a domicilio</a></li>
-          <li><a href="/search.html?categoria=electromecanico">Electromecánico</a></li>
-          <li><a href="/search.html?categoria=gruas">Grúas 24/7</a></li>
-          <li><a href="/search.html?categoria=autolavado">Autolavado</a></li>
+          <li><a href="/search?categoria=mecanico-domicilio">Mecánico a domicilio</a></li>
+          <li><a href="/search?categoria=electromecanico">Electromecánico</a></li>
+          <li><a href="/search?categoria=gruas">Grúas 24/7</a></li>
+          <li><a href="/search?categoria=autolavado">Autolavado</a></li>
         </ul>
       </div>
     </div>

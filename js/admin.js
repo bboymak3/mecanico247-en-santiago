@@ -12,13 +12,13 @@ function showOk(msg) { const el = $('#adminSuccess'); el.textContent = msg; el.c
 // ─── Auth check ─────────────────────────────────────────────
 async function checkAuth() {
   const token = getToken();
-  if (!token) { window.location.href = '/login.html'; return false; }
+  if (!token) { window.location.href = '/login'; return false; }
   try {
     const res = await fetch('/api/auth/me', { headers: authHeaders() });
     const data = await res.json();
-    if (!data.authenticated) { window.location.href = '/login.html'; return false; }
+    if (!data.authenticated) { window.location.href = '/login'; return false; }
     return true;
-  } catch (e) { window.location.href = '/login.html'; return false; }
+  } catch (e) { window.location.href = '/login'; return false; }
 }
 
 // ─── Tabs ───────────────────────────────────────────────────
@@ -34,7 +34,7 @@ $$('.admin-tab').forEach(tab => {
 // ─── Logout ─────────────────────────────────────────────────
 $('#navLogout').addEventListener('click', () => {
   localStorage.removeItem('mecanico247_token');
-  window.location.href = '/login.html';
+  window.location.href = '/login';
 });
 
 // ─── Cargar categorías ──────────────────────────────────────
