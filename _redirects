@@ -1,11 +1,2 @@
-# URLs específicas (deben ir ANTES del catch-all)
-/ /index.html 200
-/search /search/index.html 200
-/marketplace /marketplace/index.html 200
-/login /login/index.html 200
-/admin /admin/index.html 200
-/business /business/index.html 200
-
-# Catch-all: cualquier path de 1 segmento = slug de negocio
-# Ej: /gruas-en-santiago → sirve /business/?slug=gruas-en-santiago (URL visible sin cambiar)
-/:slug /business/?slug=:slug 200
+# Solo URLs específicas — el catch-all lo maneja /functions/[slug].js
+/home / 200
