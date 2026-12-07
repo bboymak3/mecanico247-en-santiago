@@ -1,2 +1,6 @@
-/home /index.html 200
-/business /business.html 200
+/home / 200
+/search /search/index.html 200
+/business /business/index.html 200
+/marketplace /marketplace/index.html 200
+/login /login/index.html 200
+/admin /admin/index.html 200
