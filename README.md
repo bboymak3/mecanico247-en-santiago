@@ -1,0 +1,385 @@
+# Mecánico247 En Santiago
+
+Directorio comercial de talleres mecánicos y servicios automotrices en Santiago de Chile.
+
+**Dominio:** https://mecanico247.en-santiago.com
+**Repo:** https://github.com/bboymak3/mecanico247-en-santiago
+**Stack:** Cloudflare Pages + Functions + D1 + R2 (free tier, $0/mes)
+
+---
+
+## Estructura del proyecto
+
+```
+mecanico247-en-santiago/
+├── index.html              # Home con destacados + todos los talleres + categorías
+├── business/index.html     # Ficha de negocio (URL limpia: /gruas-en-santiago)
+├── search/index.html       # Buscador con filtros (comuna, categoría, texto)
+├── marketplace/index.html  # Lista de productos
+├── login/index.html        # Login + setup admin
+├── admin/index.html        # Panel CRUD (talleres, productos, categorías)
+├── functions/
+│   ├── [slug].js           # Catch-all: /slug → sirve ficha de negocio
+│   ├── _lib/shared.js      # JWT, CORS, ensureSchema, slugify
+│   └── api/
+│       ├── auth/           # setup, login, me
+│       ├── businesses/     # index (GET/POST), [slug] (GET/PUT/DELETE)
+│       ├── products/       # index (GET/POST)
+│       ├── categories/     # index (GET)
+│       ├── upload.js       # POST imagen a R2
+│       ├── serve.js        # GET imagen desde R2
+│       └── home-data.js    # GET datos agregados para index
+├── css/styles.css          # Paleta rojo/gris/blanco/negro + verde (bullets)
+├── js/                     # app.js, business.js, search.js, admin.js
+├── schema.sql              # Esquema D1 con prefijo EnsanMeca_
+├── sitemap.xml             # 12 URLs (home, search, marketplace + 9 talleres)
+├── robots.txt              # Allow /, Disallow /admin /api/
+├── manifest.json           # PWA manifest
+├── wrangler.toml           # Bindings D1 + R2 + env vars
+├── _headers                # Security + CORS headers
+└── _redirects              # /home → /
+```
+
+---
+
+## Base de datos
+
+**D1:** `generico_db` (uuid: `38dd85ba-03dc-4937-af19-4d1c41a18f27`)
+**Prefijo tablas:** `EnsanMeca_`
+
+### Tablas
+- `EnsanMeca_users` — 1 usuario admin
+- `EnsanMeca_categories` — 45 categorías (16 mecánicas + 29 de en-santiago)
+- `EnsanMeca_businesses` — 9 talleres automotrices
+- `EnsanMeca_products` — productos vinculados a talleres
+- `EnsanMeca_images` — 580 imágenes en R2
+- `EnsanMeca_contacts` — leads/contactos
+- `EnsanMeca_settings` — configuración global
+
+### R2
+**Bucket:** `ensan-meca-images`
+**Objetos:** 580 (logos, banners, galerías de los 9 talleres)
+
+---
+
+## Negocios activos (9)
+
+| # | Negocio | Slug | Categoría | Comuna |
+|---|---|---|---|---|
+| 1 | Tapizado de Volantes | `/tapizado-de-volantes` | Tapizado de Volantes | Pedro Aguirre Cerda |
+| 2 | DR MECANICO AUTOMOTRIZ | `/dr-mecanico-automotriz` | Mecánico a Domicilio | RM Santiago |
+| 3 | ELECTRO-MECANICO a Domicilio | `/electro-mecanico-a-domicilio` | Otros | Santiago |
+| 4 | LLANOCAR CL Mecánico a Domicilio | `/llanocar-cl-mecanico-a-domicilio` | Mecánico a Domicilio | Pudahuel |
+| 5 | Mecánico a Domicilio 24/7 | `/mecanico-a-domicilio-247` | Otros | Pedro Aguirre Cerda |
+| 6 | laminas de Seguridad | `/laminas-de-seguridad` | autolavado carwash | Santiago |
+| 7 | Car Wash H&N Autolavado En Santiago | `/car-wash-hn-autolavado-en-santiago` | autolavado carwash | Estación Central |
+| 8 | OPTIMUSCARS.CL TIENDA | `/optimuscarscl-tienda` | Auto Lavado | Santiago |
+| 9 | Gruas en Santiago | `/gruas-en-santiago` | Otro | Santiago |
+
+---
+
+## Admin
+
+**URL:** https://mecanico247.en-santiago.com/admin
+**Usuario:** admin@mecanico247.cl
+**Password:** mecanico247admin (cambiar después)
+
+---
+
+# ESTRATEGIAS FUTURAS (PENDIENTES DE EJECUCIÓN)
+
+Las siguientes estrategias están documentadas y listas para ejecutar cuando se decida.
+Cada una tiene nombre, descripción, plan y dependencias.
+
+---
+
+## Estrategia 1: Método Malla Local
+
+**Estado:** Documentado en metodo-malla-local.docx
+**Nombre:** Malla Local
+
+### Resumen
+
+Sistema estratégico para dominar SERP local de Google en Santiago para servicios automotrices.
+Arquitectura hub-and-spoke: 9 sitios individuales (spokes) + 1 directorio (hub) que se derivan
+leads mutuamente con tracking de identificadores g-XX/t-XX.
+
+### Componentes ya implementados
+
+- Cross-promoción Grúas Cortes en LLANOCAR (g33), Doctor Aut. (g34), Car Wash H&N (g35)
+- Tapizado de Volantes en Car Wash H&N (t35)
+- Directorio hub: mecanico247.en-santiago.com
+- Tracking de leads vía WhatsApp con identificadores
+
+### Pendiente
+
+- Dashboard de monitoreo unificado (ver Estrategia 4)
+- Reparto geográfico formal por comuna
+- Contratos de exclusividad geográfica con clientes
+- Expansión a 20 clientes
+
+### Documentación completa
+
+Ver archivo: metodo-malla-local.docx (15 páginas, 12 secciones)
+
+---
+
+## Estrategia 2: Malla Video (Canal YouTube)
+
+**Estado:** Pendiente de ejecución
+**Nombre:** Malla Video
+**Dependencias:** Ninguna (se puede empezar ya)
+**Tiempo estimado:** 1 semana para setup + ongoing 2 videos/semana
+
+### Concepto
+
+Extender la Malla Local al segundo buscador más grande del mundo: YouTube.
+Google NO reemplaza YouTube con AI Overviews porque YouTube es de Google.
+Los videos que los mecánicos ya envían se publican con SEO optimizado y se
+embeben en las fichas del directorio.
+
+### Por qué funciona
+
+- YouTube es el 2do buscador del mundo (Google lo es 1ro)
+- AI Overviews de Google NO afectan YouTube (es su propia plataforma)
+- Los videos generan autoridad de marca independiente del SEO web
+- Los videos embebidos en fichas del directorio aumentan tiempo en página (SEO signal)
+- Contenido evergreen: los tutoriales generan views durante años
+
+### Plan de contenido (6 tipos)
+
+1. **Trabajos reales** — videos que envían los mecánicos (before/during/after)
+   - Título SEO: "Cambio de Embrague Toyota Corolla en Santiago — LLANOCAR"
+   - Duración: 30-90 segundos
+   - Link en descripción: /llanocar-cl-mecanico-a-domicilio
+
+2. **Tutoriales cortos** — contenido evergreen educativo
+   - "¿Cómo saber si necesitas cambiar los frenos?"
+   - "¿Qué hacer si tu auto no parte en la mañana?"
+   - Generan suscriptores que después buscan talleres
+
+3. **Presentación de cada taller** — 1 video por negocio
+   - "Mecánico a Domicilio en Pudahuel — LLANOCAR Servicios Automotrices"
+   - Embed en la ficha del directorio
+
+4. **Recorridos por comuna**
+   - "Mecánicos en San Miguel — Directorio Mecánico247"
+   - Link a /search?comuna=san-miguel
+
+5. **Testimonios de clientes reales**
+   - Videos de clientes satisfechos enviados por los mecánicos
+
+6. **Tips de mantenimiento estacional**
+   - "Prepara tu auto para el invierno en Santiago"
+   - "Mantención de verano: aire acondicionado"
+
+### SEO de YouTube (por video)
+
+- Título: keyword + comuna + nombre del taller
+- Descripción primera línea: link directo al directorio
+- Tags: mecánico, santiago, automotriz, [comuna], [servicio]
+- Thumbnail: generado con IA (imagen del trabajo + texto grande + logo)
+- Playlists: "Trabajos Realizados", "Tutoriales", "Por Comuna", "Por Taller"
+
+### Integración con directorio
+
+- Cada ficha de negocio tiene un video de YouTube embebido
+- Sección "Galería de Videos" en el directorio (últimos videos del canal)
+- Videos linkean al directorio en la descripción (backlink YouTube → web)
+
+### Plan de ejecución
+
+| Semana | Acción |
+|---|---|
+| 1 | Crear canal "Mecánico247 En Santiago" |
+| 1 | Subir 5 videos que ya existen (trabajos reales de mecánicos) |
+| 2 | Generar thumbnails con IA |
+| 2 | Optimizar títulos + descripciones + tags |
+| 3 | Embed primer video en ficha de taller en directorio |
+| 3-4 | Subir 2 videos/semana consistentemente |
+| 5+ | 1 video/semana mínimo |
+
+### Costo
+
+$0. YouTube es gratis. Los videos ya existen. Thumbnails con IA. SEO con IA.
+
+---
+
+## Estrategia 3: Malla Móvil (App + Estrellas de Google)
+
+**Estado:** Pendiente de ejecución
+**Nombre:** Malla Móvil
+**Dependencias:** Google Business Profile API access (Service Account)
+**Tiempo estimado:** PWA 1-2 semanas + app nativa 1-2 meses
+
+### Concepto
+
+Convertir el directorio en una app móvil instalable que muestra las estrellas
+y reviews reales de Google Business Profile de cada taller, sincronizadas
+cada 24 horas. La app funciona como destino directo (no depende de Google Search).
+
+### Por qué funciona
+
+- Si Google elimina el SERP tradicional (AI Overviews), la app sigue funcionando
+- Estrellas reales de Google = credibilidad que ninguna app competidora tiene
+- Solo talleres verificados de la Malla Local (calidad sobre cantidad)
+- Derivación inteligente: 3 preguntas → taller óptimo
+- WhatsApp directo desde la app
+- Push notifications para promociones y recordatorios de mantención
+
+### Fases
+
+**Fase 1 — PWA (1-2 semanas, $0)**
+- Convertir directorio existente en PWA instalable
+- Service worker para offline
+- "Agregar a pantalla de inicio" en iOS + Android
+- Push notifications vía OneSignal (gratis hasta 10k usuarios)
+
+**Fase 2 — Google Business Profile API (1 semana)**
+- Crear Service Account en Google Cloud Console
+- Habilitar Google Business Profile API
+- Cada taller da acceso al Service Account en su GBP (gestionado por agencia)
+- Cron job diario (Cloudflare Workers Cron) consulta GBP API
+- Guarda rating + review_count + reviews en D1
+
+**Fase 3 — Frontend estrellas (1 semana)**
+- Cards de negocio muestran: "4.8 estrellas (47 reviews)" actualizado
+- Ficha de detalle: sección "Reviews de Google" con últimas 5 reviews
+- Filtro de búsqueda: ordenar por rating
+- Schema: nuevo ALTER TABLE para gbp_rating, gbp_review_count, gbp_place_id
+
+**Fase 4 — Features avanzadas (2-4 semanas)**
+- Filtros: comuna + categoría + rating + servicio
+- Derivación inteligente (3 preguntas → taller óptimo)
+- Login de usuarios (Google OAuth)
+- Talleres favoritos
+- Historial de contactos
+- Recordatorio de mantención por kilometraje
+
+**Fase 5 — App nativa (1-2 meses, ~$25 USD/mes)**
+- React Native / Expo
+- Publicación en App Store + Google Play
+- GPS: talleres cercanos con mapa nativo
+- Push notifications nativas
+- Login con Google nativo
+
+### Schema D1 necesario (nuevas columnas/tablas)
+
+```sql
+ALTER TABLE EnsanMeca_businesses ADD COLUMN gbp_rating REAL;
+ALTER TABLE EnsanMeca_businesses ADD COLUMN gbp_review_count INTEGER;
+ALTER TABLE EnsanMeca_businesses ADD COLUMN gbp_place_id TEXT;
+
+CREATE TABLE EnsanMeca_reviews (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  business_id INTEGER,
+  author TEXT,
+  rating INTEGER,
+  text TEXT,
+  gbp_review_id TEXT UNIQUE,
+  created_at TEXT,
+  FOREIGN KEY (business_id) REFERENCES EnsanMeca_businesses(id)
+);
+```
+
+### Cron job (Cloudflare Workers Cron Trigger)
+
+```
+Cada 24h a las 03:00 AM:
+1. Para cada negocio con gbp_place_id:
+   a. Consultar GBP API: GET reviews
+   b. Actualizar gbp_rating + gbp_review_count en EnsanMeca_businesses
+   c. Insertar reviews nuevas en EnsanMeca_reviews (INSERT OR IGNORE por gbp_review_id)
+2. Log de sync en EnsanMeca_settings
+```
+
+### Features que hacen la app ÚNICA
+
+1. Estrellas de Google en tiempo real — nadie más en Chile hace esto para mecánicos
+2. Solo talleres verificados de la malla — no es directorio abierto, es red curada
+3. Videos de trabajos reales — cada ficha tiene YouTube embebido
+4. Derivación inteligente — 3 preguntas → match óptimo, no listado plano
+5. WhatsApp directo — un click desde la app al taller correcto
+
+### Costo
+
+- Fases 1-4: $0 (Cloudflare + Google APIs + OneSignal free tier)
+- Fase 5: ~$25 USD/mes (Expo EAS para build + deploy a stores)
+
+### Lo que se necesita para empezar
+
+1. Crear Service Account en Google Cloud Console (guion paso a paso pendiente)
+2. Cada taller debe dar acceso al Service Account en su GBP (agencia lo gestiona)
+3. Decidir PWA primero vs app nativa directa (recomendado: PWA primero)
+
+---
+
+## Estrategia 4: Panel247 (Dashboard de Monitoreo)
+
+**Estado:** Pendiente de ejecución
+**Nombre:** Panel247
+**Dependencias:** Google Cloud Service Account con acceso a Search Console + GA4 + GBP de todos los clientes
+**Tiempo estimado:** 7-10 días
+
+### Concepto
+
+Dashboard unificado que muestra datos de Search Console + GA4 + Google Business Profile
+de TODOS los clientes en una sola pantalla. Permite ver qué sitio genera más tráfico,
+qué keyword cae, qué GBP necesita posts, qué cliente está en riesgo.
+
+### Niveles
+
+**Nivel Básico:** Dashboard estático HTML+JS con datos de Search Console + GA4 de 1 cliente.
+**Nivel Intermedio:** Multi-cliente agregado con cron job diario + comparativas.
+**Nivel Avanzado:** Tracking de leads (g-XX/t-XX) + GBP + alertas proactivas + IA recomendaciones.
+
+### Stack
+
+- Frontend: Astro estático en Cloudflare Pages
+- Backend: Cloudflare Pages Functions
+- DB: Cloudflare D1 (métricas_diarias, keywords, alertas)
+- Cron: Cloudflare Workers Cron Trigger (03:00 AM diario)
+- Auth: Cloudflare Access (Zero Trust, gratis hasta 50 usuarios)
+- APIs: Search Console API + GA4 Data API + GBP API
+
+### Lo que se necesita para empezar
+
+1. Google Cloud Console con Service Account
+2. Compartir cada propiedad Search Console + GA4 + GBP con el Service Account
+3. Subdominio para el panel (sugerido: panel.mundonet.app)
+4. Confirmar auth con Cloudflare Access
+
+---
+
+## Resumen de estrategias
+
+| # | Nombre | Estado | Tiempo | Costo | Descripción |
+|---|---|---|---|---|---|
+| 1 | Malla Local | Documentado + parcialmente implementado | Ongoing | $0 | Hub-and-spoke + cross-promoción + tracking |
+| 2 | Malla Video | Pendiente | 1 sem setup + ongoing | $0 | Canal YouTube + SEO + embed en directorio |
+| 3 | Malla Móvil | Pendiente | 2-6 sem | $0-$25/mes | PWA/app con estrellas reales de Google |
+| 4 | Panel247 | Pendiente | 7-10 días | $0 | Dashboard multi-cliente Search Console + GA4 + GBP |
+
+### Orden recomendado de ejecución
+
+1. **Panel247** — sin datos, no puedes optimizar. Prioridad 1.
+2. **Malla Video** — videos ya existen, solo subir con SEO. Quick win.
+3. **Malla Móvil** — requiere GBP API access. Después del dashboard.
+4. **Malla Local expansión** — captar más clientes con datos del dashboard.
+
+---
+
+## Credenciales y acceso
+
+- **Cloudflare account:** bboymak3 (6fc12c9a89723c0039cf189380c0b02f)
+- **GitHub:** bboymak3/mecanico247-en-santiago
+- **D1:** generico_db (uuid 38dd85ba-03dc-4937-af19-4d1c41a18f27)
+- **R2:** ensan-meca-images
+- **Google verification:** DRW4YFTfGjr1XCCprRbvBijLe0C12533-CdghNfldL0
+- **Google Analytics:** G-KBV8M0TFFV (pendiente configurar)
+- **GTM:** pendiente
+
+---
+
+_Última actualización: Diciembre 2026_
+_Autor: soluciones360_
