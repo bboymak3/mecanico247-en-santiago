@@ -14,6 +14,7 @@ import { ensureSchema } from './_lib/shared.js';
 
 const ORIGIN = 'https://mecanico247.en-santiago.com';
 const SITE = 'Mecánico247 En Santiago';
+const RESERVED = new Set(['search', 'marketplace', 'login', 'admin', 'business', 'api', 'css', 'js', 'images', 'home']);
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]));
 const clip = (s, n) => { s = String(s ?? '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s; };
@@ -33,6 +34,9 @@ function seoBlock(b, slug) {
     image,
     ...(b.phone ? { telephone: b.phone } : {}),
     ...(b.email ? { email: b.email } : {}),
+    ...(b.website ? { sameAs: [b.website] } : {}),
+    areaServed: { '@type': 'City', name: b.ciudad || 'Santiago' },
+    isPartOf: { '@type': 'WebSite', name: SITE, url: `${ORIGIN}/` },
     address: {
       '@type': 'PostalAddress',
       ...(b.address ? { streetAddress: b.address } : {}),
@@ -41,6 +45,16 @@ function seoBlock(b, slug) {
       addressCountry: 'CL',
     },
   };
+  const crumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${ORIGIN}/` },
+      { '@type': 'ListItem', position: 2, name: 'Talleres', item: `${ORIGIN}/search` },
+      { '@type': 'ListItem', position: 3, name: b.name, item: url },
+    ],
+  };
+  const ldAll = [ld, crumbs].map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n');
   return {
     title,
     head: `<link rel="canonical" href="${url}">
@@ -52,7 +66,7 @@ function seoBlock(b, slug) {
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${esc(image)}">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`,
+${ldAll}`,
     desc,
   };
 }
@@ -65,6 +79,11 @@ async function template(env, request) {
 export async function onRequestGet(context) {
   const { request, env, params } = context;
   const slug = String(params.slug || '').toLowerCase();
+
+  // Archivos estáticos (sitemap.xml, robots.txt, manifest.json, google*.html, etc.)
+  // y rutas reservadas: NO son fichas → dejar que Pages sirva el asset.
+  if (slug.includes('.') || RESERVED.has(slug)) return context.next();
+
   let html = await template(env, request);
   if (!html) return new Response('Business page template not found', { status: 500 });
 
@@ -72,7 +91,7 @@ export async function onRequestGet(context) {
   try {
     await ensureSchema(env);
     biz = await env.DB.prepare(
-      "SELECT name, short_description, comuna, ciudad, region, address, phone, email, logo, banner FROM EnsanMeca_businesses WHERE slug = ? AND status = 'approved'"
+      "SELECT name, short_description, comuna, ciudad, region, address, phone, email, website, logo, banner FROM EnsanMeca_businesses WHERE slug = ? AND status = 'approved'"
     ).bind(slug).first();
   } catch (e) {
     // Si D1 falla, servir la plantilla (el JS cliente mostrará el error) sin cachear
@@ -100,5 +119,6 @@ export async function onRequestGet(context) {
 
 export async function onRequestHead(context) {
   const res = await onRequestGet(context);
+  if (res.status === 200 && !res.headers.get('Content-Type')?.startsWith('text/html')) return res;
   return new Response(null, { status: res.status, headers: res.headers });
 }
