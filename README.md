@@ -19,7 +19,8 @@ mecanico247-en-santiago/
 ├── login/index.html        # Login + setup admin
 ├── admin/index.html        # Panel CRUD (talleres, productos, categorías)
 ├── functions/
-│   ├── [slug].js           # Catch-all: /slug → sirve ficha de negocio
+│   ├── [slug].js           # Catch-all: /slug → ficha con SEO en servidor (title, description,
+│   │                       #   canonical, OG, JSON-LD) desde D1; 404 real si el slug no existe
 │   ├── _lib/shared.js      # JWT, CORS, ensureSchema, slugify
 │   └── api/
 │       ├── auth/           # setup, login, me
@@ -29,15 +30,17 @@ mecanico247-en-santiago/
 │       ├── upload.js       # POST imagen a R2
 │       ├── serve.js        # GET imagen desde R2
 │       └── home-data.js    # GET datos agregados para index
-├── css/styles.css          # Paleta rojo/gris/blanco/negro + verde (bullets)
+├── css/styles.css          # Paleta rojo/gris/blanco/negro + verde + capa iOS (safe-area, 16px, 44px)
+├── images/                 # favicon.svg, apple-touch-icon.png (180), icon-192/512.png, og-image.jpg (1200x630)
 ├── js/                     # app.js, business.js, search.js, admin.js
 ├── schema.sql              # Esquema D1 con prefijo EnsanMeca_
-├── sitemap.xml             # 12 URLs (home, search, marketplace + 9 talleres)
+├── sitemap.xml             # 12 URLs (home, search, marketplace + 9 talleres) — https://mecanico247.en-santiago.com/sitemap.xml
 ├── robots.txt              # Allow /, Disallow /admin /api/
-├── manifest.json           # PWA manifest
+├── google7a5c4682e9b25d4f.html  # Verificación Search Console (archivo HTML)
+├── manifest.json           # PWA manifest (iconos PNG 192/512)
 ├── wrangler.toml           # Bindings D1 + R2 + env vars
 ├── _headers                # Security + CORS headers
-└── _redirects              # /home → /
+└── _redirects              # /home → / (301)
 ```
 
 ---
@@ -82,7 +85,39 @@ mecanico247-en-santiago/
 
 **URL:** https://mecanico247.en-santiago.com/admin
 **Usuario:** admin@mecanico247.cl
-**Password:** mecanico247admin (cambiar después)
+**Password:** definida en `/login` (setup inicial). No se documenta aquí; cámbiala si usaste la de ejemplo anterior.
+
+---
+
+## iOS / iPhone
+
+El sitio está optimizado para Safari iOS y para instalarse en la pantalla de inicio:
+
+- `viewport-fit=cover` + `env(safe-area-inset-*)` (notch, Dynamic Island y barra de gestos).
+- `apple-mobile-web-app-capable`, `status-bar-style=black-translucent` (la barra negra del navbar se integra con la hora/batería) y `apple-mobile-web-app-title`.
+- `apple-touch-icon` 180×180 (`/images/apple-touch-icon.png`) y `manifest.json` con iconos PNG 192/512.
+- Inputs y selects a 16px en móvil (iOS no hace zoom al enfocar), `appearance: none`, objetivos táctiles ≥ 44px, `-webkit-text-size-adjust`, `100dvh` en el menú, feedback `:active` y `prefers-reduced-motion`.
+- `format-detection: telephone=no` (los teléfonos son enlaces `tel:`/WhatsApp explícitos).
+
+---
+
+## SEO y Search Console
+
+**Propiedad:** `https://mecanico247.en-santiago.com/` (verificada con meta tag + archivo `google7a5c4682e9b25d4f.html`).
+
+- **Sitemap:** `https://mecanico247.en-santiago.com/sitemap.xml` (12 URLs, XML válido, solo URLs indexables con dominio canónico). Declarado también en `robots.txt`. Al agregar un negocio nuevo hay que sumar su `/slug` al sitemap y actualizar `lastmod`.
+- **Meta descriptions** (≤160 caracteres) únicas en home, `/search` y `/marketplace`; en cada ficha se generan en el servidor desde `short_description`.
+- **Canonical + Open Graph + Twitter Card** en páginas públicas; JSON-LD `WebSite` + `Organization` en home y `AutomotiveBusiness` en cada ficha.
+- **No indexables:** `/admin` y `/login` (`noindex`), `/api/` bloqueado en robots.
+- **404 reales:** slugs inexistentes o no aprobados devuelven HTTP 404 (antes 200 → "soft 404").
+- **`/home`** redirige 301 a `/`.
+
+### Pasos manuales pendientes en Search Console
+
+1. Sitemaps → enviar `sitemap.xml` y confirmar "Correcto" con 12 URLs descubiertas.
+2. Inspección de URL → probar `/` y 2–3 fichas, "Solicitar indexación".
+3. Revisar Páginas → "No indexadas" tras 1–2 semanas (esperado: `/admin`, `/login`).
+4. Cuando exista, enlazar la propiedad con GA4 (`G-KBV8M0TFFV`, pendiente de instalar el tag).
 
 ---
 

@@ -1,40 +1,104 @@
 // functions/[slug].js
 // Sirve la ficha de negocio para URLs limpias tipo /gruas-en-santiago
-// SIN _redirects — la función intercepta el path directamente.
 //
 // Cloudflare Pages sirve estáticos ANTES que las Functions, así que:
-// - /search → sirve /search/index.html (estático, no llega aquí)
-// - /login → sirve /login/index.html (estático, no llega aquí)
-// - /gruas-en-santiago → NO existe estático → llega aquí → sirve /business/index.html
+// - /search, /login, /marketplace → HTML estático (no llegan aquí)
+// - /gruas-en-santiago → no existe estático → llega aquí
 //
-// El JS del cliente (business.js) extrae el slug del pathname y carga los datos vía API.
+// SEO: se consulta D1 y se inyectan en el <head> title, meta description,
+// canonical, Open Graph y JSON-LD (LocalBusiness) para que Google los vea sin
+// ejecutar JS. Si el slug no existe o no está aprobado se responde 404 real
+// (evita "soft 404" en Search Console).
+
+import { ensureSchema } from './_lib/shared.js';
+
+const ORIGIN = 'https://mecanico247.en-santiago.com';
+const SITE = 'Mecánico247 En Santiago';
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]));
+const clip = (s, n) => { s = String(s ?? '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s; };
+
+function seoBlock(b, slug) {
+  const url = `${ORIGIN}/${slug}`;
+  const title = clip(`${b.name} — ${SITE}`, 70);
+  const fallback = `${b.name}${b.comuna ? ' en ' + b.comuna : ' en Santiago'}. Contacta directo al taller, sin intermediarios.`;
+  const desc = clip(b.short_description || fallback, 160);
+  const image = b.banner || b.logo ? `${ORIGIN}/api/serve?key=${encodeURIComponent(b.banner || b.logo)}` : `${ORIGIN}/images/og-image.jpg`;
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'AutomotiveBusiness',
+    name: b.name,
+    url,
+    description: desc,
+    image,
+    ...(b.phone ? { telephone: b.phone } : {}),
+    ...(b.email ? { email: b.email } : {}),
+    address: {
+      '@type': 'PostalAddress',
+      ...(b.address ? { streetAddress: b.address } : {}),
+      addressLocality: b.comuna || b.ciudad || 'Santiago',
+      addressRegion: b.region || 'Región Metropolitana',
+      addressCountry: 'CL',
+    },
+  };
+  return {
+    title,
+    head: `<link rel="canonical" href="${url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${SITE}">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${esc(image)}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`,
+    desc,
+  };
+}
+
+async function template(env, request) {
+  const res = await env.ASSETS.fetch(new Request(new URL('/business/index.html', request.url)));
+  return res.ok ? res.text() : null;
+}
 
 export async function onRequestGet(context) {
-  const { request, env } = context;
+  const { request, env, params } = context;
+  const slug = String(params.slug || '').toLowerCase();
+  let html = await template(env, request);
+  if (!html) return new Response('Business page template not found', { status: 500 });
 
-  // Obtener el HTML estático de /business/index.html vía el binding ASSETS
-  const businessPageUrl = new URL('/business/index.html', request.url);
-  const assetResponse = await env.ASSETS.fetch(new Request(businessPageUrl));
-
-  if (!assetResponse.ok) {
-    return new Response('Business page template not found', { status: 500 });
+  let biz = null;
+  try {
+    await ensureSchema(env);
+    biz = await env.DB.prepare(
+      "SELECT name, short_description, comuna, ciudad, region, address, phone, email, logo, banner FROM EnsanMeca_businesses WHERE slug = ? AND status = 'approved'"
+    ).bind(slug).first();
+  } catch (e) {
+    // Si D1 falla, servir la plantilla (el JS cliente mostrará el error) sin cachear
+    return new Response(html, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Retry-After': '60' } });
   }
 
-  const html = await assetResponse.text();
+  if (!biz) {
+    return new Response(html, {
+      status: 404,
+      headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=60', 'X-Robots-Tag': 'noindex' },
+    });
+  }
 
-  // Retornar el HTML con content-type correcto
+  const seo = seoBlock(biz, slug);
+  html = html
+    .replace(/<title id="pageTitle">.*?<\/title>/, `<title id="pageTitle">${esc(seo.title)}</title>`)
+    .replace(/<meta id="metaDescription"[^>]*>/, `<meta id="metaDescription" name="description" content="${esc(seo.desc)}">`)
+    .replace(/<!--SEO_HEAD--><meta name="robots" content="noindex">/, seo.head);
+
   return new Response(html, {
     status: 200,
-    headers: {
-      'Content-Type': 'text/html; charset=utf-8',
-      'Cache-Control': 'public, max-age=0, must-revalidate',
-    },
+    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, must-revalidate' },
   });
 }
 
 export async function onRequestHead(context) {
-  return new Response(null, {
-    status: 200,
-    headers: { 'Content-Type': 'text/html; charset=utf-8' },
-  });
+  const res = await onRequestGet(context);
+  return new Response(null, { status: res.status, headers: res.headers });
 }

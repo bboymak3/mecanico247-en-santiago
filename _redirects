@@ -1,2 +1,2 @@
-# Solo URLs específicas — el catch-all lo maneja /functions/[slug].js
-/home / 200
+# Duplicados: /home redirige permanentemente al inicio (evita contenido duplicado)
+/home / 301
