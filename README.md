@@ -21,6 +21,7 @@ mecanico247-en-santiago/
 ├── functions/
 │   ├── [slug].js           # Catch-all: /slug → ficha con SEO en servidor (title, description,
 │   │                       #   canonical, OG, JSON-LD) desde D1; 404 real si el slug no existe
+│   ├── sitemap.xml.js      # GET /sitemap.xml dinámico desde D1 (3 páginas + cada taller aprobado)
 │   ├── _lib/shared.js      # JWT, CORS, ensureSchema, slugify
 │   └── api/
 │       ├── auth/           # setup, login, me
@@ -34,7 +35,6 @@ mecanico247-en-santiago/
 ├── images/                 # favicon.svg, apple-touch-icon.png (180), icon-192/512.png, og-image.jpg (1200x630)
 ├── js/                     # app.js, business.js, search.js, admin.js
 ├── schema.sql              # Esquema D1 con prefijo EnsanMeca_
-├── sitemap.xml             # 12 URLs (home, search, marketplace + 9 talleres) — https://mecanico247.en-santiago.com/sitemap.xml
 ├── robots.txt              # Allow /, Disallow /admin /api/
 ├── google7a5c4682e9b25d4f.html  # Verificación Search Console (archivo HTML)
 ├── manifest.json           # PWA manifest (iconos PNG 192/512)
@@ -105,7 +105,7 @@ El sitio está optimizado para Safari iOS y para instalarse en la pantalla de in
 
 **Propiedad:** `https://mecanico247.en-santiago.com/` (verificada con meta tag + archivo `google7a5c4682e9b25d4f.html`).
 
-- **Sitemap:** `https://mecanico247.en-santiago.com/sitemap.xml` (12 URLs, XML válido, solo URLs indexables con dominio canónico). Declarado también en `robots.txt`. Al agregar un negocio nuevo hay que sumar su `/slug` al sitemap y actualizar `lastmod`.
+- **Sitemap:** `https://mecanico247.en-santiago.com/sitemap.xml`, generado por `functions/sitemap.xml.js` desde D1 (home, `/search`, `/marketplace` + cada taller aprobado con su `updated_at`). Los negocios nuevos aparecen solos. Declarado en `robots.txt`.
 - **Meta descriptions** (≤160 caracteres) únicas en home, `/search` y `/marketplace`; en cada ficha se generan en el servidor desde `short_description`.
 - **Canonical + Open Graph + Twitter Card** en páginas públicas; JSON-LD `WebSite` + `Organization` en home y `AutomotiveBusiness` en cada ficha.
 - **No indexables:** `/admin` y `/login` (`noindex`), `/api/` bloqueado en robots.
@@ -114,7 +114,7 @@ El sitio está optimizado para Safari iOS y para instalarse en la pantalla de in
 
 ### Pasos manuales pendientes en Search Console
 
-1. Sitemaps → enviar `sitemap.xml` y confirmar "Correcto" con 12 URLs descubiertas.
+1. Sitemaps → enviar `sitemap.xml` y confirmar "Correcto" con 12 URLs descubiertas (3 páginas + 9 talleres).
 2. Inspección de URL → probar `/` y 2–3 fichas, "Solicitar indexación".
 3. Revisar Páginas → "No indexadas" tras 1–2 semanas (esperado: `/admin`, `/login`).
 4. Cuando exista, enlazar la propiedad con GA4 (`G-KBV8M0TFFV`, pendiente de instalar el tag).
