@@ -30,8 +30,28 @@
       }
     }
 
+    var car = document.querySelector('[data-veh-carousel]');
+    var carCards = car ? Array.prototype.slice.call(car.querySelectorAll('.veh-card')) : [];
+    if (car) {
+      var wrap = car.parentNode;
+      [['left', -1], ['right', 1]].forEach(function (d) {
+        var btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'mini-arrow mini-arrow-' + d[0];
+        btn.setAttribute('aria-label', d[1] < 0 ? 'Anterior' : 'Siguiente');
+        btn.innerHTML = '<i class="fas fa-chevron-' + d[0] + '"></i>';
+        btn.addEventListener('click', function () { car.scrollBy({ left: d[1] * 260, behavior: 'smooth' }); });
+        wrap.appendChild(btn);
+      });
+    }
     function apply() {
       var visible = 0;
+      var ct = document.querySelector('[data-car-titulo]');
+      if (ct) ct.textContent = marca ? 'Fichas de modelos ' + marca : 'Fichas de modelos';
+      carCards.forEach(function (c) {
+        var ok = !marca || (c.getAttribute('data-marca') || '').toLowerCase() === marca.toLowerCase();
+        c.style.display = ok ? '' : 'none';
+      });
+      if (car) car.scrollLeft = 0;
       var rt = document.querySelector('[data-rec-titulo]');
       if (rt) rt.textContent = marca ? 'Talleres recomendados para tu ' + marca : 'Talleres recomendados para tu vehículo';
       cards.forEach(function (card) {

@@ -117,7 +117,7 @@ def head(title, description, canonical, og_type="website", schema=None, extra_he
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="/css/styles.css?v=10">
-<link rel="stylesheet" href="/css/contenido.css?v=3">
+<link rel="stylesheet" href="/css/contenido.css?v=4">
 {extra_head}{schemas}</head>
 <body>
 """
@@ -592,6 +592,14 @@ def vehiculos_index():
     <p class="section-sub">El directorio cubre las 52 comunas de la Región Metropolitana. Estas son algunas de las más consultadas.</p>
     <div class="chips">{comunas_chips}</div>
     <div class="page-actions" style="margin-top:18px"><a class="btn-outline" href="/comunas/"><i class="fas fa-map"></i> Ver las 52 comunas</a></div>
+  </div>
+</section>
+
+<section class="page-section" id="modelos-carrusel">
+  <div class="container">
+    <h2><i class="fas fa-car-side"></i> <span data-car-titulo>Fichas de modelos</span></h2>
+    <p class="section-sub">Desliza para ver los modelos. Toca una ficha para saber qué revisar y cómo buscar talleres.</p>
+    <div class="mini-wrap"><div class="mini-scroll veh-carousel" data-veh-carousel tabindex="0" aria-label="Fichas de modelos">{''.join(veh_card(v, 'Ver ficha y talleres') for v in VEHICULOS)}</div></div>
   </div>
 </section>
 

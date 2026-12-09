@@ -587,3 +587,9 @@
 .rec-details > summary::-webkit-details-marker { display: none; }
 .rec-details > summary .rec-chev { margin-left: auto; transition: transform .2s; }
 .rec-details[open] > summary .rec-chev { transform: rotate(180deg); }
+
+/* Carrusel de fichas de modelos (landing de marcas) */
+.veh-carousel .veh-card { flex: 0 0 220px; scroll-snap-align: start; }
+@media (max-width: 575.98px) { .veh-carousel .veh-card { flex-basis: 62vw; } }
+.veh-carousel .veh-card { display: flex; flex-direction: column; }
+.veh-carousel .veh-card .body { display: flex; flex-direction: column; gap: 2px; }
