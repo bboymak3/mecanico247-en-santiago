@@ -39,7 +39,7 @@ mecanico247-en-santiago/
 │       ├── upload.js       # POST imagen a R2
 │       ├── serve.js        # GET imagen desde R2
 │       └── home-data.js    # GET datos agregados para index
-├── servicios/              # GENERADO: índice /servicios/ + 1 landing por servicio (51)
+├── servicios/              # GENERADO: índice /servicios/ + 1 landing por servicio (55)
 ├── data/servicios.json     # Fuente de los servicios: texto, FAQ y negocios que lo ofrecen
 ├── css/styles.css          # Paleta rojo/gris/blanco/negro + verde + capa iOS (safe-area, 16px, 44px)
 ├── css/contenido.css       # Estilos de blog, comunas, vehículos, mapa y bloques de la home
@@ -133,9 +133,17 @@ Pasos manuales:
 
 ---
 
+## Tienda Optimus (productos)
+
+La ficha `optimuscarscl-tienda` (business_id 127) es una **tienda**: sus 166 productos viven en `EnsanMeca_products` (10 categorías) y se listan en `/marketplace/` con buscador, filtro por categoría, paginación y botón de WhatsApp.
+- Precios = catálogo PDF de tienda.optimuscars.cl **+20 %** (ej. 151.000 → 181.200). 38 productos sin precio se muestran como "Precio a consultar".
+- Imágenes en `images/productos/<slug>.jpg`, servidas por `/api/serve?key=static/productos/<slug>.jpg` (ver `functions/api/serve.js`).
+- Carga registrada en `migrations/2026-12-09-productos-optimus.sql` (ya aplicada; idempotente por slug).
+- Tienda Optimus no figura en las landings de servicios; "Tapizado de Volantes" se mantiene sin servicios adicionales.
+
 ## Servicios (landings)
 
-`/servicios/` lista los **51 servicios** del directorio en 6 categorías (mecánica, electromecánica, seguridad y accesorios, autolavado y estética, grúas, tapizado). Cada servicio tiene su landing `/servicios/<slug>` con: qué es y cuándo lo necesitas, qué consultar antes de contratar, preguntas frecuentes, otros servicios de la categoría y, al final, un **carrusel desplazable de fichas pequeñas** con los negocios que lo ofrecen (destacados con badge y botón de WhatsApp, en el orden `sort_order` del directorio). JSON-LD `Service` + `FAQPage` + `BreadcrumbList`.
+`/servicios/` lista los **55 servicios** del directorio en 6 categorías (mecánica, electromecánica, seguridad y accesorios, autolavado y estética, grúas, tapizado). Cada servicio tiene su landing `/servicios/<slug>` con: qué es y cuándo lo necesitas, qué consultar antes de contratar, preguntas frecuentes, otros servicios de la categoría y, al final, un **carrusel desplazable de fichas pequeñas** con los negocios que lo ofrecen (destacados con badge y botón de WhatsApp, en el orden `sort_order` del directorio). JSON-LD `Service` + `FAQPage` + `BreadcrumbList`.
 
 - **Fuente única:** `data/servicios.json` (servicios, textos y qué negocios los ofrecen, tomados de los menús de servicios de los sitios de cada negocio). Para agregar un servicio o asignarlo a un negocio se edita ese archivo y se ejecuta `python3 scripts/generate_content.py`.
 - El generador crea las páginas, el bloque de servicios de la home, `js/servicios-data.js` (usado por la ficha del negocio para enlazar sus servicios) y las URLs del sitemap.

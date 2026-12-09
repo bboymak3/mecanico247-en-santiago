@@ -8,6 +8,18 @@ export async function onRequestOptions() {
 export async function onRequestGet(context) {
   const { request, env } = context;
   try {
+    // Imágenes de productos guardadas en el repo: key = static/productos/<slug>.jpg
+    const reqKey = new URL(request.url).searchParams.get('key') || '';
+    if (/^static\/productos\/[a-z0-9-]+\.jpg$/.test(reqKey)) {
+      const asset = await env.ASSETS.fetch(new Request(new URL('/images/' + reqKey.slice(7), request.url)));
+      if (!asset.ok) return new Response('Imagen no encontrada', { status: 404 });
+      const h = new Headers(asset.headers);
+      h.set('Content-Type', 'image/jpeg');
+      h.set('Cache-Control', 'public, max-age=31536000, immutable');
+      h.set('Access-Control-Allow-Origin', '*');
+      return new Response(asset.body, { headers: h });
+    }
+
     if (!env.IMAGES_BUCKET) {
       return new Response('Bucket R2 no configurado', { status: 500 });
     }

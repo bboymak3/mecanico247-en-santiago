@@ -26,6 +26,7 @@
 <meta name="google-site-verification" content="DRW4YFTfGjr1XCCprRbvBijLe0C12533-CdghNfldL0" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="/css/styles.css?v=8">
+<link rel="stylesheet" href="/css/contenido.css?v=2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Productos", "url": "https://ensantiago.mecanico247.com/marketplace", "description": "Repuestos y productos automotrices de talleres de Santiago.", "isPartOf": {"@type": "WebSite", "name": "Mecánico247 En Santiago", "url": "https://ensantiago.mecanico247.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://ensantiago.mecanico247.com/"}, {"@type": "ListItem", "position": 2, "name": "Productos", "item": "https://ensantiago.mecanico247.com/marketplace"}]}</script>
 </head>
@@ -47,43 +48,96 @@
 </nav>
 
 <div class="search-wrap">
-  <h1 style="margin-bottom:24px;">Productos Automotrices</h1>
+  <h1 style="margin-bottom:8px;">Productos Automotrices</h1>
+  <p id="mkInfo" class="section-sub" style="color:var(--gray-500);margin-bottom:16px;"></p>
+  <div class="veh-search" style="margin-bottom:14px;max-width:520px">
+    <input class="veh-search-input" id="mkSearch" type="search" placeholder="Buscar producto, por ejemplo alarma, barra o Hilux" aria-label="Buscar producto">
+  </div>
+  <div class="blog-filter" id="mkCats" style="margin-bottom:20px"><button class="on" data-cat="">Todos</button></div>
   <div class="grid grid-products" id="productsGrid">
     <div class="loading">Cargando productos...</div>
   </div>
+  <div class="text-center mt-24"><button class="btn-outline" id="mkMore" type="button" style="display:none">Ver más productos</button></div>
 </div>
 
 <script>
 const $ = (s) => document.querySelector(s);
 function escapeHtml(s) { if(!s) return ''; return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c])); }
 function formatPrice(p) { if (!p) return ''; const n = typeof p === 'number' ? p : parseInt(p, 10); return isNaN(n) ? p : '$' + n.toLocaleString('es-CL'); }
-
-async function loadProducts() {
-  try {
-    const res = await fetch('/api/products?limit=100');
-    const data = await res.json();
-    const prods = data.products || [];
-    if (!prods.length) {
-      $('#productsGrid').innerHTML = '<div class="empty-state"><i class="fas fa-box-open"></i><h3>Pronto tendrá productos</h3><p>Los talleres están cargando su catálogo.</p></div>';
-      return;
-    }
-    $('#productsGrid').innerHTML = prods.map(p => `
-      <article class="product-card">
-        <div class="product-card-img" style="${p.image ? `background-image:url('/api/serve?key=${encodeURIComponent(p.image)}')` : ''}"></div>
-        <div class="product-card-body">
-          <div class="product-card-title">${escapeHtml(p.name)}</div>
-          ${p.business_name ? `<div class="product-card-business">${escapeHtml(p.business_name)}</div>` : ''}
-          ${p.description ? `<div style="font-size:0.8rem;color:var(--gray-500);margin-bottom:6px;">${escapeHtml(p.description)}</div>` : ''}
-          ${p.price ? `<div class="product-card-price">${formatPrice(p.price)}</div>` : ''}
-        </div>
-      </article>
-    `).join('');
-  } catch (e) {
-    $('#productsGrid').innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><h3>Error</h3><p>${e.message}</p></div>`;
-  }
+function waLink(p) {
+  const d = String(p.business_whatsapp || '').replace(/[^0-9]/g, '');
+  if (!d) return '';
+  const num = d.indexOf('56') === 0 ? d : '56' + d;
+  return 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola, vi el producto "' + p.name + '" en Mecánico247 y quiero consultar disponibilidad y precio.');
 }
 
-document.addEventListener('DOMContentLoaded', loadProducts);
+let state = { page: 1, q: '', cat: '', loading: false, total: 0 };
+const LIMIT = 24;
+
+function card(p) {
+  const wa = waLink(p);
+  return `
+      <article class="product-card">
+        <div class="product-card-img" style="${p.image ? `background-image:url('/api/serve?key=${encodeURIComponent(p.image)}')` : ''}" role="img" aria-label="${escapeHtml(p.name)}"></div>
+        <div class="product-card-body">
+          <div class="product-card-title">${escapeHtml(p.name)}</div>
+          ${p.category ? `<div style="font-size:0.75rem;color:var(--gray-500);margin-bottom:4px;">${escapeHtml(p.category)}</div>` : ''}
+          ${p.business_name ? `<div class="product-card-business">${escapeHtml(p.business_name)}</div>` : ''}
+          ${p.price ? `<div class="product-card-price">${formatPrice(p.price)}</div>` : '<div class="product-card-price" style="font-size:0.95rem;color:var(--gray-600)">Precio a consultar</div>'}
+          ${wa ? `<a class="btn-whatsapp" style="margin-top:10px" href="${wa}" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Consultar</a>` : ''}
+        </div>
+      </article>`;
+}
+
+async function loadProducts(reset) {
+  if (state.loading) return;
+  state.loading = true;
+  const grid = $('#productsGrid');
+  if (reset) { state.page = 1; grid.innerHTML = '<div class="loading">Cargando productos...</div>'; }
+  try {
+    const qs = new URLSearchParams({ limit: LIMIT, page: state.page });
+    if (state.q) qs.set('search', state.q);
+    if (state.cat) qs.set('category', state.cat);
+    const res = await fetch('/api/products?' + qs);
+    const data = await res.json();
+    const prods = data.products || [];
+    state.total = data.total || 0;
+    if (!prods.length && state.page === 1) {
+      grid.innerHTML = '<div class="empty-state"><i class="fas fa-box-open"></i><h3>Sin productos</h3><p>Prueba con otra búsqueda o categoría.</p></div>';
+    } else {
+      const html = prods.map(card).join('');
+      if (reset) grid.innerHTML = html; else grid.insertAdjacentHTML('beforeend', html);
+    }
+    $('#mkInfo').textContent = state.total + ' producto' + (state.total !== 1 ? 's' : '');
+    $('#mkMore').style.display = (state.page * LIMIT < state.total) ? '' : 'none';
+  } catch (e) {
+    grid.innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><h3>Error</h3><p>${escapeHtml(e.message)}</p></div>`;
+  } finally { state.loading = false; }
+}
+
+async function loadCats() {
+  try {
+    const r = await fetch('/api/products?facets=1'); const d = await r.json();
+    const box = $('#mkCats');
+    (d.categories || []).forEach(c => {
+      const b = document.createElement('button');
+      b.dataset.cat = c.category; b.textContent = c.category + ' (' + c.total + ')';
+      box.appendChild(b);
+    });
+    box.addEventListener('click', (ev) => {
+      const b = ev.target.closest('button'); if (!b) return;
+      state.cat = b.dataset.cat || '';
+      box.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      loadProducts(true);
+    });
+  } catch (e) { /* sin filtros */ }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadCats(); loadProducts(true);
+  let t; $('#mkSearch').addEventListener('input', (e) => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value.trim(); loadProducts(true); }, 300); });
+  $('#mkMore').addEventListener('click', () => { state.page++; loadProducts(false); });
+});
 </script>
 </body>
 </html>

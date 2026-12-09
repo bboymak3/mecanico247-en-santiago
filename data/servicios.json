@@ -89,7 +89,8 @@
     "Si el valor cambia por horario nocturno o festivo"
    ],
    "negocios": [
-    "mecanico-a-domicilio-247"
+    "mecanico-a-domicilio-247",
+    "electro-mecanico-a-domicilio"
    ]
   },
   {
@@ -110,7 +111,8 @@
    ],
    "negocios": [
     "mecanico-a-domicilio-247",
-    "dr-mecanico-automotriz"
+    "dr-mecanico-automotriz",
+    "electro-mecanico-a-domicilio"
    ]
   },
   {
@@ -133,7 +135,8 @@
     "mecanico-a-domicilio-247",
     "car-wash-hn-autolavado-en-santiago",
     "laminas-de-seguridad",
-    "dr-mecanico-automotriz"
+    "dr-mecanico-automotriz",
+    "electro-mecanico-a-domicilio"
    ]
   },
   {
@@ -241,7 +244,8 @@
     "mecanico-a-domicilio-247",
     "laminas-de-seguridad",
     "car-wash-hn-autolavado-en-santiago",
-    "dr-mecanico-automotriz"
+    "dr-mecanico-automotriz",
+    "electro-mecanico-a-domicilio"
    ]
   },
   {
@@ -349,7 +353,8 @@
     "mecanico-a-domicilio-247",
     "car-wash-hn-autolavado-en-santiago",
     "laminas-de-seguridad",
-    "dr-mecanico-automotriz"
+    "dr-mecanico-automotriz",
+    "electro-mecanico-a-domicilio"
    ]
   },
   {
@@ -371,7 +376,8 @@
    "negocios": [
     "mecanico-a-domicilio-247",
     "laminas-de-seguridad",
-    "car-wash-hn-autolavado-en-santiago"
+    "car-wash-hn-autolavado-en-santiago",
+    "electro-mecanico-a-domicilio"
    ]
   },
   {
@@ -412,7 +418,8 @@
     "Cuánto tiempo requieren con la puerta desarmada"
    ],
    "negocios": [
-    "car-wash-hn-autolavado-en-santiago"
+    "car-wash-hn-autolavado-en-santiago",
+    "electro-mecanico-a-domicilio"
    ]
   },
   {
@@ -433,7 +440,8 @@
    ],
    "negocios": [
     "laminas-de-seguridad",
-    "car-wash-hn-autolavado-en-santiago"
+    "car-wash-hn-autolavado-en-santiago",
+    "electro-mecanico-a-domicilio"
    ]
   },
   {
@@ -474,6 +482,66 @@
    ],
    "negocios": [
     "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "deteccion-de-fugas-de-corriente",
+   "nombre": "Detección de fugas de corriente",
+   "grupo": "electromecanica",
+   "icon": "fa-battery-quarter",
+   "resumen": "Búsqueda del circuito que consume batería con el auto apagado. Una fuga de corriente descarga la batería de un día para otro y suele deberse a cableado dañado, accesorios mal instalados o módulos que no se duermen.",
+   "senales": [
+    "La batería se descarga aunque sea nueva",
+    "El auto no parte después de varios días detenido",
+    "Hay accesorios instalados recientemente"
+   ],
+   "consultar": [
+    "Cómo miden el consumo y localizan el circuito",
+    "Si revisan también el alternador y la batería",
+    "Si el trabajo puede hacerse a domicilio"
+   ],
+   "negocios": [
+    "electro-mecanico-a-domicilio"
+   ]
+  },
+  {
+   "slug": "mantencion-de-inyeccion-electronica",
+   "nombre": "Mantención de inyección electrónica",
+   "grupo": "electromecanica",
+   "icon": "fa-gas-pump",
+   "resumen": "Limpieza y revisión del sistema de inyección de combustible: inyectores, cuerpo de aceleración y sensores asociados, para recuperar potencia, estabilidad en ralentí y menor consumo.",
+   "senales": [
+    "El motor vibra o se apaga en ralentí",
+    "Pérdida de potencia o consumo de combustible más alto",
+    "El testigo de motor se enciende"
+   ],
+   "consultar": [
+    "Qué elementos limpian o reemplazan",
+    "Si usan scanner para verificar el resultado",
+    "Cada cuánto kilometraje lo recomiendan para tu modelo"
+   ],
+   "negocios": [
+    "electro-mecanico-a-domicilio"
+   ]
+  },
+  {
+   "slug": "diagnostico-sensores-abs-esp",
+   "nombre": "Diagnóstico de sensores ABS/ESP",
+   "grupo": "electromecanica",
+   "icon": "fa-triangle-exclamation",
+   "resumen": "Diagnóstico de los sensores y del módulo de los sistemas de frenado antibloqueo (ABS) y de estabilidad (ESP), cuando se encienden sus testigos en el tablero.",
+   "senales": [
+    "Se enciende el testigo de ABS o de control de estabilidad",
+    "Se siente una vibración o un frenado distinto al habitual",
+    "Un sensor de rueda quedó sucio o dañado"
+   ],
+   "consultar": [
+    "Si diagnostican con scanner compatible con tu marca",
+    "Si reparan el sensor o el cableado antes de cambiar piezas",
+    "Si también revisan el sistema de frenos"
+   ],
+   "negocios": [
+    "electro-mecanico-a-domicilio"
    ]
   },
   {
@@ -679,6 +747,26 @@
    ]
   },
   {
+   "slug": "instalaciones-automotrices",
+   "nombre": "Instalaciones automotrices",
+   "grupo": "seguridad",
+   "icon": "fa-screwdriver-wrench",
+   "resumen": "Instalación de accesorios y equipos en el vehículo: alarmas, luces, radios, cámaras, sensores y otros dispositivos eléctricos, con cableado ordenado y sin dañar el sistema original.",
+   "senales": [
+    "Quieres agregar un accesorio eléctrico o electrónico a tu auto",
+    "Una instalación anterior quedó con cables sueltos o fallas",
+    "Necesitas que el accesorio no afecte la garantía ni el sistema eléctrico"
+   ],
+   "consultar": [
+    "Si la instalación es reversible y limpia",
+    "Qué fusibles y cableado utilizan",
+    "Garantía de la instalación y del equipo"
+   ],
+   "negocios": [
+    "electro-mecanico-a-domicilio"
+   ]
+  },
+  {
    "slug": "lavado-de-autos-a-mano",
    "nombre": "Lavado de autos a mano",
    "grupo": "autolavado",
@@ -777,7 +865,6 @@
    ],
    "negocios": [
     "car-wash-hn-autolavado-en-santiago",
-    "optimuscarscl-tienda",
     "laminas-de-seguridad"
    ]
   },
@@ -819,7 +906,6 @@
    ],
    "negocios": [
     "car-wash-hn-autolavado-en-santiago",
-    "optimuscarscl-tienda",
     "laminas-de-seguridad"
    ]
   },
@@ -920,7 +1006,6 @@
     "Cuánto tiempo hay que esperar para bajar los vidrios"
    ],
    "negocios": [
-    "optimuscarscl-tienda",
     "laminas-de-seguridad"
    ]
   },
@@ -941,7 +1026,6 @@
     "Si el vehículo se puede devolver a su color original"
    ],
    "negocios": [
-    "optimuscarscl-tienda",
     "laminas-de-seguridad"
    ]
   },

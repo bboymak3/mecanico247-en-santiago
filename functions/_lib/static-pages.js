@@ -163,6 +163,24 @@ export const STATIC_PAGES = [
     "lastmod": "2026-12-09"
   },
   {
+    "path": "/servicios/deteccion-de-fugas-de-corriente",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/mantencion-de-inyeccion-electronica",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/diagnostico-sensores-abs-esp",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
     "path": "/servicios/alarmas-para-auto",
     "changefreq": "monthly",
     "priority": "0.8",
@@ -218,6 +236,12 @@ export const STATIC_PAGES = [
   },
   {
     "path": "/servicios/vidrios-y-parabrisas",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/instalaciones-automotrices",
     "changefreq": "monthly",
     "priority": "0.8",
     "lastmod": "2026-12-09"

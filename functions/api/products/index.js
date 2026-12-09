@@ -25,6 +25,12 @@ export async function onRequestGet(context) {
       bindings.push(q, q);
     }
 
+    // Categorías con conteo (para los filtros del marketplace)
+    if (p.get('facets')) {
+      const f = await env.DB.prepare(`SELECT p.category, COUNT(*) AS total FROM EnsanMeca_products p WHERE p.status = 'active' AND p.category IS NOT NULL GROUP BY p.category ORDER BY MIN(p.id)`).all();
+      return json({ categories: f.results || [] });
+    }
+
     const page = parseInt(p.get('page') || '1', 10);
     const limit = Math.min(parseInt(p.get('limit') || '12', 10), 100);
     const offset = (page - 1) * limit;
@@ -32,11 +38,11 @@ export async function onRequestGet(context) {
     const where = conditions.join(' AND ');
     const rows = await env.DB.prepare(`
       SELECT p.id, p.name, p.slug, p.description, p.price, p.image, p.category, p.featured,
-             b.name as business_name, b.slug as business_slug
+             b.name as business_name, b.slug as business_slug, b.whatsapp as business_whatsapp, b.website as business_website
       FROM EnsanMeca_products p
       LEFT JOIN EnsanMeca_businesses b ON p.business_id = b.id
       WHERE ${where}
-      ORDER BY p.featured DESC, p.created_at DESC
+      ORDER BY p.featured DESC, p.created_at DESC, p.id ASC
       LIMIT ? OFFSET ?
     `).bind(...bindings, limit, offset).all();
 
