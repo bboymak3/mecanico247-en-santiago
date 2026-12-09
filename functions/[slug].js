@@ -19,7 +19,7 @@ const RESERVED = new Set(['search', 'marketplace', 'login', 'admin', 'business',
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]));
 const clip = (s, n) => { s = String(s ?? '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s; };
 
-function seoBlock(b, slug) {
+function seoBlock(b, slug, products = []) {
   const url = `${ORIGIN}/${slug}`;
   const title = clip(`${b.name} — ${SITE}`, 70);
   const fallback = `${b.name}${b.comuna ? ' en ' + b.comuna : ' en Santiago'}. Contacta directo al taller, sin intermediarios.`;
@@ -54,7 +54,30 @@ function seoBlock(b, slug) {
       { '@type': 'ListItem', position: 3, name: b.name, item: url },
     ],
   };
-  const ldAll = [ld, crumbs].map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n');
+  const until = new Date(Date.now() + 365 * 864e5).toISOString().slice(0, 10);
+  const seller = { '@type': 'AutomotiveBusiness', name: b.name, url };
+  // Solo productos con precio: Google exige offers con price para el rich result de producto.
+  const prodLd = products.filter((p) => Number(p.price) > 0).slice(0, 200).map((p) => ({
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: p.name,
+    sku: p.slug,
+    description: clip(p.description || p.name, 300),
+    ...(p.image ? { image: [`${ORIGIN}/api/serve?key=${encodeURIComponent(p.image)}`] } : {}),
+    ...(p.category ? { category: p.category } : {}),
+    brand: { '@type': 'Brand', name: b.name },
+    offers: {
+      '@type': 'Offer',
+      url,
+      priceCurrency: 'CLP',
+      price: String(Math.round(Number(p.price))),
+      priceValidUntil: until,
+      availability: 'https://schema.org/InStock',
+      itemCondition: 'https://schema.org/NewCondition',
+      seller,
+    },
+  }));
+  const ldAll = [ld, crumbs, ...prodLd].map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n');
   return {
     title,
     head: `<link rel="canonical" href="${url}">
@@ -88,11 +111,16 @@ export async function onRequestGet(context) {
   if (!html) return new Response('Business page template not found', { status: 500 });
 
   let biz = null;
+  let prods = [];
   try {
     await ensureSchema(env);
     biz = await env.DB.prepare(
       "SELECT name, short_description, comuna, ciudad, region, address, phone, email, website, logo, banner FROM EnsanMeca_businesses WHERE slug = ? AND status = 'approved'"
     ).bind(slug).first();
+    if (biz) {
+      const r = await env.DB.prepare("SELECT name, slug, description, price, category, image FROM EnsanMeca_products WHERE business_id = (SELECT id FROM EnsanMeca_businesses WHERE slug = ?) AND status = 'active' AND price > 0 ORDER BY featured DESC, id ASC LIMIT 200").bind(slug).all();
+      prods = r.results || [];
+    }
   } catch (e) {
     // Si D1 falla, servir la plantilla (el JS cliente mostrará el error) sin cachear
     return new Response(html, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Retry-After': '60' } });
@@ -105,7 +133,7 @@ export async function onRequestGet(context) {
     });
   }
 
-  const seo = seoBlock(biz, slug);
+  const seo = seoBlock(biz, slug, prods);
   html = html
     .replace(/<title id="pageTitle">.*?<\/title>/, `<title id="pageTitle">${esc(seo.title)}</title>`)
     .replace(/<meta id="metaDescription"[^>]*>/, `<meta id="metaDescription" name="description" content="${esc(seo.desc)}">`)
