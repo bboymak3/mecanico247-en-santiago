@@ -83,7 +83,6 @@ async function initBusiness() {
             ${telNum ? `<a href="tel:${telNum.charAt(0) === '+' ? telNum : '+' + (telNum.indexOf('56') === 0 ? telNum : '56' + telNum)}" class="btn-call btn-large"><i class="fas fa-phone"></i> Llamar</a>` : ''}
             ${waNum ? `<a href="${waUrl('Hola, vi ' + b.name + ' en Mecánico247 y quiero hacer una consulta.')}" target="_blank" rel="noopener" class="btn-whatsapp btn-large"><i class="fab fa-whatsapp"></i> WhatsApp</a>` : ''}
             ${b.website ? `<a href="${escapeHtml(b.website)}" target="_blank" rel="noopener" class="btn-outline btn-large"><i class="fas fa-globe"></i> Sitio web</a>` : ''}
-            <a href="/search" class="btn-secondary btn-large"><i class="fas fa-search"></i> Buscar otros talleres</a>
           </div>
         </div>
       </div>
