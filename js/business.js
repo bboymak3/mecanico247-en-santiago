@@ -194,7 +194,7 @@ async function initBusiness() {
       ` : ''}
 
       <div class="detail-back">
-        <a href="/search" class="btn-secondary"><i class="fas fa-arrow-left"></i> Volver al directorio</a>
+        <a href="https://ensantiago.mecanico247.com/search/" class="btn-secondary"><i class="fas fa-arrow-left"></i> Volver al directorio</a>
         <a href="/" class="btn-outline"><i class="fas fa-home"></i> Inicio</a>
       </div>
     `;
