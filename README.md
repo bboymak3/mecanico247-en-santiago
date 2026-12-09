@@ -140,6 +140,7 @@ La ficha `optimuscarscl-tienda` (business_id 127) es una **tienda**: sus 166 pro
 - Imágenes en `images/productos/<slug>.jpg`, servidas por `/api/serve?key=static/productos/<slug>.jpg` (ver `functions/api/serve.js`).
 - Carga registrada en `migrations/2026-12-09-productos-optimus.sql` (ya aplicada; idempotente por slug).
 - Datos estructurados: `functions/[slug].js` inyecta JSON-LD `Product` + `Offer` (CLP, InStock, vendedor) en la ficha, solo para productos con precio (máx. 200); los "Precio a consultar" se omiten porque Google exige precio.
+- `functions/marketplace/index.js` sirve `/marketplace` inyectando un `ItemList` de `Product` + `Offer` (hasta 100 productos con precio) en el HTML.
 - Tienda Optimus no figura en las landings de servicios; "Tapizado de Volantes" se mantiene sin servicios adicionales.
 
 ## Servicios (landings)
