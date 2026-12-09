@@ -1,5 +1,7 @@
 (function() {
 'use strict';
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => document.querySelectorAll(sel);
 /* admin.js — Panel de administración Mecánico247 */
 
 function getToken() { return localStorage.getItem('mecanico247_token'); }
