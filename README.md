@@ -133,6 +133,13 @@ Pasos manuales:
 
 ---
 
+## Registro de talleres (dueños) y aprobación
+
+- Cualquiera crea su cuenta en `/login` ("Crear cuenta y publicar mi taller") → `POST /api/auth/register` (rol `owner`, mín. 8 caracteres, máx. 5 registros/hora por IP).
+- En `/cuenta` el dueño crea y edita **sus** talleres (máx. 3, logo y banner por subida a R2). Todo taller nuevo queda `pending`; **si el dueño edita uno ya aprobado, vuelve a `pending`**.
+- El admin (`/admin`) ve los pendientes primero, con contador "N por aprobar", el email del dueño y botones **Aprobar / Rechazar**. Solo `approved` aparece en el sitio, en el sitemap y en el marketplace.
+- Permisos: `status`, `featured`, `sort_order`, categorías y cambiar slug son solo admin; un dueño solo puede tocar sus negocios/productos (`canManageBusiness` en `functions/_lib/shared.js`). Los productos de un taller no aprobado no se muestran.
+
 ## Tienda Optimus (productos)
 
 La ficha `optimuscarscl-tienda` (business_id 127) es una **tienda**: sus 166 productos viven en `EnsanMeca_products` (10 categorías) y se listan en `/marketplace/` con buscador, filtro por categoría, paginación y botón de WhatsApp.

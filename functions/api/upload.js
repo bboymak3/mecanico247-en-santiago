@@ -1,5 +1,5 @@
 // functions/api/upload.js — Subir imagen a R2
-import { cors, json, error, requireAuth, ensureSchema } from '../_lib/shared.js';
+import { cors, json, error, requireAuth, ensureSchema, canManageBusiness } from '../_lib/shared.js';
 
 const ALLOWED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'avif'];
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
@@ -37,6 +37,10 @@ export async function onRequestPost(context) {
 
     const businessId = formData.get('business_id') || 'general';
     const productId = formData.get('product_id');
+    if (payload.role !== 'admin') {
+      if (productId) return error('No autorizado', 403);
+      if (businessId !== 'general' && !(await canManageBusiness(env, payload, parseInt(businessId, 10)))) return error('No autorizado', 403);
+    }
     const subfolder = productId ? `products/${productId}` : `businesses/${businessId}`;
     const filename = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
     const r2Key = `mecanico247/${subfolder}/${filename}`;

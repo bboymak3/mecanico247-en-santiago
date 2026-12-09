@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /cuenta
 Disallow: /api/
 
 Sitemap: https://ensantiago.mecanico247.com/sitemap.xml

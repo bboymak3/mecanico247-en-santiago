@@ -14,7 +14,7 @@ import { ensureSchema } from './_lib/shared.js';
 
 const ORIGIN = 'https://ensantiago.mecanico247.com';
 const SITE = 'Mecánico247 En Santiago';
-const RESERVED = new Set(['search', 'marketplace', 'login', 'admin', 'business', 'api', 'css', 'js', 'images', 'home', 'blog', 'comunas', 'vehiculos', 'servicios', 'data', 'content', 'scripts']);
+const RESERVED = new Set(['search', 'marketplace', 'login', 'admin', 'business', 'api', 'css', 'js', 'images', 'home', 'blog', 'comunas', 'vehiculos', 'servicios', 'data', 'content', 'scripts', 'cuenta']);
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]));
 const clip = (s, n) => { s = String(s ?? '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s; };

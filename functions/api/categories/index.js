@@ -1,5 +1,5 @@
 // functions/api/categories/index.js — Listar categorías
-import { cors, json, error, ensureSchema, requireAuth, slugify } from '../../_lib/shared.js';
+import { cors, json, error, ensureSchema, requireAdmin, slugify } from '../../_lib/shared.js';
 
 export async function onRequestOptions() {
   return new Response(null, { headers: cors });
@@ -7,7 +7,7 @@ export async function onRequestOptions() {
 
 export async function onRequestGet(context) {
   const { env, request } = context;
-  const all = new URL(request.url).searchParams.get('all') && (await requireAuth(request, env)) ? 1 : 0;
+  const all = new URL(request.url).searchParams.get('all') && (await requireAdmin(request, env)) ? 1 : 0;
   try {
     await ensureSchema(env);
 
@@ -29,7 +29,7 @@ export async function onRequestPost(context) {
   const { request, env } = context;
   try {
     await ensureSchema(env);
-    if (!(await requireAuth(request, env))) return error('No autorizado', 401);
+    if (!(await requireAdmin(request, env))) return error('No autorizado', 401);
     const b = await request.json();
     const name = String(b.name || '').trim();
     if (!name) return error('Nombre es requerido');

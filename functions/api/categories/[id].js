@@ -1,5 +1,5 @@
 // functions/api/categories/[id].js — Editar / eliminar categoría (admin)
-import { cors, json, error, requireAuth, ensureSchema } from '../../_lib/shared.js';
+import { cors, json, error, requireAdmin, ensureSchema } from '../../_lib/shared.js';
 
 export async function onRequestOptions() {
   return new Response(null, { headers: cors });
@@ -9,7 +9,7 @@ export async function onRequestPut(context) {
   const { request, env, params } = context;
   try {
     await ensureSchema(env);
-    if (!(await requireAuth(request, env))) return error('No autorizado', 401);
+    if (!(await requireAdmin(request, env))) return error('No autorizado', 401);
     const id = parseInt(params.id, 10);
     const body = await request.json();
     const sets = [], vals = [];
@@ -30,7 +30,7 @@ export async function onRequestDelete(context) {
   const { request, env, params } = context;
   try {
     await ensureSchema(env);
-    if (!(await requireAuth(request, env))) return error('No autorizado', 401);
+    if (!(await requireAdmin(request, env))) return error('No autorizado', 401);
     const id = parseInt(params.id, 10);
     const cat = await env.DB.prepare('SELECT slug FROM EnsanMeca_categories WHERE id = ?').bind(id).first();
     if (!cat) return error('Categoría no encontrada', 404);

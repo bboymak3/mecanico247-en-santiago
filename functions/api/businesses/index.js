@@ -1,5 +1,5 @@
 // functions/api/businesses/index.js — Listar y crear negocios
-import { cors, json, error, requireAuth, ensureSchema, slugify } from '../../_lib/shared.js';
+import { cors, json, error, requireAuth, ensureSchema, slugify, safeUrl } from '../../_lib/shared.js';
 
 export async function onRequestOptions() {
   return new Response(null, { headers: cors });
@@ -32,7 +32,11 @@ export async function onRequestGet(context) {
 
     // Admin puede ver pendientes
     const authPayload = await requireAuth(request, env);
-    if (authPayload && p.get('status')) {
+    if (authPayload && p.get('mine')) {
+      // Dueño: sus propios negocios en cualquier estado
+      conditions[0] = 'b.user_id = ?';
+      bindings[0] = authPayload.sub;
+    } else if (authPayload && authPayload.role === 'admin' && p.get('status')) {
       // Override the 'approved' filter
       // Admite lista separada por comas: status=approved,pending,rejected
       const sts = p.get('status').split(',').map((x) => x.trim()).filter((x) => ['approved', 'pending', 'rejected'].includes(x));
@@ -60,9 +64,10 @@ export async function onRequestGet(context) {
              b.categoria_slug, b.phone, b.whatsapp, b.email, b.website,
              b.comuna, b.ciudad, b.logo, b.banner, b.featured, b.sort_order, b.status,
              b.views, b.created_at,
-             c.name as categoria_nombre, c.icon as categoria_icon
+             c.name as categoria_nombre, c.icon as categoria_icon, b.user_id, u.email as owner_email, u.name as owner_name
       FROM EnsanMeca_businesses b
       LEFT JOIN EnsanMeca_categories c ON b.categoria_slug = c.slug
+      LEFT JOIN EnsanMeca_users u ON b.user_id = u.id
       WHERE ${where}
       ORDER BY ${orderBy}
       LIMIT ? OFFSET ?
@@ -76,8 +81,13 @@ export async function onRequestGet(context) {
     const countBindings = bindings.slice(0, -2); // remove limit/offset
     const totalRow = await env.DB.prepare(countSql).bind(...countBindings).first();
 
+    const isAdminReq = !!(authPayload && authPayload.role === 'admin');
+    const list = (rows.results || []).map((r) => {
+      if (!isAdminReq) { delete r.owner_email; delete r.owner_name; delete r.user_id; }
+      return r;
+    });
     return json({
-      businesses: rows.results || [],
+      businesses: list,
       total: (totalRow && totalRow.total) || 0,
       page,
       limit,
@@ -98,6 +108,16 @@ export async function onRequestPost(context) {
     const body = await request.json();
     const name = (body.name || '').trim();
     if (!name) return error('Nombre es requerido');
+    const isAdmin = payload.role === 'admin';
+    if (!isAdmin) {
+      // Dueños: máx. 3 talleres, siempre quedan pendientes de aprobación, sin destacado
+      const own = await env.DB.prepare('SELECT COUNT(*) c FROM EnsanMeca_businesses WHERE user_id = ?').bind(payload.sub).first();
+      if (own && own.c >= 3) return error('Alcanzaste el máximo de 3 talleres por cuenta');
+      if (body.website && !safeUrl(body.website)) return error('El sitio web debe empezar con http:// o https://');
+      for (const k of ['logo', 'banner']) {
+        if (body[k] && !String(body[k]).startsWith('mecanico247/')) return error('Imagen no válida');
+      }
+    }
 
     let slug = body.slug ? slugify(body.slug) : slugify(name);
     // Ensure slug uniqueness
@@ -127,7 +147,7 @@ export async function onRequestPost(context) {
       body.phone || null,
       body.whatsapp || null,
       body.email || null,
-      body.website || null,
+      isAdmin ? (body.website || null) : safeUrl(body.website),
       body.address || null,
       body.comuna || null,
       body.ciudad || 'Santiago',
@@ -136,8 +156,8 @@ export async function onRequestPost(context) {
       body.banner || null,
       body.services || null,
       body.hours || null,
-      body.status || 'pending',
-      body.featured ? 1 : 0
+      isAdmin ? (body.status || 'pending') : 'pending',
+      isAdmin && body.featured ? 1 : 0
     ).run();
 
     const newId = result.meta.last_row_id;

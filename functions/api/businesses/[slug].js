@@ -1,5 +1,5 @@
 // functions/api/businesses/[slug].js — Detalle / actualizar / eliminar negocio
-import { cors, json, error, requireAuth, ensureSchema, slugify } from '../../_lib/shared.js';
+import { cors, json, error, requireAuth, ensureSchema, slugify, safeUrl } from '../../_lib/shared.js';
 
 export async function onRequestOptions() {
   return new Response(null, { headers: cors });
@@ -25,7 +25,7 @@ export async function onRequestGet(context) {
     // Solo admin puede ver pendientes
     if (row.status !== 'approved') {
       const payload = await requireAuth(request, env);
-      if (!payload) return error('No autorizado', 401);
+      if (!payload || (payload.role !== 'admin' && payload.sub !== row.user_id)) return error('No autorizado', 401);
     }
 
     // Increment views (async, no await)
@@ -62,14 +62,24 @@ export async function onRequestPut(context) {
     // Get business
     const biz = await env.DB.prepare('SELECT id, user_id FROM EnsanMeca_businesses WHERE slug = ?').bind(slug).first();
     if (!biz) return error('Negocio no encontrado', 404);
+    const isAdmin = payload.role === 'admin';
+    if (!isAdmin && biz.user_id !== payload.sub) return error('No autorizado', 403);
 
     // Update
     const fields = ['name', 'description', 'short_description', 'categoria_slug', 'categoria_id',
                     'phone', 'whatsapp', 'email', 'website', 'address', 'comuna', 'ciudad', 'region',
                     'logo', 'banner', 'services', 'hours', 'status', 'featured', 'sort_order'];
+    const adminOnly = ['status', 'featured', 'sort_order'];
+    if (!isAdmin) {
+      if (body.website && !safeUrl(body.website)) return error('El sitio web debe empezar con http:// o https://');
+      for (const k of ['logo', 'banner']) {
+        if (body[k] && !String(body[k]).startsWith('mecanico247/')) return error('Imagen no válida');
+      }
+    }
     const setParts = [];
     const values = [];
     for (const f of fields) {
+      if (!isAdmin && adminOnly.includes(f)) continue;
       if (body[f] !== undefined) {
         if (f === 'services' && typeof body[f] !== 'string') {
           setParts.push(`${f} = ?`);
@@ -83,7 +93,9 @@ export async function onRequestPut(context) {
         }
       }
     }
-    if (body.slug && body.slug !== slug) {
+    // Si un dueño edita su taller, vuelve a revisión (el admin debe aprobar de nuevo)
+    if (!isAdmin && setParts.length) setParts.push("status = 'pending'");
+    if (isAdmin && body.slug && body.slug !== slug) {
       const newSlug = slugify(body.slug);
       // Check uniqueness
       const ex = await env.DB.prepare('SELECT id FROM EnsanMeca_businesses WHERE slug = ? AND id != ?').bind(newSlug, biz.id).first();
@@ -113,8 +125,9 @@ export async function onRequestDelete(context) {
     if (!payload) return error('No autorizado', 401);
 
     const slug = params.slug;
-    const biz = await env.DB.prepare('SELECT id FROM EnsanMeca_businesses WHERE slug = ?').bind(slug).first();
+    const biz = await env.DB.prepare('SELECT id, user_id FROM EnsanMeca_businesses WHERE slug = ?').bind(slug).first();
     if (!biz) return error('Negocio no encontrado', 404);
+    if (payload.role !== 'admin' && biz.user_id !== payload.sub) return error('No autorizado', 403);
 
     await env.DB.prepare('DELETE FROM EnsanMeca_businesses WHERE id = ?').bind(biz.id).run();
     return json({ success: true });

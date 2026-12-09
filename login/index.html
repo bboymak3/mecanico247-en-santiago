@@ -27,7 +27,7 @@
 
 <div class="auth-wrap">
   <h1>Acceso Negocios</h1>
-  <p>Ingresa con tu cuenta admin para gestionar tu taller y productos.</p>
+  <p>Ingresa para gestionar tu taller. ¿Eres nuevo? Crea tu cuenta gratis y publica tu taller: lo revisamos y lo aprobamos antes de que aparezca en el directorio.</p>
 
   <div id="setupMsg" class="form-success hidden"></div>
   <div id="errorMsg" class="form-error hidden"></div>
@@ -45,27 +45,25 @@
   </form>
 
   <p class="mt-24 text-center" style="font-size:0.85rem; color: var(--gray-500);">
-    ¿Aún no tienes cuenta? <a href="#" id="showSetup"><i class="fas fa-plus-circle"></i> Crear usuario admin</a>
+    ¿Aún no tienes cuenta? <a href="#" id="showSetup"><i class="fas fa-plus-circle"></i> Crear cuenta y publicar mi taller</a>
   </p>
 
   <form id="setupForm" class="hidden mt-24">
-    <h2 style="font-size:1.1rem; margin-bottom:12px;">Crear usuario admin</h2>
+    <h2 style="font-size:1.1rem; margin-bottom:12px;">Crear cuenta</h2>
     <div class="form-group">
       <label for="setupName">Nombre</label>
-      <input type="text" id="setupName" name="name">
+      <input type="text" id="setupName" name="name" required autocomplete="name">
     </div>
     <div class="form-group">
       <label for="setupEmail">Email</label>
       <input type="email" id="setupEmail" name="email" required>
     </div>
     <div class="form-group">
-      <label for="setupPassword">Contraseña (mín 6 caracteres)</label>
-      <input type="password" id="setupPassword" name="password" required minlength="6">
+      <label for="setupPassword">Contraseña (mín. 8 caracteres)</label>
+      <input type="password" id="setupPassword" name="password" required minlength="8" autocomplete="new-password">
     </div>
     <button type="submit" class="btn-secondary btn-block"><i class="fas fa-user-plus"></i> Crear cuenta</button>
-    <p style="margin-top:8px; font-size:0.8rem; color: var(--gray-500);">
-      Solo se permite 1 usuario admin. Si ya existe, no se podrá crear otro.
-    </p>
+    <p style="margin-top:8px; font-size:0.8rem; color: var(--gray-500);">Tu taller quedará <strong>pendiente de aprobación</strong> hasta que el administrador lo revise.</p>
   </form>
 </div>
 
@@ -106,7 +104,7 @@ $('#loginForm').addEventListener('submit', async (e) => {
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Error');
     localStorage.setItem('mecanico247_token', data.token);
-    window.location.href = '/admin';
+    window.location.href = (data.user && data.user.role === 'admin') ? '/admin' : '/cuenta';
   } catch (err) {
     showError(err.message);
   }
@@ -120,7 +118,7 @@ $('#setupForm').addEventListener('submit', async (e) => {
   const email = $('#setupEmail').value.trim().toLowerCase();
   const password = $('#setupPassword').value;
   try {
-    const res = await fetch('/api/auth/setup', {
+    const res = await fetch('/api/auth/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name, email, password }),
@@ -129,7 +127,7 @@ $('#setupForm').addEventListener('submit', async (e) => {
     if (!res.ok) throw new Error(data.error || 'Error');
     localStorage.setItem('mecanico247_token', data.token);
     showSetupMsg('Cuenta creada. Redirigiendo...');
-    setTimeout(() => window.location.href = '/admin', 1000);
+    setTimeout(() => window.location.href = '/cuenta', 800);
   } catch (err) {
     showError(err.message);
   }
@@ -138,7 +136,7 @@ $('#setupForm').addEventListener('submit', async (e) => {
 // Redirect if already logged in
 fetch('/api/auth/me', { headers: { 'Authorization': 'Bearer ' + (localStorage.getItem('mecanico247_token') || '') } })
   .then(r => r.json())
-  .then(data => { if (data.authenticated) window.location.href = '/admin'; })
+  .then(data => { if (data.authenticated) window.location.href = (data.user && data.user.role === 'admin') ? '/admin' : '/cuenta'; })
   .catch(() => {});
 </script>
 </body>

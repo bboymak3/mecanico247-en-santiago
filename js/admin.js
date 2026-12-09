@@ -19,6 +19,7 @@ async function checkAuth() {
     const res = await fetch('/api/auth/me', { headers: authHeaders() });
     const data = await res.json();
     if (!data.authenticated) { window.location.href = '/login'; return false; }
+    if (!data.user || data.user.role !== 'admin') { window.location.href = '/cuenta'; return false; }
     return true;
   } catch (e) { window.location.href = '/login'; return false; }
 }
@@ -79,20 +80,25 @@ async function loadBusinesses() {
   try {
     const res = await fetch('/api/businesses?status=approved,pending,rejected&limit=100', { headers: authHeaders() });
     const data = await res.json();
-    const biz = data.businesses || [];
+    const biz = (data.businesses || []).slice().sort((a, b) => (a.status === 'pending' ? 0 : 1) - (b.status === 'pending' ? 0 : 1)); // pendientes primero
+    const pend = biz.filter(b => b.status === 'pending').length;
+    const tab = document.querySelector('.admin-tab[data-tab="businesses"]');
+    if (tab) tab.innerHTML = '<i class="fas fa-store"></i> Talleres' + (pend ? ' <span class="status-badge status-pending">' + pend + ' por aprobar</span>' : '');
     if (!biz.length) {
       tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--gray-500);">Aún no hay negocios. Crea el primero.</td></tr>';
       return;
     }
     tbody.innerHTML = biz.map(b => `
       <tr>
-        <td><strong>${b.name}</strong><br><small style="color:var(--gray-500);">/${b.slug}</small></td>
+        <td><strong>${b.name}</strong><br><small style="color:var(--gray-500);">/${b.slug}</small>${b.owner_email ? '<br><small style="color:var(--gray-500);"><i class="fas fa-user"></i> ' + b.owner_email + '</small>' : ''}</td>
         <td>${b.categoria_nombre || b.categoria_slug || '—'}</td>
         <td>${b.comuna || '—'}</td>
         <td>${b.phone || '—'}</td>
         <td><span class="status-badge status-${b.status}">${b.status}</span></td>
         <td>${b.featured ? '<span class="status-badge status-featured">Sí</span>' : '—'}</td>
         <td>
+          ${b.status !== 'approved' ? `<button class="btn-primary" onclick="setBizStatus('${b.slug}','approved')" style="padding:6px 10px;font-size:0.8rem;"><i class="fas fa-check"></i> Aprobar</button>` : ''}
+          ${b.status === 'pending' ? `<button class="btn-outline" onclick="setBizStatus('${b.slug}','rejected')" style="padding:6px 10px;font-size:0.8rem;"><i class="fas fa-ban"></i> Rechazar</button>` : ''}
           <button class="btn-secondary" onclick="editBusiness('${b.slug}')" style="padding:6px 10px;font-size:0.8rem;"><i class="fas fa-edit"></i></button>
           <button class="btn-outline" onclick="deleteBusiness('${b.slug}')" style="padding:6px 10px;font-size:0.8rem;border-color:var(--red);color:var(--red);"><i class="fas fa-trash"></i></button>
         </td>
@@ -192,6 +198,16 @@ async function deleteBusiness(slug) {
   } catch (e) { showErr(e.message); }
 }
 window.deleteBusiness = deleteBusiness;
+
+async function setBizStatus(slug, status) {
+  try {
+    const res = await fetch('/api/businesses/' + slug, { method: 'PUT', headers: authHeaders(), body: JSON.stringify({ status }) });
+    if (!res.ok) { const d = await res.json(); throw new Error(d.error); }
+    showOk(status === 'approved' ? 'Taller aprobado y publicado' : 'Taller rechazado');
+    loadBusinesses();
+  } catch (e) { showErr(e.message); }
+}
+window.setBizStatus = setBizStatus;
 
 $('#btnNewBusiness').addEventListener('click', openBizModal);
 

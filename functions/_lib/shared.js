@@ -140,6 +140,24 @@ export async function requireAuth(request, env) {
   return await verifyJWT(token, secret);
 }
 
+export async function requireAdmin(request, env) {
+  const p = await requireAuth(request, env);
+  return p && p.role === 'admin' ? p : null;
+}
+
+// ¿El usuario autenticado es dueño del negocio (o admin)?
+export async function canManageBusiness(env, payload, businessId) {
+  if (!payload) return false;
+  if (payload.role === 'admin') return true;
+  const b = await env.DB.prepare('SELECT user_id FROM EnsanMeca_businesses WHERE id = ?').bind(businessId).first();
+  return !!b && b.user_id === payload.sub;
+}
+
+export function safeUrl(u) {
+  u = String(u || '').trim();
+  return /^https?:\/\//i.test(u) ? u : null;
+}
+
 export function slugify(text) {
   return String(text || '')
     .toLowerCase()

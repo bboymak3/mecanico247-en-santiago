@@ -1,5 +1,5 @@
 // functions/api/products/index.js — Listar y crear productos
-import { cors, json, error, requireAuth, ensureSchema, slugify } from '../../_lib/shared.js';
+import { cors, json, error, requireAuth, ensureSchema, slugify, canManageBusiness } from '../../_lib/shared.js';
 
 export async function onRequestOptions() {
   return new Response(null, { headers: cors });
@@ -13,7 +13,8 @@ export async function onRequestGet(context) {
     const url = new URL(request.url);
     const p = url.searchParams;
 
-    const conditions = ['p.status = ?'];
+    // Solo productos activos de negocios aprobados
+    const conditions = ['p.status = ?', "b.status = 'approved'"];
     const bindings = ['active'];
 
     if (p.get('featured')) { conditions.push('p.featured = 1'); }
@@ -27,7 +28,7 @@ export async function onRequestGet(context) {
 
     // Categorías con conteo (para los filtros del marketplace)
     if (p.get('facets')) {
-      const f = await env.DB.prepare(`SELECT p.category, COUNT(*) AS total FROM EnsanMeca_products p WHERE p.status = 'active' AND p.category IS NOT NULL GROUP BY p.category ORDER BY MIN(p.id)`).all();
+      const f = await env.DB.prepare(`SELECT p.category, COUNT(*) AS total FROM EnsanMeca_products p JOIN EnsanMeca_businesses b ON p.business_id = b.id WHERE p.status = 'active' AND b.status = 'approved' AND p.category IS NOT NULL GROUP BY p.category ORDER BY MIN(p.id)`).all();
       return json({ categories: f.results || [] });
     }
 
@@ -40,13 +41,13 @@ export async function onRequestGet(context) {
       SELECT p.id, p.name, p.slug, p.description, p.price, p.image, p.category, p.featured,
              b.name as business_name, b.slug as business_slug, b.whatsapp as business_whatsapp, b.website as business_website
       FROM EnsanMeca_products p
-      LEFT JOIN EnsanMeca_businesses b ON p.business_id = b.id
+      JOIN EnsanMeca_businesses b ON p.business_id = b.id
       WHERE ${where}
       ORDER BY p.featured DESC, p.created_at DESC, p.id ASC
       LIMIT ? OFFSET ?
     `).bind(...bindings, limit, offset).all();
 
-    const countRow = await env.DB.prepare(`SELECT COUNT(*) as total FROM EnsanMeca_products p WHERE ${where}`).bind(...bindings).first();
+    const countRow = await env.DB.prepare(`SELECT COUNT(*) as total FROM EnsanMeca_products p JOIN EnsanMeca_businesses b ON p.business_id = b.id WHERE ${where}`).bind(...bindings).first();
 
     return json({
       products: rows.results || [],
@@ -69,6 +70,8 @@ export async function onRequestPost(context) {
     const body = await request.json();
     if (!body.name) return error('Nombre es requerido');
     if (!body.business_id) return error('business_id es requerido');
+    if (!(await canManageBusiness(env, payload, parseInt(body.business_id, 10)))) return error('No autorizado para este taller', 403);
+    const isAdmin = payload.role === 'admin';
 
     const slug = slugify(body.name) + '-' + Math.random().toString(36).slice(2, 6);
     const result = await env.DB.prepare(`
@@ -83,8 +86,8 @@ export async function onRequestPost(context) {
       body.category || null,
       body.image || null,
       body.stock ? parseInt(body.stock, 10) : 1,
-      body.status || 'active',
-      body.featured ? 1 : 0
+      isAdmin ? (body.status || 'active') : 'active',
+      isAdmin && body.featured ? 1 : 0
     ).run();
 
     return json({ success: true, id: result.meta.last_row_id, slug });
