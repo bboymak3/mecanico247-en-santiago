@@ -1288,3 +1288,55 @@ input[type="checkbox"], input[type="radio"] { -webkit-appearance: auto; appearan
 .btn-call { display:inline-flex; align-items:center; justify-content:center; gap:8px; background:#dc2626; color:#fff; border-radius:10px; font-weight:700; text-decoration:none; padding:12px 18px; min-height:44px; }
 .btn-call:hover { background:#b91c1c; text-decoration:none; color:#fff; }
 .detail-actions .btn-whatsapp { padding:12px 18px; border-radius:10px; }
+
+/* ============ ADMIN / CUENTA — responsive ============ */
+.admin-table { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.admin-header .btn-primary, .admin-header .btn-secondary { min-height: 44px; }
+.admin-table td .btn-primary, .admin-table td .btn-secondary, .admin-table td .btn-outline { min-height: 36px; margin: 2px 2px 2px 0; }
+@media (max-width: 768px) {
+  .admin-wrap { margin-top: 72px; padding: 0 12px; }
+  .admin-header h1 { font-size: 1.35rem; }
+  .admin-header > div, .admin-header > button { width: 100%; }
+  .admin-header > div .btn-primary, .admin-header > div .btn-secondary { flex: 1; }
+  .admin-tab { padding: 12px 14px; min-height: 44px; }
+
+  /* Tablas → tarjetas apiladas (sin scroll horizontal, acciones siempre visibles) */
+  .admin-table { overflow: visible; background: transparent; box-shadow: none; }
+  .admin-table table, .admin-table tbody, .admin-table tr, .admin-table td { display: block; width: 100%; }
+  .admin-table thead { display: none; }
+  .admin-table tr { background: var(--white); border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 12px; padding: 6px 0; overflow: hidden; }
+  .admin-table td { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 8px 14px; border-bottom: 1px solid var(--gray-100); text-align: right; word-break: break-word; }
+  .admin-table td:last-child { border-bottom: 0; flex-wrap: wrap; justify-content: flex-start; text-align: left; }
+  .admin-table td:last-child::before { content: none !important; }
+  .admin-table td::before { content: attr(data-label); flex: 0 0 38%; text-align: left; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gray-500); }
+  .admin-table td:first-child { display: block; text-align: left; background: var(--gray-50); font-size: 1rem; }
+  .admin-table td:first-child::before { content: none; }
+  .admin-table td[colspan] { display: block; text-align: center; }
+  .admin-table td[colspan]::before { content: none; }
+  #businessModal > div, #productModal > div, #categoryModal > div, #bizModal > div { padding: 18px !important; border-radius: 12px; }
+  #businessModal, #productModal, #categoryModal, #bizModal { padding: 10px !important; align-items: flex-start !important; overflow-y: auto; }
+}
+
+@media (max-width: 768px) {
+  #businessTableBody td:nth-child(2)::before { content: 'Categoría'; }
+  #businessTableBody td:nth-child(3)::before { content: 'Comuna'; }
+  #businessTableBody td:nth-child(4)::before { content: 'Teléfono'; }
+  #businessTableBody td:nth-child(5)::before { content: 'Estado'; }
+  #businessTableBody td:nth-child(6)::before { content: 'Destacado'; }
+  #businessTableBody td:nth-child(7)::before { content: 'Acciones'; }
+  #productTableBody td:nth-child(2)::before { content: 'Taller'; }
+  #productTableBody td:nth-child(3)::before { content: 'Categoría'; }
+  #productTableBody td:nth-child(4)::before { content: 'Precio'; }
+  #productTableBody td:nth-child(5)::before { content: 'Destacado'; }
+  #productTableBody td:nth-child(6)::before { content: 'Acciones'; }
+  #categoryTableBody td:nth-child(2)::before { content: 'Slug'; }
+  #categoryTableBody td:nth-child(3)::before { content: 'Icono'; }
+  #categoryTableBody td:nth-child(4)::before { content: 'Orden'; }
+  #categoryTableBody td:nth-child(5)::before { content: 'Negocios'; }
+  #categoryTableBody td:nth-child(6)::before { content: 'Acciones'; }
+  #myBizBody td:nth-child(2)::before { content: 'Categoría'; }
+  #myBizBody td:nth-child(3)::before { content: 'Comuna'; }
+  #myBizBody td:nth-child(4)::before { content: 'Estado'; }
+  #myBizBody td:nth-child(5)::before { content: 'Acciones'; }
+  .admin-table td[colspan]::before { content: none !important; }
+}

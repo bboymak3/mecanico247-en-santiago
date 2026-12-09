@@ -116,7 +116,7 @@ def head(title, description, canonical, og_type="website", schema=None, extra_he
 <meta name="twitter:image" content="{ORIGIN}/images/og-image.jpg">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="/css/styles.css?v=9">
+<link rel="stylesheet" href="/css/styles.css?v=10">
 <link rel="stylesheet" href="/css/contenido.css?v=3">
 {extra_head}{schemas}</head>
 <body>
