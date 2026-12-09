@@ -2,7 +2,7 @@
 
 Directorio comercial de talleres mecánicos y servicios automotrices en Santiago de Chile.
 
-**Dominio:** https://mecanico247.en-santiago.com
+**Dominio:** https://ensantiago.mecanico247.com
 **Repo:** https://github.com/bboymak3/mecanico247-en-santiago
 **Stack:** Cloudflare Pages + Functions + D1 + R2 (free tier, $0/mes)
 
@@ -26,6 +26,7 @@ mecanico247-en-santiago/
 ├── functions/
 │   ├── [slug].js           # Catch-all: /slug → ficha con SEO en servidor (title, description,
 │   │                       #   canonical, OG, JSON-LD) desde D1; 404 real si el slug no existe
+│   ├── _middleware.js      # 301 del dominio anterior (mecanico247.en-santiago.com) → nuevo
 │   ├── sitemap.xml.js      # GET /sitemap.xml dinámico (páginas estáticas + cada taller aprobado)
 │   ├── _lib/shared.js      # JWT, CORS, ensureSchema, slugify
 │   ├── _lib/static-pages.js # Generado: 120 URLs estáticas para el sitemap
@@ -99,9 +100,19 @@ mecanico247-en-santiago/
 
 ## Admin
 
-**URL:** https://mecanico247.en-santiago.com/admin
+**URL:** https://ensantiago.mecanico247.com/admin
 **Usuario:** admin@mecanico247.cl
 **Password:** definida en `/login` (setup inicial). No se documenta aquí; cámbiala si usaste la de ejemplo anterior.
+
+### Migración de dominio (diciembre 2026)
+
+`mecanico247.en-santiago.com` → **`ensantiago.mecanico247.com`**. Todo el código (canonicals, Open Graph, JSON-LD, sitemap, robots) usa el dominio nuevo y `functions/_middleware.js` redirige con 301 el host antiguo conservando ruta y query.
+
+Pasos manuales:
+1. Cloudflare Pages → proyecto → Custom domains → agregar `ensantiago.mecanico247.com` (y mantener el dominio antiguo apuntando al proyecto para que el 301 funcione).
+2. Search Console: crear la propiedad `https://ensantiago.mecanico247.com/` (verificación por meta tag/archivo ya incluidos), enviar `sitemap.xml`.
+3. En la propiedad **antigua** usar "Cambio de dirección" hacia la nueva.
+4. Actualizar el sitio web/enlaces en Google Business Profile, YouTube y los 9 sitios de la Malla Local.
 
 ---
 
@@ -119,9 +130,9 @@ El sitio está optimizado para Safari iOS y para instalarse en la pantalla de in
 
 ## SEO y Search Console
 
-**Propiedad:** `https://mecanico247.en-santiago.com/` (verificada con meta tag + archivo `google7a5c4682e9b25d4f.html`).
+**Propiedad:** `https://ensantiago.mecanico247.com/` (verificada con meta tag + archivo `google7a5c4682e9b25d4f.html`).
 
-- **Sitemap:** `https://mecanico247.en-santiago.com/sitemap.xml`, generado por `functions/sitemap.xml.js` (120 páginas estáticas + cada taller aprobado desde D1, sin duplicados). Los negocios nuevos aparecen solos. Declarado en `robots.txt`.
+- **Sitemap:** `https://ensantiago.mecanico247.com/sitemap.xml`, generado por `functions/sitemap.xml.js` (120 páginas estáticas + cada taller aprobado desde D1, sin duplicados). Los negocios nuevos aparecen solos. Declarado en `robots.txt`.
 - **Meta descriptions** (≤160 caracteres) únicas en home, `/search` y `/marketplace`; en cada ficha se generan en el servidor desde `short_description`.
 - **Canonical + Open Graph + Twitter Card** en páginas públicas; JSON-LD `WebSite` + `Organization` en home y `AutomotiveBusiness` en cada ficha.
 - **No indexables:** `/admin` y `/login` (`noindex`), `/api/` bloqueado en robots.
@@ -181,7 +192,7 @@ leads mutuamente con tracking de identificadores g-XX/t-XX.
 
 - Cross-promoción Grúas Cortes en LLANOCAR (g33), Doctor Aut. (g34), Car Wash H&N (g35)
 - Tapizado de Volantes en Car Wash H&N (t35)
-- Directorio hub: mecanico247.en-santiago.com
+- Directorio hub: ensantiago.mecanico247.com
 - Tracking de leads vía WhatsApp con identificadores
 
 ### Pendiente

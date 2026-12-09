@@ -20,7 +20,7 @@ import unicodedata
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ORIGIN = "https://mecanico247.en-santiago.com"
+ORIGIN = "https://ensantiago.mecanico247.com"
 SITE = "Mecánico247 En Santiago"
 TODAY = date.today().isoformat()
 

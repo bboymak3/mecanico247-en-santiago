@@ -12,7 +12,7 @@
 
 import { ensureSchema } from './_lib/shared.js';
 
-const ORIGIN = 'https://mecanico247.en-santiago.com';
+const ORIGIN = 'https://ensantiago.mecanico247.com';
 const SITE = 'Mecánico247 En Santiago';
 const RESERVED = new Set(['search', 'marketplace', 'login', 'admin', 'business', 'api', 'css', 'js', 'images', 'home', 'blog', 'comunas', 'vehiculos']);
 

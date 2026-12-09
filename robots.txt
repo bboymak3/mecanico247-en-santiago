@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-Sitemap: https://mecanico247.en-santiago.com/sitemap.xml
+Sitemap: https://ensantiago.mecanico247.com/sitemap.xml

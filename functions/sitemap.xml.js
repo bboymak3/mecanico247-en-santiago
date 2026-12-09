@@ -7,7 +7,7 @@
 
 import { STATIC_PAGES } from './_lib/static-pages.js';
 
-const ORIGIN = 'https://mecanico247.en-santiago.com';
+const ORIGIN = 'https://ensantiago.mecanico247.com';
 const BASE_PAGES = [
   { path: '/', changefreq: 'daily', priority: '1.0' },
   { path: '/search', changefreq: 'daily', priority: '0.9' },
