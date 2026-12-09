@@ -69,7 +69,7 @@ mecanico247-en-santiago/
 
 ### Tablas
 - `EnsanMeca_users` — 1 usuario admin
-- `EnsanMeca_categories` — 26 categorías, todas automotrices (16 mecánicas + autolavado, tapizado, grúas, domicilio; ver `migrations/`)
+- `EnsanMeca_categories` — 20 categorías, todas automotrices o afines (ver `migrations/`); duplicadas fusionadas el 2026-12-09
 - `EnsanMeca_businesses` — 9 talleres automotrices
 - `EnsanMeca_products` — productos vinculados a talleres
 - `EnsanMeca_images` — 580 imágenes en R2
@@ -87,13 +87,13 @@ mecanico247-en-santiago/
 | # | Negocio | Slug | Categoría | Comuna |
 |---|---|---|---|---|
 | 1 | Tapizado de Volantes | `/tapizado-de-volantes` | Tapizado de Volantes | Pedro Aguirre Cerda |
-| 2 | DR MECANICO AUTOMOTRIZ | `/dr-mecanico-automotriz` | Mecánico a Domicilio | RM Santiago |
+| 2 | DR MECANICO AUTOMOTRIZ | `/dr-mecanico-automotriz` | Mecánico a Domicilio | Santiago |
 | 3 | ELECTRO-MECANICO a Domicilio | `/electro-mecanico-a-domicilio` | Otros | Santiago |
 | 4 | LLANOCAR CL Mecánico a Domicilio | `/llanocar-cl-mecanico-a-domicilio` | Mecánico a Domicilio | Pudahuel |
 | 5 | Mecánico a Domicilio 24/7 | `/mecanico-a-domicilio-247` | Otros | Pedro Aguirre Cerda |
-| 6 | laminas de Seguridad | `/laminas-de-seguridad` | autolavado carwash | Santiago |
-| 7 | Car Wash H&N Autolavado En Santiago | `/car-wash-hn-autolavado-en-santiago` | autolavado carwash | Estación Central |
-| 8 | OPTIMUSCARS.CL TIENDA | `/optimuscarscl-tienda` | Auto Lavado | Santiago |
+| 6 | laminas de Seguridad | `/laminas-de-seguridad` | Autolavado | Santiago |
+| 7 | Car Wash H&N Autolavado En Santiago | `/car-wash-hn-autolavado-en-santiago` | Autolavado | Estación Central |
+| 8 | OPTIMUSCARS.CL TIENDA | `/optimuscarscl-tienda` | Autolavado | Santiago |
 | 9 | Gruas en Santiago | `/gruas-en-santiago` | Otro | Santiago |
 
 ---
