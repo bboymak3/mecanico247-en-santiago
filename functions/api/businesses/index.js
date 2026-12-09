@@ -19,7 +19,10 @@ export async function onRequestGet(context) {
 
     if (p.get('featured')) { conditions.push('b.featured = 1'); }
     if (p.get('categoria')) { conditions.push('b.categoria_slug = ?'); bindings.push(p.get('categoria')); }
-    if (p.get('comuna')) { conditions.push('LOWER(b.comuna) = LOWER(?)'); bindings.push(p.get('comuna')); }
+    if (p.get('comuna')) {
+      conditions.push("(LOWER(b.comuna) = LOWER(?) OR (LOWER(?) = 'santiago' AND LOWER(b.comuna) IN ('rm santiago','region metropolitana de santiago','región metropolitana de santiago')))");
+      bindings.push(p.get('comuna'), p.get('comuna'));
+    }
     if (p.get('search')) {
       conditions.push('(b.name LIKE ? OR b.description LIKE ? OR b.short_description LIKE ?)');
       const q = '%' + p.get('search') + '%';

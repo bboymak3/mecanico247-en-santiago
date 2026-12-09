@@ -11,10 +11,15 @@ export async function onRequestGet(context) {
   try {
     await ensureSchema(env);
     const r = await env.DB.prepare(`
-      SELECT comuna, COUNT(*) as count
+      SELECT
+        CASE
+          WHEN LOWER(TRIM(comuna)) IN ('rm santiago','region metropolitana de santiago','región metropolitana de santiago') THEN 'Santiago'
+          ELSE comuna
+        END as comuna,
+        COUNT(*) as count
       FROM EnsanMeca_businesses
       WHERE status = 'approved' AND comuna IS NOT NULL AND TRIM(comuna) != ''
-      GROUP BY comuna
+      GROUP BY 1
       ORDER BY count DESC
     `).all();
     const comunas = r.results || [];
