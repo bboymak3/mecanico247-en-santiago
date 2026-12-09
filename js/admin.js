@@ -83,6 +83,19 @@ async function loadBusinesses() {
     const biz = (data.businesses || []).slice().sort((a, b) => (a.status === 'pending' ? 0 : 1) - (b.status === 'pending' ? 0 : 1)); // pendientes primero
     const pend = biz.filter(b => b.status === 'pending').length;
     const tab = document.querySelector('.admin-tab[data-tab="businesses"]');
+    const pb = $('#pendingBox');
+    if (pb) {
+      const pl = biz.filter(b => b.status === 'pending');
+      pb.style.display = pl.length ? '' : 'none';
+      pb.innerHTML = pl.length ? `<h2 style="font-size:1.05rem;margin-bottom:10px;"><i class="fas fa-hourglass-half"></i> Talleres por aprobar (${pl.length})</h2>` +
+        pl.map(b => `<div style="background:#fff;border-radius:10px;padding:12px;margin-bottom:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+          <div style="min-width:200px;flex:1;"><strong>${b.name}</strong><br><small style="color:var(--gray-500);">${b.categoria_nombre || 'Sin categoría'} · ${b.comuna || 'Sin comuna'}${b.owner_email ? ' · ' + b.owner_email : ''}</small></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn-secondary" onclick="editBusiness('${b.slug}')" style="padding:8px 12px;min-height:40px;"><i class="fas fa-eye"></i> Revisar</button>
+            <button class="btn-primary" onclick="setBizStatus('${b.slug}','approved')" style="padding:8px 12px;min-height:40px;"><i class="fas fa-check"></i> Aprobar</button>
+            <button class="btn-outline" onclick="setBizStatus('${b.slug}','rejected')" style="padding:8px 12px;min-height:40px;border-color:var(--red);color:var(--red);"><i class="fas fa-ban"></i> Rechazar</button>
+          </div></div>`).join('') : '';
+    }
     if (tab) tab.innerHTML = '<i class="fas fa-store"></i> Talleres' + (pend ? ' <span class="status-badge status-pending">' + pend + ' por aprobar</span>' : '');
     if (!biz.length) {
       tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--gray-500);">Aún no hay negocios. Crea el primero.</td></tr>';
