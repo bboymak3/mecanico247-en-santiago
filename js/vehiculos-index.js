@@ -32,6 +32,8 @@
 
     function apply() {
       var visible = 0;
+      var rt = document.querySelector('[data-rec-titulo]');
+      if (rt) rt.textContent = marca ? 'Talleres recomendados para tu ' + marca : 'Talleres recomendados para tu vehículo';
       cards.forEach(function (card) {
         var okMarca = !marca || (card.getAttribute('data-marca') || '').toLowerCase() === marca.toLowerCase();
         var okQ = !q || norm(card.textContent).indexOf(q) !== -1;

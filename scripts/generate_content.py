@@ -595,6 +595,8 @@ def vehiculos_index():
   </div>
 </section>
 
+{recomendados('<span data-rec-titulo>Talleres recomendados para tu vehículo</span>', "Empieza por Global Pro y Electromecánico a domicilio. Desliza para ver todos y toca una ficha para contactar.", alt=True)}
+
 {cta_registro()}
 {modal_vehiculos()}
 """
@@ -607,7 +609,8 @@ def vehiculos_index():
                               "url": f"{ORIGIN}/vehiculos/{v['slug']}"} for i, v in enumerate(VEHICULOS)]},
     ]
     scripts = """<script src="/js/vehiculos-index.js" defer></script>
-<script src="/js/vehiculos-modal.js" defer></script>"""
+<script src="/js/vehiculos-modal.js" defer></script>
+<script src="/js/servicios.js?v=1" defer></script>"""
     return page("Vehículos que atienden los talleres en Santiago | Mecánico247",
                 "15 marcas y 32 modelos de vehículos que los talleres de Santiago atienden. Filtra por marca y abre la ficha de cada modelo.",
                 "/vehiculos/", body, schema=schema, scripts=scripts, active="vehiculos")
