@@ -1189,6 +1189,209 @@
     "tapizado-de-volantes",
     "car-wash-hn-autolavado-en-santiago"
    ]
+  },
+  {
+   "slug": "sellado-ceramico",
+   "nombre": "Sellado cerámico para autos",
+   "grupo": "autolavado",
+   "icon": "fa-shield",
+   "resumen": "Aplicación de recubrimiento cerámico que protege la pintura del auto durante años, repeliendo agua, suciedad y rayones leves.",
+   "negocios": [
+    "optimuscarscl-tienda"
+   ],
+   "senales": [
+    "La pintura se ve opaca o sin brillo a pesar de lavar y encerar",
+    "Quieres proteger la pintura de tu auto nuevo o recién pulido",
+    "El auto acumula suciedad y agua muy rápido después de lavarlo"
+   ],
+   "consultar": [
+    "Cuántas capas incluye el servicio y qué garantía ofrecen",
+    "Si incluye descontaminación y pulido previo",
+    "Qué producto cerámico usan (marcas reconocidas)",
+    "Cuánto tiempo debe pasar antes de exponer el auto al agua"
+   ]
+  },
+  {
+   "slug": "pintura-de-llantas",
+   "nombre": "Pintura de llantas y calipers",
+   "grupo": "autolavado",
+   "icon": "fa-circle-notch",
+   "resumen": "Pintura y restauración de llantas de aleación con acabados profesionales: negro satinado, mate, brillante o colores personalizados.",
+   "negocios": [
+    "optimuscarscl-tienda"
+   ],
+   "senales": [
+    "Las llantas tienen rayones, corrosión o pintura saltada",
+    "Quieres cambiar el aspecto de tu auto con un acabado premium",
+    "Las llantas se ven viejas a pesar de estar en buen estado mecánico"
+   ],
+   "consultar": [
+    "Si desmontan las llantas o trabajan con ellas puestas",
+    "Qué tipo de pintura usan (epoxi, poliuretano, powder coating)",
+    "Cuánto tiempo de curado antes de usar el auto",
+    "Si incluyen balanceo después de desmontar/montar"
+   ]
+  },
+  {
+   "slug": "estetica-interior",
+   "nombre": "Estética interior del auto",
+   "grupo": "autolavado",
+   "icon": "fa-couch",
+   "resumen": "Acondicionamiento premium de plásticos, cueros, tablero y habitáculo para que el interior luzca como nuevo.",
+   "negocios": [
+    "optimuscarscl-tienda"
+   ],
+   "senales": [
+    "Los plásticos del tablero se ven opacos o desgastados",
+    "Los asientos de cuero están resecos o con grietas leves",
+    "El interior tiene olores persistentes que el lavado no elimina"
+   ],
+   "consultar": [
+    "Qué productos usan para cuero (hidratantes sin siliconas son mejores)",
+    "Si tratan el techo (headliner) y las gomas de puertas",
+    "Si incluyen tratamiento anti-ole",
+    "Cuánto tiempo toma el servicio completo"
+   ]
+  },
+  {
+   "slug": "extraccion-de-humedad",
+   "nombre": "Extracción de humedad y secado",
+   "grupo": "autolavado",
+   "icon": "fa-droplet",
+   "resumen": "Extracción de humedad y secado completo de alfombra y tapices cuando el auto sufrió ingreso de agua por lluvia, inundación o fugas.",
+   "negocios": [
+    "optimuscarscl-tienda"
+   ],
+   "senales": [
+    "El interior del auto huele a humedad o moho",
+    "Los tapices o alfombrado están húmedos o mojados",
+    "Vidrios empañados persistentemente desde adentro",
+    "El auto sufrió una inundación o ingreso de agua"
+   ],
+   "consultar": [
+    "Cuánto tiempo lleva el proceso completo de secado",
+    "Si tratan con productos anti-hongos y anti-bacterianos",
+    "Si revisan la causa del ingreso de agua",
+    "Qué equipos usan (deshumectadores industriales, inyección-extracción)"
+   ]
+  },
+  {
+   "slug": "mecanica-diesel",
+   "nombre": "Mecánica diésel",
+   "grupo": "mecanica",
+   "icon": "fa-gas-pump",
+   "resumen": "Mantención y reparación de motores diésel: inyectores, bomba de combustible, turbo, filtro de combustible, calentadores y sistema de escape.",
+   "negocios": [
+    "llanocar-cl-mecanico-a-domicilio",
+    "dr-mecanico-automotriz",
+    "mecanico-a-domicilio-247"
+   ],
+   "senales": [
+    "El motor diésel humea más de lo normal (humo negro o azul)",
+    "Pérdida de potencia o respuesta lenta del turbo",
+    "Dificultad para partir en frío (calentadores en mal estado)",
+    "Se enciende la luz de check engine o fallo en el sistema de inyección"
+   ],
+   "consultar": [
+    "Si el taller tiene experiencia específica en motores diésel",
+    "Si tienen scanner compatible con motores diésel",
+    "Qué marcas de repuestos usan (Bosch, Denso, Delphi)",
+    "Si hacen diagnóstico de common rail y DPF"
+   ]
+  },
+  {
+   "slug": "transmision-y-cajas-de-cambio",
+   "nombre": "Transmisión y cajas de cambio",
+   "grupo": "mecanica",
+   "icon": "fa-gears",
+   "resumen": "Diagnóstico y reparación de cajas de cambio manuales y automáticas, embrague, homocinéticas y diferencial.",
+   "negocios": [
+    "llanocar-cl-mecanico-a-domicilio",
+    "dr-mecanico-automotriz",
+    "mecanico-a-domicilio-247"
+   ],
+   "senales": [
+    "Ruidos al cambiar de marcha (golpes, crujidos)",
+    "El embrague patina (suben las RPM pero no acelera)",
+    "Dificultad para engranar marchas o marchas que se saltan",
+    "Vibración al acelerar (puede ser homocinética)"
+   ],
+   "consultar": [
+    "Si el taller hace diagnóstico de cajas automáticas con scanner",
+    "Si reparan o solo reemplazan la caja completa",
+    "Qué garantía ofrecen sobre la reparación de transmisión",
+    "Si cambian el aceite de caja automática (se recomienda cada 60.000 km)"
+   ]
+  },
+  {
+   "slug": "reparacion-de-motor",
+   "nombre": "Reparación de motor",
+   "grupo": "mecanica",
+   "icon": "fa-engine",
+   "resumen": "Reparación mayor de motor: rectificado de culata, cambio de empaquetaduras, ajuste de válvulas, cambio de pistones y bielas.",
+   "negocios": [
+    "llanocar-cl-mecanico-a-domicilio",
+    "dr-mecanico-automotriz",
+    "mecanico-a-domicilio-247"
+   ],
+   "senales": [
+    "El motor consume aceite o refrigerante anormalmente",
+    "Humo azul por el escape (aceite) o blanco (refrigerante)",
+    "Compresión baja en uno o más cilindros",
+    "Ruidos internos del motor (cascabeleo, golpes)"
+   ],
+   "consultar": [
+    "Si el taller tiene experiencia en rectificado de motor",
+    "Si reutilizan pistones y bielas o los cambian",
+    "Qué garantía ofrecen sobre la reparación del motor",
+    "Si incluye ajuste de válvulas y cambio de retenes"
+   ]
+  },
+  {
+   "slug": "compresion-de-motor",
+   "nombre": "Compresión de motor",
+   "grupo": "mecanica",
+   "icon": "fa-gauge-high",
+   "resumen": "Test de compresión de cilindros para diagnosticar el estado interno del motor: válvulas, pistones y anillos.",
+   "negocios": [
+    "llanocar-cl-mecanico-a-domicilio",
+    "dr-mecanico-automotriz",
+    "mecanico-a-domicilio-247"
+   ],
+   "senales": [
+    "El motor pierde potencia o funciona irregular",
+    "Consumo de aceite sin explicación visible",
+    "Dificultad para partir o marcha mínima inestable",
+    "Antes de comprar un auto usado (junto con inspección pre-compra)"
+   ],
+   "consultar": [
+    "Si el test incluye prueba de fugas (leak down test) además de compresión",
+    "Si hacen el test en frío o en caliente (en caliente es más preciso)",
+    "Cuánto tiempo toma el diagnóstico completo",
+    "Si el costo del test se descuenta de la reparación si decides hacerla"
+   ]
+  },
+  {
+   "slug": "pulido-de-vidrios",
+   "nombre": "Pulido de vidrios",
+   "grupo": "autolavado",
+   "icon": "fa-square",
+   "resumen": "Pulido y reparación de vidrios automotrices para eliminar rayones, marcas de limpiaparabrisas y opacidad.",
+   "negocios": [
+    "optimuscarscl-tienda"
+   ],
+   "senales": [
+    "El parabrisas tiene rayones que afectan la visibilidad",
+    "Marcas permanentes de limpiaparabrisas en el barrido",
+    "El vidrio se ve opaco o amarillento",
+    "Pequeños chips o picaduras en el parabrisas"
+   ],
+   "consultar": [
+    "Si el daño es reparable con pulido o requiere cambio de vidrio",
+    "Qué equipo usan (pulidora rotativa específica para vidrio)",
+    "Si el servicio incluye tratamiento hidrofóbico después del pulido",
+    "Cuánto tiempo dura el proceso y cuándo se puede conducir"
+   ]
   }
  ]
 }

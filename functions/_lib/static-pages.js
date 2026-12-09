@@ -22,7 +22,7 @@ export const STATIC_PAGES = [
     "path": "/blog/",
     "changefreq": "weekly",
     "priority": "0.9",
-    "lastmod": "2026-11-18"
+    "lastmod": "2026-11-20"
   },
   {
     "path": "/comunas/",
@@ -373,16 +373,196 @@ export const STATIC_PAGES = [
     "lastmod": "2026-12-09"
   },
   {
+    "path": "/servicios/sellado-ceramico",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/pintura-de-llantas",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/estetica-interior",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/extraccion-de-humedad",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/mecanica-diesel",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/transmision-y-cajas-de-cambio",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/reparacion-de-motor",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/compresion-de-motor",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/pulido-de-vidrios",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/blog/laminas-de-seguridad-en-4x4-suzuki-jimny-y-jeep-wrangler",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-11-20"
+  },
+  {
+    "path": "/blog/limpieza-de-tapiceria-hyundai-tucson-antes-y-despues",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-11-20"
+  },
+  {
+    "path": "/blog/laminas-de-seguridad-a-domicilio-maipu-y-conchali",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-11-20"
+  },
+  {
+    "path": "/blog/cambio-de-optico-a-domicilio-exeed-lx-lo-barnechea",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-11-20"
+  },
+  {
+    "path": "/blog/polarizado-nanoceramico-bmw-550i-retiro-y-medicion",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-11-20"
+  },
+  {
+    "path": "/blog/cambio-de-parabrisas-bmw-218-paso-a-paso",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-11-20"
+  },
+  {
+    "path": "/blog/vinilos-graficas-personalizadas-jimny-y-proteccion-zocalos-rubicon",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-11-20"
+  },
+  {
+    "path": "/blog/laminas-de-seguridad-8-o-12-micras-toyota-hilux-y-rav4",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-11-20"
+  },
+  {
+    "path": "/blog/pintura-de-llantas-negro-satinado-jeep-patriot",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-11-20"
+  },
+  {
+    "path": "/blog/recarga-de-aire-acondicionado-a-domicilio-como-lo-hacemos",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-11-20"
+  },
+  {
     "path": "/blog/como-funciona-un-motor",
     "changefreq": "monthly",
     "priority": "0.7",
     "lastmod": "2026-11-18"
   },
   {
+    "path": "/blog/extraccion-de-humedad-en-alfombra-de-auto",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-11-15"
+  },
+  {
+    "path": "/blog/cada-cuanto-lavar-el-auto-en-santiago",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-11-09"
+  },
+  {
+    "path": "/blog/lavado-a-mano-vs-autolavado-automatico",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-11-06"
+  },
+  {
+    "path": "/blog/se-puede-lavar-el-motor-del-auto-con-agua",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-11-03"
+  },
+  {
+    "path": "/blog/limpieza-de-tapiz-de-auto-manchas-y-olores",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-10-30"
+  },
+  {
+    "path": "/blog/lavado-en-seco-de-autos-raya-la-pintura",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-10-27"
+  },
+  {
     "path": "/blog/el-motor-y-sus-componentes",
     "changefreq": "monthly",
     "priority": "0.7",
     "lastmod": "2026-10-27"
+  },
+  {
+    "path": "/blog/lavado-a-vapor-de-autos-ventajas",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-10-24"
+  },
+  {
+    "path": "/blog/pulido-y-encerado-de-autos-diferencias",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-10-21"
+  },
+  {
+    "path": "/blog/gps-para-auto-con-corta-corriente",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-10-18"
+  },
+  {
+    "path": "/blog/que-hace-un-electromecanico-automotriz",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-10-15"
+  },
+  {
+    "path": "/blog/precio-lavado-de-autos-que-influye",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-10-12"
   },
   {
     "path": "/blog/cuidado-de-los-componentes-del-motor",
@@ -551,6 +731,216 @@ export const STATIC_PAGES = [
     "changefreq": "monthly",
     "priority": "0.7",
     "lastmod": "2024-07-09"
+  },
+  {
+    "path": "/blog/abastecimiento-en-servicios-automotrices-de-chile-una-pieza-fundamental-y-la-estrategia-para-obtenerlos",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-06-28"
+  },
+  {
+    "path": "/blog/auto-chocado-que-hacer-y-como-trasladarlo",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-06-28"
+  },
+  {
+    "path": "/blog/auto-se-queda-en-la-calle-que-hacer",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-06-24"
+  },
+  {
+    "path": "/blog/auto-sobrecalentado-en-un-taco-que-hacer",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-06-20"
+  },
+  {
+    "path": "/blog/algunas-de-las-principales-fabricas-del-aftermarket-en-chile",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-06-20"
+  },
+  {
+    "path": "/blog/algunos-tips-que-te-ayudaran-a-superar-estos-dias-frios",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-06-16"
+  },
+  {
+    "path": "/blog/cuanto-cuesta-una-grua-en-santiago",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-06-16"
+  },
+  {
+    "path": "/blog/alzas-en-fletes-para-importaciones-se-mantendran-hasta-el-primer-semestre-del-2023",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-06-12"
+  },
+  {
+    "path": "/blog/grua-de-plataforma-o-grua-con-gancho",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-06-12"
+  },
+  {
+    "path": "/blog/automechanika-buenos-aires-te-espera",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-06-08"
+  },
+  {
+    "path": "/blog/mudar-un-vehiculo-a-otra-ciudad",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-06-08"
+  },
+  {
+    "path": "/blog/trasladar-maquinaria-liviana-en-santiago",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-06-04"
+  },
+  {
+    "path": "/blog/bieleta-de-alta-tecnologia-de-ctr",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-06-04"
+  },
+  {
+    "path": "/blog/cifras-anac-2022-fue-el-mejor-ano-de-la-historia-del-sector-automotor-chileno",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-05-31"
+  },
+  {
+    "path": "/blog/como-elegir-el-camion-adecuado-segun-su-motor",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-05-23"
+  },
+  {
+    "path": "/blog/como-esta-afectando-el-valor-de-los-fletes-maritimos-en-el-alza-de-los-productos",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-05-15"
+  },
+  {
+    "path": "/blog/como-la-ia-puede-ser-utilizada-en-el-comercio-de-repuestos-y-accesorios-automotrices",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-05-11"
+  },
+  {
+    "path": "/blog/convencion-de-ventas-tab-parts-2023",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-04-29"
+  },
+  {
+    "path": "/blog/cummins-chile-liderazgo-y-adaptacion-en-el-mercado-de-aftermarket",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-04-13"
+  },
+  {
+    "path": "/blog/cummins-realiza-jornada-de-capacitacion-en-san-pedro-de-la-paz",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-04-09"
+  },
+  {
+    "path": "/blog/el-control-de-la-inflacion-sera-determinante-para-el-exito-en-el-consumo-del-aftermarket-en-el-2024",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-04-01"
+  },
+  {
+    "path": "/blog/el-cuidado-del-vehiculo-en-cuarentena",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-03-28"
+  },
+  {
+    "path": "/blog/el-desafio-de-la-capacitacion-en-el-sector-automotriz-mas-alla-del-aftermarket",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-03-24"
+  },
+  {
+    "path": "/blog/exitosa-automechanika-frankfurt-2021",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-03-08"
+  },
+  {
+    "path": "/blog/la-amplitud-de-las-garantias-en-los-productos-del-aftermarket-es-impracticable",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-02-29"
+  },
+  {
+    "path": "/blog/la-evolucion-logistica-de-dimac-un-viaje-de-25-anos-en-el-aftermarket",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-02-21"
+  },
+  {
+    "path": "/blog/la-importancia-del-aftermarket-en-el-mercado-automotriz",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-02-17"
+  },
+  {
+    "path": "/blog/la-rotula-ctr",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-02-13"
+  },
+  {
+    "path": "/blog/las-grandes-fabricas-del-aftermarket-en-la-historia-de-los-vehiculos-en-chile",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-02-09"
+  },
+  {
+    "path": "/blog/linea-pesada-los-protagonistas-del-aftermarket-durante-la-pandemia",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-02-05"
+  },
+  {
+    "path": "/blog/los-otros-detalles-que-no-pueden-faltar-en-nuestra-revision",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-01-24"
+  },
+  {
+    "path": "/blog/motortec-chile-2022carep-participa-en-conversatorio-sobre-el-estado-expectativas-y-desafios-del-aftermarket-en-chile",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-01-04"
+  },
+  {
+    "path": "/blog/nuevos-vehiculos-nuevos-repuestos-como-enfrentamos-los-cambios-en-la-movilidad-automotriz",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2023-12-27"
+  },
+  {
+    "path": "/blog/rihe-despidio-en-grande-el-2023",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2023-12-11"
+  },
+  {
+    "path": "/blog/se-presentaron-automechanika-buenos-aires-y-automechanika-frankfurt-en-chile",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2023-12-07"
   },
   {
     "path": "/comunas/santiago",
