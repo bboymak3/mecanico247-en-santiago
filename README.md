@@ -69,7 +69,7 @@ mecanico247-en-santiago/
 
 ### Tablas
 - `EnsanMeca_users` — 1 usuario admin
-- `EnsanMeca_categories` — 45 categorías (16 mecánicas + 29 de en-santiago)
+- `EnsanMeca_categories` — 26 categorías, todas automotrices (16 mecánicas + autolavado, tapizado, grúas, domicilio; ver `migrations/`)
 - `EnsanMeca_businesses` — 9 talleres automotrices
 - `EnsanMeca_products` — productos vinculados a talleres
 - `EnsanMeca_images` — 580 imágenes en R2
