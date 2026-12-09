@@ -4,6 +4,21 @@
 function getQueryParam(name) { return new URLSearchParams(window.location.search).get(name); }
 function escapeHtml(s) { if(!s) return ''; return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c])); }
 
+function waLink(b) {
+  const digits = String(b.whatsapp || b.phone || '').replace(/[^0-9]/g, '');
+  if (!digits) return '';
+  const num = digits.startsWith('56') ? digits : '56' + digits;
+  const text = encodeURIComponent('Hola, vi ' + (b.name || 'su negocio') + ' en Mecánico247 En Santiago y necesito información.');
+  return `https://wa.me/${num}?text=${text}`;
+}
+function featuredBadge(b) {
+  return b.featured ? '<span class="business-card-featured"><i class="fas fa-star"></i> Destacado</span>' : '';
+}
+function waButton(b) {
+  const link = b.featured ? waLink(b) : '';
+  return link ? `<a href="${link}" target="_blank" rel="noopener" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>` : '';
+}
+
 async function initSearch() {
   // Load categories
   try {
@@ -64,8 +79,8 @@ async function doSearch() {
       return;
     }
     grid.innerHTML = biz.map(b => `
-      <article class="business-card">
-        <div class="business-card-img" style="${b.logo ? `background-image:url('/api/serve?key=${encodeURIComponent(b.logo)}')` : ''}"></div>
+      <article class="business-card${b.featured ? ' is-featured' : ''}">
+        <div class="business-card-img" style="${b.logo ? `background-image:url('/api/serve?key=${encodeURIComponent(b.logo)}')` : ''}">${featuredBadge(b)}</div>
         <div class="business-card-body">
           <div class="business-card-category">${escapeHtml(b.categoria_nombre || b.categoria_slug || 'Taller')}</div>
           <a href="/${encodeURIComponent(b.slug)}" class="business-card-title">${escapeHtml(b.name)}</a>
@@ -75,6 +90,7 @@ async function doSearch() {
           </div>
           <div class="business-card-actions">
             <a href="/${encodeURIComponent(b.slug)}" class="btn-secondary"><i class="fas fa-eye"></i> Ver ficha</a>
+            ${waButton(b)}
           </div>
         </div>
       </article>

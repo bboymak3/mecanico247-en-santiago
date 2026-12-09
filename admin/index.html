@@ -16,7 +16,7 @@
 <meta name="google-site-verification" content="DRW4YFTfGjr1XCCprRbvBijLe0C12533-CdghNfldL0" />
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="/css/styles.css?v=6">
+<link rel="stylesheet" href="/css/styles.css?v=8">
 </head>
 <body>
 <nav class="navbar">
@@ -120,7 +120,8 @@
           <option value="rejected">Rechazado</option>
         </select>
       </div>
-      <div class="form-group"><label><input type="checkbox" id="bizFeatured"> Destacado</label></div>
+      <div class="form-group"><label><input type="checkbox" id="bizFeatured"> Destacado (badge + botón WhatsApp)</label></div>
+      <div class="form-group"><label>Orden en listados (1 = primero)</label><input type="number" id="bizSortOrder" min="1" max="999" value="999"></div>
       <div style="display:flex;gap:8px;margin-top:16px;">
         <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Guardar</button>
         <button type="button" class="btn-secondary" onclick="closeBizModal()">Cancelar</button>

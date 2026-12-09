@@ -28,7 +28,7 @@ export async function onRequestGet({ env }) {
   let rows = [];
   try {
     const r = await env.DB.prepare(
-      "SELECT slug, updated_at, created_at FROM EnsanMeca_businesses WHERE status = 'approved' AND slug IS NOT NULL AND slug != '' ORDER BY featured DESC, id"
+      "SELECT slug, updated_at, created_at FROM EnsanMeca_businesses WHERE status = 'approved' AND slug IS NOT NULL AND slug != '' ORDER BY sort_order ASC, id ASC"
     ).all();
     rows = r.results || [];
   } catch (e) {

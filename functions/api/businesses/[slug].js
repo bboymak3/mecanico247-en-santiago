@@ -66,7 +66,7 @@ export async function onRequestPut(context) {
     // Update
     const fields = ['name', 'description', 'short_description', 'categoria_slug', 'categoria_id',
                     'phone', 'whatsapp', 'email', 'website', 'address', 'comuna', 'ciudad', 'region',
-                    'logo', 'banner', 'services', 'hours', 'status', 'featured'];
+                    'logo', 'banner', 'services', 'hours', 'status', 'featured', 'sort_order'];
     const setParts = [];
     const values = [];
     for (const f of fields) {

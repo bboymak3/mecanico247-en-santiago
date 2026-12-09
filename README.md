@@ -72,7 +72,7 @@ mecanico247-en-santiago/
 ### Tablas
 - `EnsanMeca_users` — 1 usuario admin
 - `EnsanMeca_categories` — 18 categorías, todas automotrices o afines, sin duplicados (ver `migrations/`)
-- `EnsanMeca_businesses` — 9 talleres automotrices
+- `EnsanMeca_businesses` — 9 talleres automotrices (columna `sort_order` = orden manual, `featured` = destacado)
 - `EnsanMeca_products` — productos vinculados a talleres
 - `EnsanMeca_images` — 563 imágenes en R2
 - `EnsanMeca_contacts` — leads/contactos
@@ -86,8 +86,21 @@ mecanico247-en-santiago/
 
 ## Negocios activos (9)
 
-| # | Negocio | Slug | Categoría | Comuna |
-|---|---|---|---|---|
+Orden de aparición en home, `/search` y sitemap (`sort_order`, editable en `/admin`). Los **3 primeros** son *Destacados*: badge rojo + botón verde de WhatsApp en la tarjeta (`featured = 1`).
+
+| # | Negocio | Slug | Categoría | Comuna | Destacado |
+|---|---|---|---|---|---|
+| 1 | Mecánico a Domicilio 24/7 (GlobalPro) | `/mecanico-a-domicilio-247` | Mecánico a Domicilio | Pedro Aguirre Cerda | ⭐ |
+| 2 | Electromecánico a Domicilio 24/7 | `/electro-mecanico-a-domicilio` | Electromecánico | Santiago | ⭐ |
+| 3 | Grúas Cortes (Grúas en Santiago) | `/gruas-en-santiago` | Grúas 24/7 | Santiago | ⭐ |
+| 4 | Láminas de Seguridad | `/laminas-de-seguridad` | Repuestos y Accesorios | Santiago | |
+| 5 | Tienda Optimus (OPTIMUSCARS.CL) | `/optimuscarscl-tienda` | Autolavado | Santiago | |
+| 6 | LLANOCAR CL Mecánico a Domicilio | `/llanocar-cl-mecanico-a-domicilio` | Mecánico a Domicilio | Pudahuel | |
+| 7 | DR MECANICO AUTOMOTRIZ | `/dr-mecanico-automotriz` | Mecánico a Domicilio | Santiago | |
+| 8 | Car Wash H&N Autolavado En Santiago | `/car-wash-hn-autolavado-en-santiago` | Autolavado | Estación Central | |
+| 9 | Tapizado de Volantes | `/tapizado-de-volantes` | Tapizado de Volantes | Pedro Aguirre Cerda | |
+
+---|---|---|---|---|
 | 1 | Tapizado de Volantes | `/tapizado-de-volantes` | Tapizado de Volantes | Pedro Aguirre Cerda |
 | 2 | DR MECANICO AUTOMOTRIZ | `/dr-mecanico-automotriz` | Mecánico a Domicilio | Santiago |
 | 3 | ELECTRO-MECANICO a Domicilio | `/electro-mecanico-a-domicilio` | Electromecánico | Santiago |

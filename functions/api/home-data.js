@@ -18,7 +18,7 @@ export async function onRequestGet(context) {
         FROM EnsanMeca_businesses b
         LEFT JOIN EnsanMeca_categories c ON b.categoria_slug = c.slug
         WHERE b.status = 'approved' AND b.featured = 1
-        ORDER BY b.created_at DESC LIMIT 8
+        ORDER BY b.sort_order ASC, b.id ASC LIMIT 8
       `).all(),
       env.DB.prepare(`
         SELECT p.id, p.name, p.slug, p.description, p.price, p.image, p.featured,

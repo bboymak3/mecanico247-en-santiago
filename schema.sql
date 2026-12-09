@@ -51,6 +51,7 @@ CREATE TABLE IF NOT EXISTS EnsanMeca_businesses (
   hours TEXT,               -- horario de atención
   status TEXT DEFAULT 'pending',  -- pending | approved | rejected
   featured INTEGER DEFAULT 0,
+  sort_order INTEGER DEFAULT 999,   -- orden manual en listados (1 = primero)
   views INTEGER DEFAULT 0,
   expires_at TEXT,
   created_at TEXT DEFAULT (datetime('now')),
@@ -128,7 +129,7 @@ INSERT OR IGNORE INTO EnsanMeca_categories (name, slug, icon, description, sort_
   ('Electromecánico', 'electromecanico', 'fa-bolt', 'Sistema eléctrico automotriz, baterías, alternadores, motor arranque', 2),
   ('Taller Mecánico', 'taller-mecanico', 'fa-tools', 'Talleres establecidos con atención en local', 3),
   ('Grúas 24/7', 'gruas', 'fa-truck-pickup', 'Servicio de grúa y traslado de vehículos en Santiago', 4),
-  ('Autolavado y Detailing', 'autolavado', 'fa-car-side', 'Lavado, pulido, cerámico, tapices', 5),
+  ('Autolavado', 'autolavado', 'fa-car-side', 'Lavado, pulido, cerámico, tapices', 5),
   ('Tapizado de Volantes', 'tapizado-volantes', 'fa-hands', 'Recuperación y tapizado de volantes en cuero genuino', 6),
   ('Scanner y Diagnóstico', 'scanner-diagnostico', 'fa-laptop-medical', 'Diagnóstico computarizado multimarca', 7),
   ('Frenos y Suspensión', 'frenos-suspension', 'fa-disc-drive', 'Pastillas, discos, amortiguadores, tren delantero', 8),

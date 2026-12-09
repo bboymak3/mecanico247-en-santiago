@@ -41,18 +41,20 @@ export async function onRequestGet(context) {
     const page = parseInt(p.get('page') || '1', 10);
     const limit = Math.min(parseInt(p.get('limit') || '12', 10), 100);
     const offset = (page - 1) * limit;
-    const sort = p.get('sort') || 'newest';
+    const sort = p.get('sort') || 'order';
 
-    let orderBy = 'b.created_at DESC';
-    if (sort === 'oldest') orderBy = 'b.created_at ASC';
+    // Por defecto: orden manual del directorio (sort_order), luego id
+    let orderBy = 'b.sort_order ASC, b.id ASC';
+    if (sort === 'newest') orderBy = 'b.created_at DESC';
+    else if (sort === 'oldest') orderBy = 'b.created_at ASC';
     else if (sort === 'name') orderBy = 'b.name ASC';
-    else if (sort === 'featured') orderBy = 'b.featured DESC, b.created_at DESC';
+    else if (sort === 'featured') orderBy = 'b.featured DESC, b.sort_order ASC, b.id ASC';
 
     const where = conditions.join(' AND ');
     const sql = `
       SELECT b.id, b.name, b.slug, b.short_description, b.description,
              b.categoria_slug, b.phone, b.whatsapp, b.email, b.website,
-             b.comuna, b.ciudad, b.logo, b.banner, b.featured, b.status,
+             b.comuna, b.ciudad, b.logo, b.banner, b.featured, b.sort_order, b.status,
              b.views, b.created_at,
              c.name as categoria_nombre, c.icon as categoria_icon
       FROM EnsanMeca_businesses b

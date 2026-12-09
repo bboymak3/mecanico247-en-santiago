@@ -134,6 +134,7 @@ export async function ensureSchema(env) {
       hours TEXT,
       status TEXT DEFAULT 'pending',
       featured INTEGER DEFAULT 0,
+      sort_order INTEGER DEFAULT 999,
       views INTEGER DEFAULT 0,
       expires_at TEXT,
       created_at TEXT DEFAULT (datetime('now')),
@@ -170,6 +171,8 @@ export async function ensureSchema(env) {
       value TEXT,
       updated_at TEXT DEFAULT (datetime('now'))
     )`,
+    // Migración para bases existentes (falla en silencio si la columna ya existe)
+    `ALTER TABLE EnsanMeca_businesses ADD COLUMN sort_order INTEGER DEFAULT 999`,
   ];
   for (const sql of stmts) {
     try { await env.DB.prepare(sql).run(); } catch (e) { /* already exists */ }
@@ -183,7 +186,7 @@ export async function ensureSchema(env) {
       ['Electromecánico', 'electromecanico', 'fa-bolt', 2],
       ['Taller Mecánico', 'taller-mecanico', 'fa-tools', 3],
       ['Grúas 24/7', 'gruas', 'fa-truck-pickup', 4],
-      ['Autolavado y Detailing', 'autolavado', 'fa-car-side', 5],
+      ['Autolavado', 'autolavado', 'fa-car-side', 5],
       ['Tapizado de Volantes', 'tapizado-volantes', 'fa-hands', 6],
       ['Scanner y Diagnóstico', 'scanner-diagnostico', 'fa-laptop-medical', 7],
       ['Frenos y Suspensión', 'frenos-suspension', 'fa-disc-drive', 8],
