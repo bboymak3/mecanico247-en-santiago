@@ -1,5 +1,5 @@
 // functions/api/auth/setup.js — Crear usuario admin inicial (solo si no existe)
-import { cors, json, error, sha256, createJWT, ensureSchema } from '../../_lib/shared.js';
+import { cors, json, error, createJWT, ensureSchema, hashPassword } from '../../_lib/shared.js';
 
 export async function onRequestOptions() {
   return new Response(null, { headers: cors });
@@ -24,11 +24,11 @@ export async function onRequestPost(context) {
     if (!email || !password) {
       return error('Email y password son requeridos');
     }
-    if (password.length < 6) {
-      return error('La contraseña debe tener al menos 6 caracteres');
+    if (password.length < 8) {
+      return error('La contraseña debe tener al menos 8 caracteres');
     }
 
-    const passwordHash = await sha256(password + (env.JWT_SECRET || 'mecanico247_salt_2026'));
+    const passwordHash = await hashPassword(password);
     const result = await env.DB.prepare(
       'INSERT INTO EnsanMeca_users (email, password_hash, name, role) VALUES (?, ?, ?, ?)'
     ).bind(email, passwordHash, name, 'admin').run();
@@ -39,7 +39,7 @@ export async function onRequestPost(context) {
       sub: userId,
       email,
       role: 'admin',
-      exp: Math.floor(Date.now() / 1000) + (60 * 60 * 24 * 7), // 7 días
+      exp: Math.floor(Date.now() / 1000) + (60 * 60 * 24 * 7),
     }, secret);
 
     return json({ success: true, token, user: { id: userId, email, name, role: 'admin' } });

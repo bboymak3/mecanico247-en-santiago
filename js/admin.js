@@ -134,6 +134,7 @@ function openBizModal() {
   $('#businessModalTitle').textContent = 'Nuevo taller';
   $('#businessForm').reset();
   $('#bizId').value = '';
+  $('#bizCurrentSlug').value = '';
   $('#businessModal').style.display = 'flex';
 }
 function closeBizModal() { $('#businessModal').style.display = 'none'; }
@@ -146,6 +147,7 @@ async function editBusiness(slug) {
     const b = await res.json();
     $('#businessModalTitle').textContent = 'Editar: ' + b.name;
     $('#bizId').value = b.id;
+  $('#bizCurrentSlug').value = b.slug;
     $('#bizName').value = b.name || '';
     $('#bizCategoria').value = b.categoria_slug || '';
     $('#bizShortDesc').value = b.short_description || '';
@@ -200,7 +202,8 @@ $('#businessForm').addEventListener('submit', async (e) => {
   try {
     if (id) {
       // Update
-      const res = await fetch('/api/businesses/' + body.slug || id, {
+      const currentSlug = document.getElementById('bizCurrentSlug').value || body.slug;
+      const res = await fetch('/api/businesses/' + currentSlug, {
         method: 'PUT', headers: authHeaders(), body: JSON.stringify(body),
       });
       if (!res.ok) { const d = await res.json(); throw new Error(d.error); }

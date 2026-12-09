@@ -12,5 +12,5 @@ binding = "IMAGES_BUCKET"
 bucket_name = "ensan-meca-images"
 
 [vars]
-JWT_SECRET = "mecanico247_jwt_secret_2026_enSantiago"
-SITE_NAME = "Mecanico247 En Santiago"
+SITE_NAME = "Mecánico247 En Santiago"
+JWT_SECRET = "cmrBRcBbxPjPJYkOhvvOuLGDA65Yd8Ro9XlPjjXLdBIuDxJzdynm4qnnK-5PUSJa"

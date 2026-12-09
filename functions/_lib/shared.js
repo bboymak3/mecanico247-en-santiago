@@ -25,6 +25,65 @@ export async function sha256(message) {
   return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+// ─── PBKDF2 password hashing (100k iterations) ─────────────
+const enc = () => new TextEncoder();
+
+export async function hashPassword(password) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const key = await crypto.subtle.importKey('raw', enc().encode(password), { name: 'PBKDF2' }, false, ['deriveBits']);
+  const hashBuf = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' }, key, 256);
+  const saltHex = Array.from(salt).map((b) => b.toString(16).padStart(2, '0')).join('');
+  const hashHex = Array.from(new Uint8Array(hashBuf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+  return `pbkdf2$100000$${saltHex}$${hashHex}`;
+}
+
+export async function verifyPassword(password, storedHash, legacySecret) {
+  if (storedHash.startsWith('pbkdf2$')) {
+    const [, iterations, saltHex, expectedHash] = storedHash.split('$');
+    const salt = new Uint8Array(saltHex.match(/.{2}/g).map((b) => parseInt(b, 16)));
+    const key = await crypto.subtle.importKey('raw', enc().encode(password), { name: 'PBKDF2' }, false, ['deriveBits']);
+    const hashBuf = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: parseInt(iterations, 10), hash: 'SHA-256' }, key, 256);
+    const computedHash = Array.from(new Uint8Array(hashBuf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    return computedHash === expectedHash;
+  }
+  // Legacy: SHA-256 with secret as salt (backward compat)
+  const oldHash = await sha256(password + (legacySecret || 'mecanico247_salt_2026'));
+  return oldHash === storedHash;
+}
+
+// ─── Rate limiting ──────────────────────────────────────────
+export async function checkRateLimit(env, ip, max = 5, windowMs = 900000) {
+  try {
+    const now = Date.now();
+    const since = now - windowMs;
+    const row = await env.DB.prepare(
+      'SELECT COUNT(*) as c FROM EnsanMeca_login_attempts WHERE ip = ? AND ts > ?'
+    ).bind(ip, since).first();
+    if (row && row.c >= max) {
+      return { allowed: false, remaining: 0, retryAfter: Math.ceil(windowMs / 1000) };
+    }
+    return { allowed: true, remaining: max - (row?.c || 0), retryAfter: 0 };
+  } catch (e) {
+    // If table doesn't exist yet, allow
+    return { allowed: true, remaining: max, retryAfter: 0 };
+  }
+}
+
+export async function recordFailedAttempt(env, ip) {
+  try {
+    await env.DB.prepare('INSERT INTO EnsanMeca_login_attempts (ip, ts) VALUES (?, ?)').bind(ip, Date.now()).run();
+  } catch (e) { /* table might not exist */ }
+}
+
+export function getClientIP(request) {
+  const cf = request.cf;
+  if (cf && cf.ip) return cf.ip;
+  const xff = request.headers.get('X-Forwarded-For');
+  if (xff) return xff.split(',')[0].trim();
+  return 'unknown';
+}
+
+// ─── JWT ────────────────────────────────────────────────────
 function base64url(data) {
   const str = typeof data === 'string' ? data : JSON.stringify(data);
   return btoa(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -90,7 +149,11 @@ export function slugify(text) {
     .substring(0, 80);
 }
 
+// ─── ensureSchema con cache ─────────────────────────────────
+let _schemaReady = false;
+
 export async function ensureSchema(env) {
+  if (_schemaReady) return;
   const stmts = [
     `CREATE TABLE IF NOT EXISTS EnsanMeca_users (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -171,7 +234,12 @@ export async function ensureSchema(env) {
       value TEXT,
       updated_at TEXT DEFAULT (datetime('now'))
     )`,
-    // Migración para bases existentes (falla en silencio si la columna ya existe)
+    `CREATE TABLE IF NOT EXISTS EnsanMeca_login_attempts (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      ip TEXT NOT NULL,
+      ts INTEGER NOT NULL
+    )`,
+    // Migración para bases existentes
     `ALTER TABLE EnsanMeca_businesses ADD COLUMN sort_order INTEGER DEFAULT 999`,
   ];
   for (const sql of stmts) {
@@ -203,4 +271,6 @@ export async function ensureSchema(env) {
       await env.DB.prepare('INSERT OR IGNORE INTO EnsanMeca_categories (name, slug, icon, sort_order) VALUES (?, ?, ?, ?)').bind(name, slug, icon, sort).run();
     }
   }
+
+  _schemaReady = true;
 }
