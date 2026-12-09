@@ -580,3 +580,10 @@
 @media (min-width: 900px) { .mini-arrow { display: inline-flex; } }
 @media (max-width: 575.98px) { .mini-card { flex-basis: 78vw; } }
 @media (prefers-reduced-motion: reduce) { .mini-scroll { scroll-behavior: auto; } }
+
+/* Desplegable de autolavados (comunas / vehículos) */
+.rec-details { margin-top: 18px; border: 1px solid var(--gray-200, #e5e7eb); border-radius: 12px; background: #fff; padding: 0 14px 14px; }
+.rec-details > summary { cursor: pointer; list-style: none; font-weight: 700; padding: 14px 0; display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.rec-details > summary::-webkit-details-marker { display: none; }
+.rec-details > summary .rec-chev { margin-left: auto; transition: transform .2s; }
+.rec-details[open] > summary .rec-chev { transform: rotate(180deg); }

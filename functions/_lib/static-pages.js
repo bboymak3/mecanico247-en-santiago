@@ -433,31 +433,19 @@ export const STATIC_PAGES = [
     "lastmod": "2026-11-20"
   },
   {
+    "path": "/blog/laminas-de-seguridad-8-o-12-micras-toyota-hilux-y-rav4",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-11-20"
+  },
+  {
     "path": "/blog/limpieza-de-tapiceria-hyundai-tucson-antes-y-despues",
     "changefreq": "monthly",
     "priority": "0.7",
     "lastmod": "2026-11-20"
   },
   {
-    "path": "/blog/laminas-de-seguridad-a-domicilio-maipu-y-conchali",
-    "changefreq": "monthly",
-    "priority": "0.7",
-    "lastmod": "2026-11-20"
-  },
-  {
-    "path": "/blog/cambio-de-optico-a-domicilio-exeed-lx-lo-barnechea",
-    "changefreq": "monthly",
-    "priority": "0.7",
-    "lastmod": "2026-11-20"
-  },
-  {
-    "path": "/blog/polarizado-nanoceramico-bmw-550i-retiro-y-medicion",
-    "changefreq": "monthly",
-    "priority": "0.7",
-    "lastmod": "2026-11-20"
-  },
-  {
-    "path": "/blog/cambio-de-parabrisas-bmw-218-paso-a-paso",
+    "path": "/blog/recarga-de-aire-acondicionado-a-domicilio-como-lo-hacemos",
     "changefreq": "monthly",
     "priority": "0.7",
     "lastmod": "2026-11-20"
@@ -469,7 +457,13 @@ export const STATIC_PAGES = [
     "lastmod": "2026-11-20"
   },
   {
-    "path": "/blog/laminas-de-seguridad-8-o-12-micras-toyota-hilux-y-rav4",
+    "path": "/blog/polarizado-nanoceramico-bmw-550i-retiro-y-medicion",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-11-20"
+  },
+  {
+    "path": "/blog/laminas-de-seguridad-a-domicilio-maipu-y-conchali",
     "changefreq": "monthly",
     "priority": "0.7",
     "lastmod": "2026-11-20"
@@ -481,7 +475,13 @@ export const STATIC_PAGES = [
     "lastmod": "2026-11-20"
   },
   {
-    "path": "/blog/recarga-de-aire-acondicionado-a-domicilio-como-lo-hacemos",
+    "path": "/blog/cambio-de-optico-a-domicilio-exeed-lx-lo-barnechea",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-11-20"
+  },
+  {
+    "path": "/blog/cambio-de-parabrisas-bmw-218-paso-a-paso",
     "changefreq": "monthly",
     "priority": "0.7",
     "lastmod": "2026-11-20"
@@ -523,13 +523,13 @@ export const STATIC_PAGES = [
     "lastmod": "2026-10-30"
   },
   {
-    "path": "/blog/lavado-en-seco-de-autos-raya-la-pintura",
+    "path": "/blog/el-motor-y-sus-componentes",
     "changefreq": "monthly",
     "priority": "0.7",
     "lastmod": "2026-10-27"
   },
   {
-    "path": "/blog/el-motor-y-sus-componentes",
+    "path": "/blog/lavado-en-seco-de-autos-raya-la-pintura",
     "changefreq": "monthly",
     "priority": "0.7",
     "lastmod": "2026-10-27"
@@ -733,13 +733,13 @@ export const STATIC_PAGES = [
     "lastmod": "2024-07-09"
   },
   {
-    "path": "/blog/abastecimiento-en-servicios-automotrices-de-chile-una-pieza-fundamental-y-la-estrategia-para-obtenerlos",
+    "path": "/blog/auto-chocado-que-hacer-y-como-trasladarlo",
     "changefreq": "monthly",
     "priority": "0.7",
     "lastmod": "2024-06-28"
   },
   {
-    "path": "/blog/auto-chocado-que-hacer-y-como-trasladarlo",
+    "path": "/blog/abastecimiento-en-servicios-automotrices-de-chile-una-pieza-fundamental-y-la-estrategia-para-obtenerlos",
     "changefreq": "monthly",
     "priority": "0.7",
     "lastmod": "2024-06-28"
@@ -751,13 +751,13 @@ export const STATIC_PAGES = [
     "lastmod": "2024-06-24"
   },
   {
-    "path": "/blog/auto-sobrecalentado-en-un-taco-que-hacer",
+    "path": "/blog/algunas-de-las-principales-fabricas-del-aftermarket-en-chile",
     "changefreq": "monthly",
     "priority": "0.7",
     "lastmod": "2024-06-20"
   },
   {
-    "path": "/blog/algunas-de-las-principales-fabricas-del-aftermarket-en-chile",
+    "path": "/blog/auto-sobrecalentado-en-un-taco-que-hacer",
     "changefreq": "monthly",
     "priority": "0.7",
     "lastmod": "2024-06-20"
@@ -799,13 +799,13 @@ export const STATIC_PAGES = [
     "lastmod": "2024-06-08"
   },
   {
-    "path": "/blog/trasladar-maquinaria-liviana-en-santiago",
+    "path": "/blog/bieleta-de-alta-tecnologia-de-ctr",
     "changefreq": "monthly",
     "priority": "0.7",
     "lastmod": "2024-06-04"
   },
   {
-    "path": "/blog/bieleta-de-alta-tecnologia-de-ctr",
+    "path": "/blog/trasladar-maquinaria-liviana-en-santiago",
     "changefreq": "monthly",
     "priority": "0.7",
     "lastmod": "2024-06-04"

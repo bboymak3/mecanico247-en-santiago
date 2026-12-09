@@ -117,7 +117,7 @@ def head(title, description, canonical, og_type="website", schema=None, extra_he
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="/css/styles.css?v=9">
-<link rel="stylesheet" href="/css/contenido.css?v=2">
+<link rel="stylesheet" href="/css/contenido.css?v=3">
 {extra_head}{schemas}</head>
 <body>
 """
@@ -451,6 +451,8 @@ def comuna_page(c):
   </div>
 </section>
 
+{recomendados(f"Talleres recomendados para {e(c['name'])}", "Atienden a domicilio en toda la Región Metropolitana. Desliza para ver todos y toca una ficha para contactar.")}
+
 <section class="page-section alt">
   <div class="container">
     <div class="prose">
@@ -534,7 +536,8 @@ def comuna_page(c):
 <script src="/js/comunas-data.js" defer></script>
 <script src="/js/mapa-comunas.js" defer></script>
 <script src="/js/vehiculos-modal.js" defer></script>
-<script src="/js/comuna.js" defer></script>"""
+<script src="/js/comuna.js" defer></script>
+<script src="/js/servicios.js?v=1" defer></script>"""
     return page(title, desc[:158], f"/comunas/{c['slug']}", body, schema=schema,
                 extra_head=extras, scripts=scripts, active="comunas")
 
@@ -668,6 +671,8 @@ def vehiculo_page(v):
   </div>
 </section>
 
+{recomendados(f"Talleres recomendados para tu {e(v['make'])} {e(v['model'])}", "Empieza por Global Pro y Electromecánico a domicilio. Desliza para ver todos y toca una ficha para contactar.")}
+
 <section class="page-section alt">
   <div class="container">
     <h2><i class="fas fa-location-dot"></i> Comunas para buscar talleres</h2>
@@ -706,7 +711,8 @@ def vehiculo_page(v):
          "isPartOf": {"@type": "WebSite", "url": ORIGIN + "/"}},
         faq_schema,
     ]
-    scripts = """<script src="/js/vehiculos-modal.js" defer></script>"""
+    scripts = """<script src="/js/vehiculos-modal.js" defer></script>
+<script src="/js/servicios.js?v=1" defer></script>"""
     return page(title, desc[:158], f"/vehiculos/{v['slug']}", body, schema=schema,
                 scripts=scripts, active="vehiculos")
 
@@ -929,6 +935,36 @@ def clip(text, n):
 
 def nombres_negocios(sv):
     return [NEGOCIOS[s] for s in sv["negocios"] if s in NEGOCIOS]
+
+
+TALLERES_REC = ["mecanico-a-domicilio-247", "electro-mecanico-a-domicilio", "llanocar-cl-mecanico-a-domicilio", "dr-mecanico-automotriz"]
+AUTOLAVADOS_REC = ["car-wash-hn-autolavado-en-santiago"]
+
+
+def mini_static(slugs, label):
+    out = []
+    for slug in slugs:
+        if slug in NEGOCIOS:
+            out.append(f"""<article class="mini-card"><div class="mini-body"><span class="mini-cat">{e(label)}</span><a class="mini-title" href="/{slug}">{e(NEGOCIOS[slug])}</a><div class="mini-actions"><a class="btn-secondary mini-btn" href="/{slug}"><i class="fas fa-eye"></i> Ver ficha</a></div></div></article>""")
+    return "".join(out)
+
+
+def recomendados(titulo_taller, sub_taller, alt=False):
+    """Bloque 'Talleres recomendados' (carrusel) + desplegable de autolavados. Lo hidrata js/servicios.js."""
+    cls = "page-section alt" if alt else "page-section"
+    return f"""
+<section class="{cls}" id="recomendados">
+  <div class="container">
+    <h2><i class="fas fa-store"></i> {titulo_taller}</h2>
+    <p class="section-sub">{sub_taller}</p>
+    <div class="mini-scroll" data-negocios="{','.join(TALLERES_REC)}" tabindex="0" aria-label="Talleres recomendados">{mini_static(TALLERES_REC, 'Taller mecánico')}</div>
+    <details class="rec-details">
+      <summary><i class="fas fa-soap"></i> Autolavados y estética automotriz <i class="fas fa-chevron-down rec-chev"></i></summary>
+      <div class="mini-scroll" data-negocios="{','.join(AUTOLAVADOS_REC)}" tabindex="0" aria-label="Autolavados">{mini_static(AUTOLAVADOS_REC, 'Autolavado')}</div>
+    </details>
+  </div>
+</section>
+"""
 
 
 def srv_card(sv):
