@@ -34,8 +34,12 @@ export async function onRequestGet(context) {
     const authPayload = await requireAuth(request, env);
     if (authPayload && p.get('status')) {
       // Override the 'approved' filter
-      conditions[0] = 'b.status = ?';
-      bindings[0] = p.get('status');
+      // Admite lista separada por comas: status=approved,pending,rejected
+      const sts = p.get('status').split(',').map((x) => x.trim()).filter((x) => ['approved', 'pending', 'rejected'].includes(x));
+      if (sts.length) {
+        conditions[0] = 'b.status IN (' + sts.map(() => '?').join(',') + ')';
+        bindings.splice(0, 1, ...sts);
+      }
     }
 
     const page = parseInt(p.get('page') || '1', 10);

@@ -107,9 +107,15 @@ async function loadProducts() {
   const tbody = $('#productTableBody');
   if (!tbody) return;
   try {
-    const res = await fetch('/api/products?limit=100');
-    const data = await res.json();
-    const prods = data.products || [];
+    // Trae todas las páginas (la API limita a 100 por llamada)
+    let prods = [];
+    for (let page = 1; page <= 20; page++) {
+      const res = await fetch('/api/products?limit=100&page=' + page);
+      const data = await res.json();
+      const batch = data.products || [];
+      prods = prods.concat(batch);
+      if (!batch.length || prods.length >= (data.total || 0)) break;
+    }
     if (!prods.length) {
       tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:30px;color:var(--gray-500);">Aún no hay productos. Crea el primero.</td></tr>';
       return;
