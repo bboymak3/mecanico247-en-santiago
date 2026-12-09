@@ -937,7 +937,7 @@ def nombres_negocios(sv):
     return [NEGOCIOS[s] for s in sv["negocios"] if s in NEGOCIOS]
 
 
-TALLERES_REC = ["mecanico-a-domicilio-247", "electro-mecanico-a-domicilio", "laminas-de-seguridad", "llanocar-cl-mecanico-a-domicilio", "dr-mecanico-automotriz"]
+TALLERES_REC = ["mecanico-a-domicilio-247", "electro-mecanico-a-domicilio", "laminas-de-seguridad", "llanocar-cl-mecanico-a-domicilio", "dr-mecanico-automotriz", "gruas-en-santiago"]
 AUTOLAVADOS_REC = ["car-wash-hn-autolavado-en-santiago"]
 
 
