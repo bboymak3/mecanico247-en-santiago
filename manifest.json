@@ -2,7 +2,7 @@
   "name": "Mecánico247 En Santiago",
   "short_name": "Mecánico247",
   "description": "Directorio de talleres mecánicos y servicios automotrices en Santiago de Chile",
-  "start_url": "/",
+  "start_url": "/?utm_source=pwa",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#dc2626",
@@ -20,6 +20,18 @@
       "purpose": "any"
     },
     {
+      "src": "/images/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/images/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
       "src": "/images/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
@@ -28,5 +40,60 @@
   "id": "/",
   "lang": "es-CL",
   "scope": "/",
-  "orientation": "portrait"
+  "orientation": "any",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "categories": [
+    "automotive",
+    "business",
+    "navigation"
+  ],
+  "shortcuts": [
+    {
+      "name": "Buscar talleres",
+      "short_name": "Talleres",
+      "url": "/search",
+      "icons": [
+        {
+          "src": "/images/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Servicios",
+      "short_name": "Servicios",
+      "url": "/servicios/",
+      "icons": [
+        {
+          "src": "/images/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Productos",
+      "short_name": "Productos",
+      "url": "/marketplace",
+      "icons": [
+        {
+          "src": "/images/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Mi cuenta",
+      "short_name": "Mi cuenta",
+      "url": "/cuenta",
+      "icons": [
+        {
+          "src": "/images/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
 }

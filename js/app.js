@@ -242,3 +242,41 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
   initHome();
 });
+
+// ─── PWA: service worker + botón "Instalar app" ─────────────
+(function () {
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+  }
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (standalone) return;
+  const KEY = 'm247_pwa_dismissed';
+  const dismissed = () => Date.now() - (parseInt(localStorage.getItem(KEY), 10) || 0) < 14 * 864e5;
+  function bar(html, onInstall) {
+    if (document.getElementById('pwaBar') || dismissed()) return;
+    const el = document.createElement('div');
+    el.id = 'pwaBar'; el.className = 'pwa-bar'; el.setAttribute('role', 'dialog');
+    el.innerHTML = `<img src="/images/icon-192.png" alt="" width="40" height="40"><span>${html}</span>` +
+      (onInstall ? '<button type="button" class="pwa-install">Instalar</button>' : '') +
+      '<button type="button" class="pwa-close" aria-label="Cerrar">&times;</button>';
+    document.body.appendChild(el);
+    el.querySelector('.pwa-close').addEventListener('click', () => { localStorage.setItem(KEY, String(Date.now())); el.remove(); });
+    if (onInstall) el.querySelector('.pwa-install').addEventListener('click', () => { el.remove(); onInstall(); });
+  }
+  let deferred = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault(); deferred = e;
+    setTimeout(() => bar('Instala <strong>Mecánico247</strong> en tu teléfono', () => {
+      deferred.prompt();
+      deferred.userChoice.finally(() => { deferred = null; });
+    }), 4000);
+  });
+  window.addEventListener('appinstalled', () => { const b = document.getElementById('pwaBar'); if (b) b.remove(); });
+  // iOS Safari no dispara beforeinstallprompt: se muestra una guía
+  const ua = navigator.userAgent;
+  const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+  const isSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
+  if (isIOS && isSafari) {
+    setTimeout(() => bar('Instala la app: toca <strong>Compartir</strong> y luego <strong>Agregar a inicio</strong>', null), 5000);
+  }
+})();

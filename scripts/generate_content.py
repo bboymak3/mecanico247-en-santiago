@@ -116,7 +116,7 @@ def head(title, description, canonical, og_type="website", schema=None, extra_he
 <meta name="twitter:image" content="{ORIGIN}/images/og-image.jpg">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="/css/styles.css?v=10">
+<link rel="stylesheet" href="/css/styles.css?v=11">
 <link rel="stylesheet" href="/css/contenido.css?v=4">
 {extra_head}{schemas}</head>
 <body>
@@ -199,7 +199,7 @@ def page(title, description, canonical, body, og_type="website", schema=None, ex
         + body
         + footer()
         + f"""
-<script src="/js/app.js?v=7"></script>
+<script src="/js/app.js?v=8"></script>
 {scripts}
 </body>
 </html>

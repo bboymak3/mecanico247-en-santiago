@@ -162,6 +162,13 @@ La ficha `optimuscarscl-tienda` (business_id 127) es una **tienda**: sus 166 pro
 
 ---
 
+## PWA (app instalable)
+
+- `manifest.json` (iconos normales y *maskable*, accesos directos: Talleres, Servicios, Productos, Mi cuenta), `sw.js` (service worker) y `offline.html`.
+- `sw.js`: páginas con red primero (si no hay internet, copia guardada o `/offline.html`); CSS/JS/imágenes desde caché con actualización en segundo plano. **Nunca** guarda `/api/`, `/admin`, `/cuenta` ni `/login`. Para forzar que todos refresquen su caché, sube `VERSION` en `sw.js`.
+- `js/app.js` registra el service worker y muestra el banner "Instalar" (Android/escritorio, vía `beforeinstallprompt`) o la guía "Compartir → Agregar a inicio" en Safari iOS; si lo cierran no vuelve por 14 días.
+- Se puede instalar solo en HTTPS (el dominio ya lo es).
+
 ## iOS / iPhone
 
 El sitio está optimizado para Safari iOS y para instalarse en la pantalla de inicio:
