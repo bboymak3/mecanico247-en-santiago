@@ -12,8 +12,15 @@ const BASE_PAGES = [
   { path: '/', changefreq: 'daily', priority: '1.0' },
   { path: '/search', changefreq: 'daily', priority: '0.9' },
   { path: '/marketplace', changefreq: 'weekly', priority: '0.7' },
-  ...(Array.isArray(STATIC_PAGES) ? STATIC_PAGES : []),
 ];
+// STATIC_PAGES ya trae las páginas fijas; se deduplica por ruta para no
+// repetir /, /search ni /marketplace en el XML.
+const baseByPath = new Map();
+for (const page of [...BASE_PAGES, ...(Array.isArray(STATIC_PAGES) ? STATIC_PAGES : [])]) {
+  const prev = baseByPath.get(page.path);
+  baseByPath.set(page.path, { ...prev, ...page });
+}
+const ALL_STATIC = [...baseByPath.values()];
 const xmlEsc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
 const day = (d) => (d && /^\d{4}-\d{2}-\d{2}/.test(d) ? d.slice(0, 10) : new Date().toISOString().slice(0, 10));
 
@@ -30,7 +37,7 @@ export async function onRequestGet({ env }) {
 
   const today = new Date().toISOString().slice(0, 10);
   const urls = [
-    ...BASE_PAGES.map((p) => ({ loc: ORIGIN + p.path, lastmod: p.lastmod || today, changefreq: p.changefreq, priority: p.priority })),
+    ...ALL_STATIC.map((p) => ({ loc: ORIGIN + p.path, lastmod: p.lastmod || today, changefreq: p.changefreq, priority: p.priority })),
     ...rows.map((b) => ({ loc: `${ORIGIN}/${encodeURIComponent(b.slug)}`, lastmod: day(b.updated_at || b.created_at), changefreq: 'weekly', priority: '0.8' })),
   ];
 
