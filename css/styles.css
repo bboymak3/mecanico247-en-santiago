@@ -1283,3 +1283,8 @@ input[type="checkbox"], input[type="radio"] { -webkit-appearance: auto; appearan
 .btn-whatsapp:hover { background: #047857; text-decoration: none; }
 .btn-whatsapp:active { transform: scale(0.97); }
 @media (max-width: 768px) { .business-card-actions .btn-whatsapp { min-height: 44px; } }
+
+/* Botón Llamar (ficha) */
+.btn-call { display:inline-flex; align-items:center; justify-content:center; gap:8px; background:#dc2626; color:#fff; border-radius:10px; font-weight:700; text-decoration:none; padding:12px 18px; min-height:44px; }
+.btn-call:hover { background:#b91c1c; text-decoration:none; color:#fff; }
+.detail-actions .btn-whatsapp { padding:12px 18px; border-radius:10px; }

@@ -52,6 +52,9 @@ async function initBusiness() {
     // Landings de servicio que ofrece este negocio (js/servicios-data.js)
     const landings = (window.M247_SERVICIOS || []).filter(x => (x.negocios || []).indexOf(b.slug) !== -1);
 
+    const waNum = (() => { const d = String(b.whatsapp || b.phone || '').replace(/[^0-9]/g, ''); return d ? (d.indexOf('56') === 0 ? d : '56' + d) : ''; })();
+    const telNum = String(b.phone || b.whatsapp || '').replace(/[^0-9+]/g, '');
+    const waUrl = (txt) => waNum ? 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(txt) : '';
     // Construir HTML completo
     $('#detailWrap').innerHTML = `
       <!-- HEADER: banner + logo + meta -->
@@ -77,6 +80,8 @@ async function initBusiness() {
             </div>
           </div>
           <div class="detail-actions">
+            ${telNum ? `<a href="tel:${telNum.charAt(0) === '+' ? telNum : '+' + (telNum.indexOf('56') === 0 ? telNum : '56' + telNum)}" class="btn-call btn-large"><i class="fas fa-phone"></i> Llamar</a>` : ''}
+            ${waNum ? `<a href="${waUrl('Hola, vi ' + b.name + ' en Mecánico247 y quiero hacer una consulta.')}" target="_blank" rel="noopener" class="btn-whatsapp btn-large"><i class="fab fa-whatsapp"></i> WhatsApp</a>` : ''}
             ${b.website ? `<a href="${escapeHtml(b.website)}" target="_blank" rel="noopener" class="btn-outline btn-large"><i class="fas fa-globe"></i> Sitio web</a>` : ''}
             <a href="/search" class="btn-secondary btn-large"><i class="fas fa-search"></i> Buscar otros talleres</a>
           </div>
@@ -180,7 +185,8 @@ async function initBusiness() {
                 <div class="product-card-body">
                   <div class="product-card-title">${escapeHtml(p.name)}</div>
                   ${p.description ? `<div style="font-size:0.8rem;color:var(--gray-500);margin-bottom:6px;">${escapeHtml(p.description)}</div>` : ''}
-                  ${p.price ? `<div class="product-card-price">${formatPrice(p.price)}</div>` : ''}
+                  ${p.price ? `<div class="product-card-price">${formatPrice(p.price)}</div>` : '<div class="product-card-price" style="font-size:0.95rem;color:var(--gray-600)">Precio a consultar</div>'}
+                  ${waNum ? `<a class="btn-whatsapp" style="margin-top:10px" href="${waUrl('Hola, vi el producto "' + p.name + '" en Mecánico247 y quiero consultar disponibilidad y precio.')}" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Contactar por WhatsApp</a>` : ''}
                 </div>
               </article>
             `).join('')}
