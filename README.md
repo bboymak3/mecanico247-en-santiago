@@ -459,7 +459,7 @@ qué keyword cae, qué GBP necesita posts, qué cliente está en riesgo.
 - **GitHub:** bboymak3/mecanico247-en-santiago
 - **D1:** generico_db (uuid 38dd85ba-03dc-4937-af19-4d1c41a18f27)
 - **R2:** ensan-meca-images
-- **Google verification:** DRW4YFTfGjr1XCCprRbvBijLe0C12533-CdghNfldL0
+- **Google verification:** DRW4YFTfGjr1XCCprRbvBijLe0C12533-CdghNfldL0 y juTsKKR20atWQtpwhtCsQ987A6J5JRT0PkDYAgipjfQ (ambos meta tags en la home)
 - **Google Analytics:** G-KBV8M0TFFV (pendiente configurar)
 - **GTM:** pendiente
 
