@@ -150,12 +150,64 @@ async function loadProducts() {
   } catch (e) { showErr('Error cargando productos: ' + e.message); }
 }
 
+// ─── Subida de fotos (WebP + R2) ────────────────────────────
+let bizEditId = null;
+function bizKeywords() {
+  const cat = $('#bizCategoria');
+  return [$('#bizName').value, cat && cat.value ? cat.selectedOptions[0].textContent : '', $('#bizComuna').value, 'santiago'].join(' ');
+}
+function renderBizGallery(images) {
+  const box = $('#bizGalleryBox'); if (!box) return;
+  box.style.display = images === null ? 'none' : '';
+  if (images === null) { $('#bizGalGrid').innerHTML = ''; return; }
+  $('#bizGalCount').textContent = '(' + images.length + ')';
+  $('#bizGalGrid').innerHTML = images.map(im => `<div style="position:relative"><img src="/img/${im.r2_key}" alt="${(im.alt || '').replace(/"/g, '&quot;')}" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px"><button type="button" data-delimg="${im.id}" aria-label="Eliminar foto" style="position:absolute;top:2px;right:2px;background:#dc2626;color:#fff;border:0;border-radius:50%;width:26px;height:26px;cursor:pointer"><i class="fas fa-times"></i></button></div>`).join('');
+}
+async function refreshBizGallery() {
+  const slug = $('#bizCurrentSlug').value; if (!slug) return;
+  const r = await fetch('/api/businesses/' + slug, { headers: authHeaders() });
+  const b = await r.json(); if (r.ok) renderBizGallery(b.images || []);
+}
+function wireSingleUpload(fileSel, textSel, infoSel, kind) {
+  $(fileSel).addEventListener('change', async () => {
+    const f = $(fileSel).files[0]; if (!f) return;
+    $(infoSel).textContent = 'Convirtiendo a WebP y subiendo...';
+    try {
+      const d = await window.M247Img.send(f, kind, kind === 'producto' ? ($('#prodBusiness').value || '') : (bizEditId || ''), bizKeywords(), getToken());
+      $(textSel).value = d.key; $(infoSel).textContent = 'Imagen cargada ✓ ' + d.key.split('/').pop();
+    } catch (e) { $(infoSel).textContent = ''; showErr(e.message); }
+  });
+}
+wireSingleUpload('#bizLogoFile', '#bizLogo', '#bizLogoInfo', 'logo');
+wireSingleUpload('#bizBannerFile', '#bizBanner', '#bizBannerInfo', 'banner');
+wireSingleUpload('#prodImageFile', '#prodImage', '#prodImageInfo', 'producto');
+async function uploadBizGallery(files) {
+  if (!bizEditId) return;
+  const info = $('#bizGalInfo'); let n = 0;
+  for (let i = 0; i < files.length; i++) {
+    info.textContent = 'Subiendo foto ' + (i + 1) + ' de ' + files.length + '...';
+    try { await window.M247Img.send(files[i], 'galeria', bizEditId, bizKeywords(), getToken()); n++; } catch (e) { showErr(e.message); break; }
+  }
+  info.textContent = n + ' foto(s) agregada(s).';
+  $('#bizGalFiles').value = ''; $('#bizGalCam').value = '';
+  refreshBizGallery();
+}
+$('#bizGalFiles').addEventListener('change', (e) => uploadBizGallery([...e.target.files]));
+$('#bizGalCam').addEventListener('change', (e) => uploadBizGallery([...e.target.files]));
+$('#bizGalGrid').addEventListener('click', async (ev) => {
+  const btn = ev.target.closest('[data-delimg]'); if (!btn || !confirm('¿Eliminar esta foto?')) return;
+  const r = await fetch('/api/images/' + btn.dataset.delimg, { method: 'DELETE', headers: authHeaders() });
+  if (!r.ok) return showErr('No se pudo eliminar la foto');
+  refreshBizGallery();
+});
+
 // ─── Business modal ─────────────────────────────────────────
 function openBizModal() {
   $('#businessModalTitle').textContent = 'Nuevo taller';
   $('#businessForm').reset();
   $('#bizId').value = '';
   $('#bizCurrentSlug').value = '';
+  bizEditId = null; renderBizGallery(null);
   $('#businessModal').style.display = 'flex';
 }
 function closeBizModal() { $('#businessModal').style.display = 'none'; }
@@ -180,6 +232,8 @@ async function editBusiness(slug) {
     $('#bizAddress').value = b.address || '';
     $('#bizComuna').value = b.comuna || '';
     $('#bizLogo').value = b.logo || '';
+    $('#bizBanner').value = b.banner || '';
+    bizEditId = b.id; renderBizGallery(b.images || []);
     $('#bizStatus').value = b.status || 'pending';
     $('#bizFeatured').checked = !!b.featured;
     $('#bizSortOrder').value = b.sort_order || 999;
@@ -226,6 +280,7 @@ $('#businessForm').addEventListener('submit', async (e) => {
     address: $('#bizAddress').value,
     comuna: $('#bizComuna').value,
     logo: $('#bizLogo').value,
+    banner: $('#bizBanner').value,
     status: $('#bizStatus').value,
     featured: $('#bizFeatured').checked,
     sort_order: parseInt($('#bizSortOrder').value, 10) || 999,

@@ -114,7 +114,17 @@
       <div class="form-group"><label>Sitio web</label><input type="url" id="bizWebsite"></div>
       <div class="form-group"><label>Dirección</label><input type="text" id="bizAddress"></div>
       <div class="form-group"><label>Comuna</label><input type="text" id="bizComuna"></div>
-      <div class="form-group"><label>Logo (URL R2)</label><input type="text" id="bizLogo" placeholder="mecanico247/businesses/.../file.jpg"></div>
+      <div class="form-group"><label>Logo (sube una imagen o pega la clave R2)</label>
+        <input type="file" id="bizLogoFile" accept="image/*"><input type="text" id="bizLogo" placeholder="mecanico247/businesses/.../file.webp"><small id="bizLogoInfo" style="color:var(--gray-500)"></small></div>
+      <div class="form-group"><label>Banner</label>
+        <input type="file" id="bizBannerFile" accept="image/*"><input type="text" id="bizBanner" placeholder="mecanico247/businesses/.../banner.webp"><small id="bizBannerInfo" style="color:var(--gray-500)"></small></div>
+      <div class="form-group" id="bizGalleryBox" style="display:none"><label>Galería <small id="bizGalCount" style="color:var(--gray-500)"></small></label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <label class="btn-secondary" style="cursor:pointer;margin:0"><i class="fas fa-images"></i> Elegir fotos<input type="file" id="bizGalFiles" accept="image/*" multiple hidden></label>
+          <label class="btn-secondary" style="cursor:pointer;margin:0"><i class="fas fa-camera"></i> Tomar foto<input type="file" id="bizGalCam" accept="image/*" capture="environment" hidden></label>
+        </div>
+        <small id="bizGalInfo" style="color:var(--gray-500);display:block;margin-bottom:6px;">Se convierten a WebP y se renombran con palabras clave.</small>
+        <div id="bizGalGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;"></div></div>
       <div class="form-group"><label>Estado</label>
         <select id="bizStatus">
           <option value="pending">Pendiente</option>
@@ -144,7 +154,7 @@
       <div class="form-group"><label>Precio (CLP)</label><input type="number" id="prodPrice" min="0"></div>
       <div class="form-group"><label>Categoría producto</label><input type="text" id="prodCategory" list="prodCatList" placeholder="Ej: Defensas"><datalist id="prodCatList"></datalist></div>
       <div class="form-group"><label>Estado</label><select id="prodStatus"><option value="active">Activo</option><option value="inactive">Oculto</option></select></div>
-      <div class="form-group"><label>Imagen (R2 key)</label><input type="text" id="prodImage" placeholder="mecanico247/products/.../file.jpg"></div>
+      <div class="form-group"><label>Imagen (sube una foto o pega la clave R2)</label><input type="file" id="prodImageFile" accept="image/*"><input type="text" id="prodImage" placeholder="mecanico247/products/.../file.webp"><small id="prodImageInfo" style="color:var(--gray-500)"></small></div>
       <div class="form-group"><label><input type="checkbox" id="prodFeatured"> Destacado</label></div>
       <div style="display:flex;gap:8px;margin-top:16px;">
         <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Guardar</button>
@@ -173,6 +183,7 @@
   </div>
 </div>
 
-<script src="/js/admin.js?v=5"></script>
+<script src="/js/imgupload.js?v=1"></script>
+<script src="/js/admin.js?v=6"></script>
 </body>
 </html>
