@@ -1254,3 +1254,19 @@ input[type="checkbox"], input[type="radio"] { -webkit-appearance: auto; appearan
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
+
+/* ============ CATEGORÍAS MINIMIZADAS (sobre el footer) ============ */
+.categories-dock { background: var(--gray-100); padding: 0 0 24px; }
+.categories-details { background: var(--white); border: 1px solid var(--gray-200); border-radius: 12px; overflow: hidden; }
+.categories-details > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px;
+  padding: 14px 18px; font-weight: 700; font-size: 1rem; color: var(--gray-900); min-height: 48px;
+  -webkit-tap-highlight-color: transparent;
+}
+.categories-details > summary::-webkit-details-marker { display: none; }
+.categories-details > summary i:first-child { color: var(--red); }
+.categories-details > summary small { font-weight: 400; color: var(--gray-500); font-size: 0.8rem; }
+.categories-details .chev { margin-left: auto; color: var(--gray-400); transition: transform 0.2s; }
+.categories-details[open] .chev { transform: rotate(180deg); }
+.categories-details .grid-categories { padding: 4px 18px 18px; }
+@media (max-width: 575.98px) { .categories-details > summary small { display: none; } }
