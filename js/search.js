@@ -65,20 +65,16 @@ async function doSearch() {
     }
     grid.innerHTML = biz.map(b => `
       <article class="business-card">
-        <div class="business-card-img" style="${b.logo ? `background-image:url('/api/serve?key=${encodeURIComponent(b.logo)}')` : ''}">
-          ${b.featured ? '<span class="business-card-featured"><i class="fas fa-star"></i></span>' : ''}
-        </div>
+        <div class="business-card-img" style="${b.logo ? `background-image:url('/api/serve?key=${encodeURIComponent(b.logo)}')` : ''}"></div>
         <div class="business-card-body">
           <div class="business-card-category">${escapeHtml(b.categoria_nombre || b.categoria_slug || 'Taller')}</div>
           <a href="/${encodeURIComponent(b.slug)}" class="business-card-title">${escapeHtml(b.name)}</a>
           <p class="business-card-desc">${escapeHtml(b.short_description || b.description || 'Taller mecánico en Santiago')}</p>
           <div class="business-card-meta">
             ${b.comuna ? `<span><i class="fas fa-map-marker-alt"></i> ${escapeHtml(b.comuna)}</span>` : ''}
-            ${b.phone ? `<span><i class="fas fa-phone"></i> ${escapeHtml(b.phone)}</span>` : ''}
           </div>
           <div class="business-card-actions">
-            ${b.whatsapp ? `<a href="https://wa.me/${b.whatsapp.replace(/[^0-9]/g, '')}" target="_blank" rel="noopener" class="btn-primary"><i class="fab fa-whatsapp"></i></a>` : ''}
-            <a href="/${encodeURIComponent(b.slug)}" class="btn-secondary"><i class="fas fa-eye"></i> Ver</a>
+            <a href="/${encodeURIComponent(b.slug)}" class="btn-secondary"><i class="fas fa-eye"></i> Ver ficha</a>
           </div>
         </div>
       </article>

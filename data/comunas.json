@@ -1,0 +1,522 @@
+[
+ {
+  "slug": "santiago",
+  "name": "Santiago",
+  "province": "Santiago",
+  "km": 0,
+  "lat": -33.448,
+  "lon": -70.657,
+  "resumen": "Centro histórico y financiero de la Región Metropolitana, con la mayor concentración de talleres y servicios automotrices.",
+  "detalle": "La Alameda, la Plaza de Armas y los ejes de Brasil y Matta concentran gran parte de la actividad."
+ },
+ {
+  "slug": "providencia",
+  "name": "Providencia",
+  "province": "Santiago",
+  "km": 4,
+  "lat": -33.432,
+  "lon": -70.609,
+  "resumen": "Comuna del sector oriente con alta densidad de oficinas, comercio y edificios residenciales.",
+  "detalle": "La avenida Providencia y la línea 1 del Metro facilitan el acceso desde toda la ciudad."
+ },
+ {
+  "slug": "las-condes",
+  "name": "Las Condes",
+  "province": "Santiago",
+  "km": 10,
+  "lat": -33.411,
+  "lon": -70.567,
+  "resumen": "Uno de los principales polos comerciales y empresariales del sector oriente.",
+  "detalle": "Avenida Apoquindo, Kennedy y la línea 1 del Metro articulan la comuna."
+ },
+ {
+  "slug": "vitacura",
+  "name": "Vitacura",
+  "province": "Santiago",
+  "km": 8,
+  "lat": -33.39,
+  "lon": -70.574,
+  "resumen": "Comuna residencial y comercial del sector oriente, cercana a Las Condes y Lo Barnechea.",
+  "detalle": "La avenida Vitacura y Alonso de Córdova concentran comercio y servicios."
+ },
+ {
+  "slug": "lo-barnechea",
+  "name": "Lo Barnechea",
+  "province": "Santiago",
+  "km": 15,
+  "lat": -33.352,
+  "lon": -70.518,
+  "resumen": "Comuna precordillerana del sector oriente, con barrios residenciales y accesos a Farellones.",
+  "detalle": "La avenida Los Trapenses y el camino a Farellones son sus principales ejes viales."
+ },
+ {
+  "slug": "la-reina",
+  "name": "La Reina",
+  "province": "Santiago",
+  "km": 11,
+  "lat": -33.445,
+  "lon": -70.54,
+  "resumen": "Comuna residencial del sector oriente, entre Ñuñoa, Las Condes y Peñalolén.",
+  "detalle": "Avenida Ossa y Tobalaba conectan la comuna con el resto de Santiago."
+ },
+ {
+  "slug": "macul",
+  "name": "Macul",
+  "province": "Santiago",
+  "km": 8,
+  "lat": -33.491,
+  "lon": -70.598,
+  "resumen": "Comuna residencial del sector suroriente, con fuerte presencia de estudiantes y familias.",
+  "detalle": "Avenida Vicuña Mackenna y la línea 4 del Metro cruzan la comuna."
+ },
+ {
+  "slug": "penalolen",
+  "name": "Peñalolén",
+  "province": "Santiago",
+  "km": 11,
+  "lat": -33.486,
+  "lon": -70.544,
+  "resumen": "Comuna del sector oriente que combina barrios residenciales y sectores precordilleranos.",
+  "detalle": "Avenida Grecia, Los Presidentes y la línea 4 del Metro son sus principales accesos."
+ },
+ {
+  "slug": "la-florida",
+  "name": "La Florida",
+  "province": "Santiago",
+  "km": 13,
+  "lat": -33.523,
+  "lon": -70.577,
+  "resumen": "Comuna residencial y comercial del sector suroriente, con alta población y actividad de servicios.",
+  "detalle": "Avenida Vicuña Mackenna, la línea 4 del Metro y el Mall Florida Center marcan su centralidad."
+ },
+ {
+  "slug": "puente-alto",
+  "name": "Puente Alto",
+  "province": "Cordillera",
+  "km": 20,
+  "lat": -33.611,
+  "lon": -70.575,
+  "resumen": "Comuna más poblada del país, con un centro comercial y de servicios muy activo.",
+  "detalle": "La Plaza de Puente Alto, avenida Concha y Toro y la línea 4 del Metro estructuran la comuna."
+ },
+ {
+  "slug": "san-joaquin",
+  "name": "San Joaquín",
+  "province": "Santiago",
+  "km": 7,
+  "lat": -33.495,
+  "lon": -70.628,
+  "resumen": "Comuna residencial del sector sur, con tradición industrial y comercial.",
+  "detalle": "Avenida Vicuña Mackenna y la línea 5 del Metro conectan la comuna."
+ },
+ {
+  "slug": "san-miguel",
+  "name": "San Miguel",
+  "province": "Santiago",
+  "km": 6,
+  "lat": -33.497,
+  "lon": -70.651,
+  "resumen": "Comuna del sector sur con gran actividad comercial y de servicios.",
+  "detalle": "La Gran Avenida y la línea 2 del Metro son sus ejes principales."
+ },
+ {
+  "slug": "san-ramon",
+  "name": "San Ramón",
+  "province": "Santiago",
+  "km": 8,
+  "lat": -33.536,
+  "lon": -70.642,
+  "resumen": "Comuna residencial del sector sur, limítrofe con La Granja y San Joaquín.",
+  "detalle": "Avenida Santa Rosa y sus conexiones con Gran Avenida facilitan el acceso."
+ },
+ {
+  "slug": "la-pintana",
+  "name": "La Pintana",
+  "province": "Santiago",
+  "km": 16,
+  "lat": -33.583,
+  "lon": -70.634,
+  "resumen": "Comuna del sector sur con barrios residenciales y sectores de expansión urbana.",
+  "detalle": "Avenida Santa Rosa y el eje de la Ruta 5 Sur conectan la comuna."
+ },
+ {
+  "slug": "la-granja",
+  "name": "La Granja",
+  "province": "Santiago",
+  "km": 12,
+  "lat": -33.537,
+  "lon": -70.622,
+  "resumen": "Comuna residencial del sector sur, cercana a La Pintana y San Ramón.",
+  "detalle": "Avenida Santa Rosa y Amunátegui son sus principales vías."
+ },
+ {
+  "slug": "la-cisterna",
+  "name": "La Cisterna",
+  "province": "Santiago",
+  "km": 10,
+  "lat": -33.531,
+  "lon": -70.661,
+  "resumen": "Comuna del sector sur con un importante terminal de buses y actividad comercial.",
+  "detalle": "La Gran Avenida y la línea 2 del Metro, con combinación a la línea 4A, la conectan."
+ },
+ {
+  "slug": "el-bosque",
+  "name": "El Bosque",
+  "province": "Santiago",
+  "km": 14,
+  "lat": -33.567,
+  "lon": -70.675,
+  "resumen": "Comuna residencial del sector sur, con eje comercial en Gran Avenida.",
+  "detalle": "La Gran Avenida y la avenida Padre Hurtado articulan el acceso."
+ },
+ {
+  "slug": "san-bernardo",
+  "name": "San Bernardo",
+  "province": "Maipo",
+  "km": 18,
+  "lat": -33.592,
+  "lon": -70.7,
+  "resumen": "Comuna del sur de Santiago con actividad industrial, comercial y residencial.",
+  "detalle": "La Ruta 5 Sur, Gran Avenida y el tren a Nos marcan su conectividad."
+ },
+ {
+  "slug": "lo-espejo",
+  "name": "Lo Espejo",
+  "province": "Santiago",
+  "km": 11,
+  "lat": -33.523,
+  "lon": -70.69,
+  "resumen": "Comuna residencial del sector surponiente, cercana a Cerrillos y La Cisterna.",
+  "detalle": "La Autopista Central y avenida Lo Espejo facilitan la conexión."
+ },
+ {
+  "slug": "estacion-central",
+  "name": "Estación Central",
+  "province": "Santiago",
+  "km": 5,
+  "lat": -33.459,
+  "lon": -70.697,
+  "resumen": "Comuna pericentral con el principal terminal de buses y ferrocarriles del país.",
+  "detalle": "La Alameda, avenida Lib. Bernardo O'Higgins y la línea 1 del Metro son sus ejes."
+ },
+ {
+  "slug": "pudahuel",
+  "name": "Pudahuel",
+  "province": "Santiago",
+  "km": 9,
+  "lat": -33.44,
+  "lon": -70.744,
+  "resumen": "Comuna del sector poniente que alberga el aeropuerto internacional de Santiago.",
+  "detalle": "La Ruta 68, avenida Américo Vespucio y la línea 1 del Metro conectan la comuna."
+ },
+ {
+  "slug": "lo-prado",
+  "name": "Lo Prado",
+  "province": "Santiago",
+  "km": 7,
+  "lat": -33.444,
+  "lon": -70.725,
+  "resumen": "Comuna residencial del sector poniente, cercana a Estación Central y Cerro Navia.",
+  "detalle": "Avenida San Pablo y la línea 1 del Metro facilitan el acceso."
+ },
+ {
+  "slug": "cerro-navia",
+  "name": "Cerro Navia",
+  "province": "Santiago",
+  "km": 8,
+  "lat": -33.422,
+  "lon": -70.735,
+  "resumen": "Comuna del sector poniente, con barrios residenciales junto al río Mapocho.",
+  "detalle": "Avenida Dorsal y la Ruta 68 conectan la comuna con el resto de Santiago."
+ },
+ {
+  "slug": "renca",
+  "name": "Renca",
+  "province": "Santiago",
+  "km": 8,
+  "lat": -33.403,
+  "lon": -70.728,
+  "resumen": "Comuna del sector norte, con cerros, barrios residenciales y zonas industriales.",
+  "detalle": "Avenida Presidente Riesco y la Ruta 5 Norte son sus principales accesos."
+ },
+ {
+  "slug": "quilicura",
+  "name": "Quilicura",
+  "province": "Santiago",
+  "km": 12,
+  "lat": -33.36,
+  "lon": -70.73,
+  "resumen": "Comuna del sector norte con parques industriales y nuevos barrios residenciales.",
+  "detalle": "La Ruta 5 Norte, avenida Matta y Américo Vespucio articulan la comuna."
+ },
+ {
+  "slug": "conchali",
+  "name": "Conchalí",
+  "province": "Santiago",
+  "km": 7,
+  "lat": -33.384,
+  "lon": -70.675,
+  "resumen": "Comuna del sector norte, con actividad comercial en torno a avenida Independencia.",
+  "detalle": "Avenida Independencia y la línea 2 del Metro conectan la comuna."
+ },
+ {
+  "slug": "independencia",
+  "name": "Independencia",
+  "province": "Santiago",
+  "km": 7,
+  "lat": -33.415,
+  "lon": -70.664,
+  "resumen": "Comuna pericentral del sector norte, con comercio, servicios y el hipódromo.",
+  "detalle": "Avenida Independencia y la línea 2 del Metro son sus ejes principales."
+ },
+ {
+  "slug": "recoleta",
+  "name": "Recoleta",
+  "province": "Santiago",
+  "km": 6,
+  "lat": -33.405,
+  "lon": -70.64,
+  "resumen": "Comuna del sector norte con barrios históricos, comercio y el cementerio general.",
+  "detalle": "Avenida Recoleta y la línea 2 del Metro articulan la comuna."
+ },
+ {
+  "slug": "huechuraba",
+  "name": "Huechuraba",
+  "province": "Santiago",
+  "km": 10,
+  "lat": -33.37,
+  "lon": -70.636,
+  "resumen": "Comuna del sector norte con centros empresariales y barrios residenciales.",
+  "detalle": "Avenida Américo Vespucio y Pedro Fontova son sus principales accesos."
+ },
+ {
+  "slug": "maipu",
+  "name": "Maipú",
+  "province": "Santiago",
+  "km": 13,
+  "lat": -33.51,
+  "lon": -70.757,
+  "resumen": "Comuna del sector poniente con alta población, comercio y servicios.",
+  "detalle": "Avenida Pajaritos, la línea 5 del Metro y la Ruta 78 estructuran la comuna."
+ },
+ {
+  "slug": "colina",
+  "name": "Colina",
+  "province": "Chacabuco",
+  "km": 25,
+  "lat": -33.2,
+  "lon": -70.675,
+  "resumen": "Comuna del sector norte en plena expansión residencial e industrial.",
+  "detalle": "La Autopista Los Libertadores y la Ruta 5 Norte conectan la comuna."
+ },
+ {
+  "slug": "cerrillos",
+  "name": "Cerrillos",
+  "province": "Santiago",
+  "km": 8,
+  "lat": -33.5,
+  "lon": -70.716,
+  "resumen": "Comuna del sector poniente con parques industriales, comercio y el Parque Bicentenario.",
+  "detalle": "Avenida Pedro Aguirre Cerda y la línea 6 del Metro facilitan el acceso."
+ },
+ {
+  "slug": "quinta-normal",
+  "name": "Quinta Normal",
+  "province": "Santiago",
+  "km": 5,
+  "lat": -33.428,
+  "lon": -70.698,
+  "resumen": "Comuna pericentral del sector poniente, conocida por su parque y museos.",
+  "detalle": "Avenida Matucana y la línea 5 del Metro conectan la comuna."
+ },
+ {
+  "slug": "pirque",
+  "name": "Pirque",
+  "province": "Cordillera",
+  "km": 25,
+  "lat": -33.635,
+  "lon": -70.575,
+  "resumen": "Comuna precordillerana de la provincia Cordillera, con viñas y sectores rurales.",
+  "detalle": "La Ruta 63 y el camino a El Principal conectan Pirque con Puente Alto."
+ },
+ {
+  "slug": "san-jose-de-maipo",
+  "name": "San José de Maipo",
+  "province": "Cordillera",
+  "km": 45,
+  "lat": -33.64,
+  "lon": -70.352,
+  "resumen": "Comuna cordillerana que da acceso al Cajón del Maipo y a los centros de montaña.",
+  "detalle": "La Ruta G-345 sigue el curso del río Maipo desde Puente Alto."
+ },
+ {
+  "slug": "buin",
+  "name": "Buin",
+  "province": "Maipo",
+  "km": 32,
+  "lat": -33.732,
+  "lon": -70.742,
+  "resumen": "Comuna agrícola y residencial de la provincia de Maipo, con crecimiento urbano.",
+  "detalle": "La Ruta 5 Sur y el acceso por avenida San Martín ordenan su conectividad."
+ },
+ {
+  "slug": "calera-de-tango",
+  "name": "Calera de Tango",
+  "province": "Maipo",
+  "km": 18,
+  "lat": -33.63,
+  "lon": -70.78,
+  "resumen": "Comuna semirrural de la provincia de Maipo, con parcelas y barrios residenciales.",
+  "detalle": "El camino a Calera de Tango y la Ruta 78 conectan con San Bernardo y Santiago."
+ },
+ {
+  "slug": "paine",
+  "name": "Paine",
+  "province": "Maipo",
+  "km": 45,
+  "lat": -33.808,
+  "lon": -70.74,
+  "resumen": "Comuna del extremo sur de la Región Metropolitana, con actividad agrícola y residencial.",
+  "detalle": "La Ruta 5 Sur es el principal eje de conexión con Santiago."
+ },
+ {
+  "slug": "lampa",
+  "name": "Lampa",
+  "province": "Chacabuco",
+  "km": 35,
+  "lat": -33.286,
+  "lon": -70.876,
+  "resumen": "Comuna del sector norte con fuerte crecimiento inmobiliario e industrial.",
+  "detalle": "La Ruta 5 Norte y la Autopista Los Libertadores conectan la comuna."
+ },
+ {
+  "slug": "tiltil",
+  "name": "Tiltil",
+  "province": "Chacabuco",
+  "km": 55,
+  "lat": -33.083,
+  "lon": -70.927,
+  "resumen": "Comuna rural del norte de la región, con localidades históricas y actividad minera.",
+  "detalle": "La Ruta 5 Norte es la vía principal de acceso."
+ },
+ {
+  "slug": "talagante",
+  "name": "Talagante",
+  "province": "Talagante",
+  "km": 30,
+  "lat": -33.664,
+  "lon": -70.928,
+  "resumen": "Capital de la provincia de Talagante, con comercio, servicios y tradición agrícola.",
+  "detalle": "La Ruta 78 y avenida Bernardo O'Higgins conectan la comuna."
+ },
+ {
+  "slug": "el-monte",
+  "name": "El Monte",
+  "province": "Talagante",
+  "km": 38,
+  "lat": -33.68,
+  "lon": -71.017,
+  "resumen": "Comuna de la provincia de Talagante, con barrios residenciales y campos agrícolas.",
+  "detalle": "La Ruta 78 y el camino a El Monte facilitan el acceso."
+ },
+ {
+  "slug": "isla-de-maipo",
+  "name": "Isla de Maipo",
+  "province": "Talagante",
+  "km": 38,
+  "lat": -33.753,
+  "lon": -70.885,
+  "resumen": "Comuna agrícola y vitivinícola de la provincia de Talagante.",
+  "detalle": "La Ruta 78 y los caminos rurales la conectan con Talagante y Santiago."
+ },
+ {
+  "slug": "padre-hurtado",
+  "name": "Padre Hurtado",
+  "province": "Talagante",
+  "km": 18,
+  "lat": -33.567,
+  "lon": -70.833,
+  "resumen": "Comuna residencial del sector surponiente, con crecimiento urbano y comercio.",
+  "detalle": "La Ruta 78 y avenida Padre Hurtado son sus principales accesos."
+ },
+ {
+  "slug": "penaflor",
+  "name": "Peñaflor",
+  "province": "Talagante",
+  "km": 25,
+  "lat": -33.606,
+  "lon": -70.876,
+  "resumen": "Comuna residencial y comercial de la provincia de Talagante, junto al río Mapocho.",
+  "detalle": "La Ruta 78 conecta Peñaflor con Santiago y Melipilla."
+ },
+ {
+  "slug": "melipilla",
+  "name": "Melipilla",
+  "province": "Melipilla",
+  "km": 60,
+  "lat": -33.687,
+  "lon": -71.215,
+  "resumen": "Capital de la provincia de Melipilla, con servicios, comercio y actividad agropecuaria.",
+  "detalle": "La Ruta 78 es el principal acceso desde Santiago."
+ },
+ {
+  "slug": "alhue",
+  "name": "Alhué",
+  "province": "Melipilla",
+  "km": 90,
+  "lat": -34.034,
+  "lon": -71.1,
+  "resumen": "Comuna rural del extremo surponiente de la región, con viñas y paisajes de valle.",
+  "detalle": "Se accede por Melipilla y caminos rurales de la provincia."
+ },
+ {
+  "slug": "curacavi",
+  "name": "Curacaví",
+  "province": "Melipilla",
+  "km": 50,
+  "lat": -33.4,
+  "lon": -71.15,
+  "resumen": "Comuna de la Ruta 68, conocida por su comercio, artesanía y cocinerías.",
+  "detalle": "La Ruta 68 conecta Curacaví con Santiago y Valparaíso."
+ },
+ {
+  "slug": "maria-pinto",
+  "name": "María Pinto",
+  "province": "Melipilla",
+  "km": 55,
+  "lat": -33.515,
+  "lon": -71.12,
+  "resumen": "Comuna rural de la provincia de Melipilla, con actividad agrícola y parcelas.",
+  "detalle": "La Ruta 78 y caminos rurales conectan la comuna."
+ },
+ {
+  "slug": "san-pedro",
+  "name": "San Pedro",
+  "province": "Melipilla",
+  "km": 85,
+  "lat": -33.896,
+  "lon": -71.457,
+  "resumen": "Comuna rural del poniente de la provincia de Melipilla, con paisajes de valle.",
+  "detalle": "Se accede desde Melipilla por caminos rurales."
+ },
+ {
+  "slug": "nunoa",
+  "name": "Ñuñoa",
+  "province": "Santiago",
+  "km": 6,
+  "lat": -33.456,
+  "lon": -70.598,
+  "resumen": "Comuna residencial y cultural del sector oriente, con alta calidad de vida y comercio local.",
+  "detalle": "Plaza Ñuñoa, avenida Irarrázaval y las líneas 3 y 6 del Metro la conectan."
+ },
+ {
+  "slug": "pedro-aguirre-cerda",
+  "name": "Pedro Aguirre Cerda",
+  "province": "Santiago",
+  "km": 7,
+  "lat": -33.492,
+  "lon": -70.677,
+  "resumen": "Comuna del sector sur con barrios residenciales, comercio y tradición industrial.",
+  "detalle": "Avenida Pedro Aguirre Cerda y la Autopista Central facilitan el acceso."
+ }
+]

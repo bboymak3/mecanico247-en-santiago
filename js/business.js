@@ -49,14 +49,12 @@ async function initBusiness() {
     const services = Array.isArray(b.services) ? b.services : (b.services ? JSON.parse(b.services) : []);
     const products = b.products || [];
     const images = b.images || [];
-    const wa = normalizeWa(b.whatsapp || b.phone);
 
     // Construir HTML completo
     $('#detailWrap').innerHTML = `
       <!-- HEADER: banner + logo + meta -->
       <div class="detail-header">
         <div class="detail-banner" style="${b.banner ? `background-image:url('/api/serve?key=${encodeURIComponent(b.banner)}')` : `background:linear-gradient(135deg,var(--gray-900),var(--black));`}">
-          ${b.featured ? '<div class="detail-featured-badge"><i class="fas fa-star"></i> DESTACADO</div>' : ''}
         </div>
         <div class="detail-info">
           <div class="detail-info-grid">
@@ -69,7 +67,7 @@ async function initBusiness() {
               ${b.short_description ? `<p class="detail-short-desc">${escapeHtml(b.short_description)}</p>` : ''}
               <div class="detail-meta">
                 ${b.comuna ? `<span><i class="fas fa-map-marker-alt"></i> ${escapeHtml(b.comuna)}, ${escapeHtml(b.ciudad || 'Santiago')}</span>` : ''}
-                ${b.phone ? `<span><i class="fas fa-phone"></i> <a href="tel:${escapeHtml(b.phone)}">${escapeHtml(b.phone)}</a></span>` : ''}
+                ${b.phone ? `<span><i class="fas fa-phone"></i> ${escapeHtml(b.phone)}</span>` : ''}
                 ${b.email ? `<span><i class="fas fa-envelope"></i> <a href="mailto:${escapeHtml(b.email)}">${escapeHtml(b.email)}</a></span>` : ''}
                 ${b.hours ? `<span><i class="fas fa-clock"></i> ${escapeHtml(b.hours)}</span>` : ''}
                 ${b.views ? `<span><i class="fas fa-eye"></i> ${b.views} visitas</span>` : ''}
@@ -77,9 +75,8 @@ async function initBusiness() {
             </div>
           </div>
           <div class="detail-actions">
-            ${wa ? `<a href="https://wa.me/${wa}" target="_blank" rel="noopener" class="btn-primary btn-large"><i class="fab fa-whatsapp"></i> WhatsApp</a>` : ''}
-            ${b.phone ? `<a href="tel:${escapeHtml(b.phone)}" class="btn-secondary btn-large"><i class="fas fa-phone"></i> Llamar</a>` : ''}
             ${b.website ? `<a href="${escapeHtml(b.website)}" target="_blank" rel="noopener" class="btn-outline btn-large"><i class="fas fa-globe"></i> Sitio web</a>` : ''}
+            <a href="/search" class="btn-secondary btn-large"><i class="fas fa-search"></i> Buscar otros talleres</a>
           </div>
         </div>
       </div>
@@ -125,14 +122,7 @@ async function initBusiness() {
             <div class="contact-icon"><i class="fas fa-phone"></i></div>
             <div>
               <div class="contact-label">Teléfono</div>
-              <div class="contact-value">${b.phone ? `<a href="tel:${escapeHtml(b.phone)}">${escapeHtml(b.phone)}</a>` : '<span class="muted">No disponible</span>'}</div>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
-            <div>
-              <div class="contact-label">WhatsApp</div>
-              <div class="contact-value">${wa ? `<a href="https://wa.me/${wa}" target="_blank" rel="noopener">${escapeHtml(b.whatsapp || b.phone)}</a>` : '<span class="muted">No disponible</span>'}</div>
+              <div class="contact-value">${b.phone ? escapeHtml(b.phone) : '<span class="muted">No disponible</span>'}</div>
             </div>
           </div>
           <div class="contact-item">

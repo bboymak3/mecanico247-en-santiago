@@ -2,14 +2,18 @@
 // Ruta exacta: tiene prioridad sobre el catch-all functions/[slug].js, así que
 // el sitemap nunca cae en la plantilla de ficha ("Taller no encontrado").
 // Se genera desde D1: cada negocio aprobado aparece solo, con su lastmod real.
+// Las páginas estáticas (blog, comunas, vehículos) vienen de _lib/static-pages.js,
+// que escribe scripts/generate_content.py en cada regeneración.
+
+import { STATIC_PAGES } from './_lib/static-pages.js';
 
 const ORIGIN = 'https://mecanico247.en-santiago.com';
-const STATIC_PAGES = [
+const BASE_PAGES = [
   { path: '/', changefreq: 'daily', priority: '1.0' },
   { path: '/search', changefreq: 'daily', priority: '0.9' },
   { path: '/marketplace', changefreq: 'weekly', priority: '0.7' },
+  ...(Array.isArray(STATIC_PAGES) ? STATIC_PAGES : []),
 ];
-
 const xmlEsc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
 const day = (d) => (d && /^\d{4}-\d{2}-\d{2}/.test(d) ? d.slice(0, 10) : new Date().toISOString().slice(0, 10));
 
@@ -26,7 +30,7 @@ export async function onRequestGet({ env }) {
 
   const today = new Date().toISOString().slice(0, 10);
   const urls = [
-    ...STATIC_PAGES.map((p) => ({ loc: ORIGIN + p.path, lastmod: today, changefreq: p.changefreq, priority: p.priority })),
+    ...BASE_PAGES.map((p) => ({ loc: ORIGIN + p.path, lastmod: p.lastmod || today, changefreq: p.changefreq, priority: p.priority })),
     ...rows.map((b) => ({ loc: `${ORIGIN}/${encodeURIComponent(b.slug)}`, lastmod: day(b.updated_at || b.created_at), changefreq: 'weekly', priority: '0.8' })),
   ];
 

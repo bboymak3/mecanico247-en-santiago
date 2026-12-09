@@ -90,7 +90,7 @@ function initNavbar() {
 
 // ─── Home page ───────────────────────────────────────────────
 async function initHome() {
-  if (!$('#featuredGrid')) return;
+  if (!$('#allBusinessesGrid')) return;
 
   // Populate comunas dropdown (estático)
   const selectComuna = $('#searchComuna');
@@ -129,8 +129,7 @@ async function initHome() {
     }
     renderCategories('#categoriesGrid', cats);
 
-    // Negocios destacados (4 con featured=1)
-    renderBusinessCards('#featuredGrid', data.featured_businesses || []);
+    // Negocios: el listado único se carga más abajo con /api/businesses
 
     // Productos destacados
     renderProductCards('#featuredProductsGrid', data.featured_products || []);
@@ -138,52 +137,48 @@ async function initHome() {
     // Stats
     const stats = data.stats || {};
     const statBiz = $('#statBusinesses');
-    if (statBiz) statBiz.textContent = stats.total_businesses || (data.featured_businesses || []).length;
+    if (statBiz) statBiz.textContent = stats.total_businesses || '—';
     const statCat = $('#statCategories');
     if (statCat) statCat.textContent = stats.total_categories || cats.length;
     const statCom = $('#statComunas');
     if (statCom) statCom.textContent = '52';
   } catch (e) {
     console.error('home-data error:', e);
-    $('#featuredGrid').innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><h3>No se pudieron cargar los datos</h3><p>Intenta más tarde.</p></div>';
-    $('#categoriesGrid').innerHTML = '<div class="empty-state"><i class="fas fa-th-large"></i><h3>Sin categorías</h3></div>';
-    $('#featuredProductsGrid').innerHTML = '<div class="empty-state"><i class="fas fa-box-open"></i><h3>Pronto tendrá productos</h3></div>';
+    $('#categoriesGrid').innerHTML = '<div class="empty-state"><i class="fas fa-th-large"></i><h3>Sin categorías</h3><p>Intenta más tarde.</p></div>';
+    const fp = $('#featuredProductsGrid');
+    if (fp) fp.innerHTML = '<div class="empty-state"><i class="fas fa-box-open"></i><h3>Pronto tendrá productos</h3></div>';
   }
 
-  // Cargar TODOS los negocios aprobados (sección "Todos los Talleres")
+  // Cargar TODOS los negocios aprobados (listado único)
   try {
     const allData = await apiFetch('/api/businesses?limit=100');
     renderBusinessCards('#allBusinessesGrid', allData.businesses || []);
   } catch (e) {
     console.error('all businesses error:', e);
     const grid = $('#allBusinessesGrid');
-    if (grid) grid.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><h3>No se pudieron cargar los talleres</h3></div>';
+    if (grid) grid.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><h3>No se pudieron cargar los talleres</h3><p>Revisa tu conexión e inténtalo de nuevo.</p></div>';
   }
 }
 
-function renderBusinessCards(selector, businesses) {
-  const grid = $(selector);
+function renderBusinessCards(selector, businesses, emptyTitle, emptyText) {
+  const grid = typeof selector === 'string' ? $(selector) : selector;
   if (!grid) return;
   if (!businesses.length) {
-    grid.innerHTML = '<div class="empty-state"><i class="fas fa-store-slash"></i><h3>Aún no hay negocios destacados</h3><p>Vuelve pronto para ver novedades.</p></div>';
+    grid.innerHTML = `<div class="empty-state"><i class="fas fa-store-slash"></i><h3>${escapeHtml(emptyTitle || 'Aún no hay talleres registrados')}</h3><p>${escapeHtml(emptyText || 'Puedes registrar tu taller gratis para que aparezca en el directorio.')}</p></div>`;
     return;
   }
   grid.innerHTML = businesses.map((b) => `
     <article class="business-card">
-      <div class="business-card-img" style="${b.logo ? `background-image:url('/api/serve?key=${encodeURIComponent(b.logo)}')` : ''}">
-        ${b.featured ? '<span class="business-card-featured"><i class="fas fa-star"></i> Destacado</span>' : ''}
-      </div>
+      <div class="business-card-img" style="${b.logo ? `background-image:url('/api/serve?key=${encodeURIComponent(b.logo)}')` : ''}"></div>
       <div class="business-card-body">
         <div class="business-card-category">${escapeHtml(b.categoria_nombre || b.categoria || 'Taller')}</div>
         <a href="/${encodeURIComponent(b.slug)}" class="business-card-title">${escapeHtml(b.name)}</a>
         <p class="business-card-desc">${escapeHtml(b.description || 'Taller mecánico en Santiago')}</p>
         <div class="business-card-meta">
           ${b.comuna ? `<span><i class="fas fa-map-marker-alt"></i> ${escapeHtml(b.comuna)}</span>` : ''}
-          ${b.phone ? `<span><i class="fas fa-phone"></i> ${escapeHtml(b.phone)}</span>` : ''}
         </div>
         <div class="business-card-actions">
-          ${b.whatsapp ? `<a href="https://wa.me/${b.whatsapp.replace(/[^0-9]/g, '')}" target="_blank" rel="noopener" class="btn-primary"><i class="fab fa-whatsapp"></i> WhatsApp</a>` : ''}
-          <a href="/${encodeURIComponent(b.slug)}" class="btn-secondary"><i class="fas fa-eye"></i> Ver</a>
+          <a href="/${encodeURIComponent(b.slug)}" class="btn-secondary"><i class="fas fa-eye"></i> Ver ficha</a>
         </div>
       </div>
     </article>

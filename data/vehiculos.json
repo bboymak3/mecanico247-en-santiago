@@ -1,0 +1,258 @@
+[
+ {
+  "slug": "chevrolet-sail",
+  "make": "Chevrolet",
+  "model": "Sail",
+  "img": "/images/vehiculos/chevrolet-sail.webp",
+  "w": 700,
+  "h": 430
+ },
+ {
+  "slug": "chevrolet-sonic",
+  "make": "Chevrolet",
+  "model": "Sonic",
+  "img": "/images/vehiculos/chevrolet-sonic.webp",
+  "w": 300,
+  "h": 198
+ },
+ {
+  "slug": "chevrolet-spark",
+  "make": "Chevrolet",
+  "model": "Spark",
+  "img": "/images/vehiculos/chevrolet-spark.webp",
+  "w": 300,
+  "h": 225
+ },
+ {
+  "slug": "fiat-bravo-tjet",
+  "make": "Fiat",
+  "model": "Bravo T-Jet",
+  "img": "/images/vehiculos/fiat-bravo-tjet.webp",
+  "w": 300,
+  "h": 173
+ },
+ {
+  "slug": "ford-ecosport",
+  "make": "Ford",
+  "model": "EcoSport",
+  "img": "/images/vehiculos/ford-ecosport.webp",
+  "w": 700,
+  "h": 430
+ },
+ {
+  "slug": "ford-fiesta",
+  "make": "Ford",
+  "model": "Fiesta",
+  "img": "/images/vehiculos/ford-fiesta.webp",
+  "w": 300,
+  "h": 199
+ },
+ {
+  "slug": "honda-city",
+  "make": "Honda",
+  "model": "City",
+  "img": "/images/vehiculos/honda-city.webp",
+  "w": 800,
+  "h": 600
+ },
+ {
+  "slug": "honda-civic",
+  "make": "Honda",
+  "model": "Civic",
+  "img": "/images/vehiculos/honda-civic.webp",
+  "w": 900,
+  "h": 900
+ },
+ {
+  "slug": "honda-cr-v",
+  "make": "Honda",
+  "model": "CR-V",
+  "img": "/images/vehiculos/honda-cr-v.webp",
+  "w": 640,
+  "h": 480
+ },
+ {
+  "slug": "hyundai-accent",
+  "make": "Hyundai",
+  "model": "Accent",
+  "img": "/images/vehiculos/hyundai-accent.webp",
+  "w": 300,
+  "h": 199
+ },
+ {
+  "slug": "hyundai-grand-i10",
+  "make": "Hyundai",
+  "model": "Grand i10",
+  "img": "/images/vehiculos/hyundai-grand-i10.webp",
+  "w": 900,
+  "h": 410
+ },
+ {
+  "slug": "hyundai-tucson",
+  "make": "Hyundai",
+  "model": "Tucson",
+  "img": "/images/vehiculos/hyundai-tucson.webp",
+  "w": 700,
+  "h": 430
+ },
+ {
+  "slug": "kia-morning",
+  "make": "Kia",
+  "model": "Morning",
+  "img": "/images/vehiculos/kia-morning.webp",
+  "w": 300,
+  "h": 225
+ },
+ {
+  "slug": "kia-rio",
+  "make": "Kia",
+  "model": "Rio",
+  "img": "/images/vehiculos/kia-rio.webp",
+  "w": 692,
+  "h": 416
+ },
+ {
+  "slug": "mazda-3",
+  "make": "Mazda",
+  "model": "3",
+  "img": "/images/vehiculos/mazda-3.webp",
+  "w": 900,
+  "h": 472
+ },
+ {
+  "slug": "mazda-cx-5",
+  "make": "Mazda",
+  "model": "CX-5",
+  "img": "/images/vehiculos/mazda-cx-5.webp",
+  "w": 300,
+  "h": 199
+ },
+ {
+  "slug": "mg-3",
+  "make": "MG",
+  "model": "3",
+  "img": "/images/vehiculos/mg-3.webp",
+  "w": 673,
+  "h": 484
+ },
+ {
+  "slug": "mg-zs",
+  "make": "MG",
+  "model": "ZS",
+  "img": "/images/vehiculos/mg-zs.webp",
+  "w": 300,
+  "h": 106
+ },
+ {
+  "slug": "nissan-kicks",
+  "make": "Nissan",
+  "model": "Kicks",
+  "img": "/images/vehiculos/nissan-kicks.webp",
+  "w": 300,
+  "h": 147
+ },
+ {
+  "slug": "nissan-versa",
+  "make": "Nissan",
+  "model": "Versa",
+  "img": "/images/vehiculos/nissan-versa.webp",
+  "w": 660,
+  "h": 440
+ },
+ {
+  "slug": "peugeot-208",
+  "make": "Peugeot",
+  "model": "208",
+  "img": "/images/vehiculos/peugeot-208.webp",
+  "w": 760,
+  "h": 500
+ },
+ {
+  "slug": "peugeot-3008",
+  "make": "Peugeot",
+  "model": "3008",
+  "img": "/images/vehiculos/peugeot-3008.webp",
+  "w": 800,
+  "h": 531
+ },
+ {
+  "slug": "renault-duster",
+  "make": "Renault",
+  "model": "Duster",
+  "img": "/images/vehiculos/renault-duster.webp",
+  "w": 800,
+  "h": 422
+ },
+ {
+  "slug": "renault-logan",
+  "make": "Renault",
+  "model": "Logan",
+  "img": "/images/vehiculos/renault-logan.webp",
+  "w": 640,
+  "h": 480
+ },
+ {
+  "slug": "subaru-forester",
+  "make": "Subaru",
+  "model": "Forester",
+  "img": "/images/vehiculos/subaru-forester.webp",
+  "w": 300,
+  "h": 172
+ },
+ {
+  "slug": "subaru-xv",
+  "make": "Subaru",
+  "model": "XV",
+  "img": "/images/vehiculos/subaru-xv.webp",
+  "w": 685,
+  "h": 513
+ },
+ {
+  "slug": "suzuki-baleno",
+  "make": "Suzuki",
+  "model": "Baleno",
+  "img": "/images/vehiculos/suzuki-baleno.webp",
+  "w": 720,
+  "h": 471
+ },
+ {
+  "slug": "suzuki-celerio",
+  "make": "Suzuki",
+  "model": "Celerio",
+  "img": "/images/vehiculos/suzuki-celerio.webp",
+  "w": 800,
+  "h": 600
+ },
+ {
+  "slug": "suzuki-swift",
+  "make": "Suzuki",
+  "model": "Swift",
+  "img": "/images/vehiculos/suzuki-swift.webp",
+  "w": 300,
+  "h": 200
+ },
+ {
+  "slug": "toyota-corolla",
+  "make": "Toyota",
+  "model": "Corolla",
+  "img": "/images/vehiculos/toyota-corolla.webp",
+  "w": 640,
+  "h": 480
+ },
+ {
+  "slug": "toyota-yaris",
+  "make": "Toyota",
+  "model": "Yaris",
+  "img": "/images/vehiculos/toyota-yaris.webp",
+  "w": 300,
+  "h": 200
+ },
+ {
+  "slug": "volkswagen-gol",
+  "make": "Volkswagen",
+  "model": "Gol",
+  "img": "/images/vehiculos/volkswagen-gol.webp",
+  "w": 900,
+  "h": 531
+ }
+]

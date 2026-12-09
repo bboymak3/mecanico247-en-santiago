@@ -1,5 +1,5 @@
 {
   "version": 1,
   "include": ["/*"],
-  "exclude": ["/robots.txt", "/manifest.json", "/google*.html", "/images/*", "/css/*", "/js/*", "/search", "/search/*", "/marketplace", "/marketplace/*", "/login", "/login/*", "/admin", "/admin/*", "/business/*"]
+  "exclude": ["/robots.txt", "/manifest.json", "/google*.html", "/images/*", "/css/*", "/js/*", "/search", "/search/*", "/marketplace", "/marketplace/*", "/login", "/login/*", "/admin", "/admin/*", "/business/*", "/blog", "/blog/*", "/comunas", "/comunas/*", "/vehiculos", "/vehiculos/*"]
 }
