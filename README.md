@@ -12,28 +12,44 @@ Directorio comercial de talleres mecánicos y servicios automotrices en Santiago
 
 ```
 mecanico247-en-santiago/
-├── index.html              # Home con destacados + todos los talleres + categorías
+├── index.html              # Home: listado único de talleres, vehículos, comunas, blog y mapa
 ├── business/index.html     # Ficha de negocio (URL limpia: /gruas-en-santiago)
 ├── search/index.html       # Buscador con filtros (comuna, categoría, texto)
 ├── marketplace/index.html  # Lista de productos
+├── blog/                   # Blog: índice + 30 artículos
+├── comunas/                # Índice + una landing por cada una de las 52 comunas
+├── vehiculos/              # Índice + una ficha por cada uno de los 32 modelos
+├── content/blog/           # Fuente de los artículos (frontmatter + HTML), no se publica
+├── data/                   # comunas.json y vehiculos.json (fuente), no se publica
 ├── login/index.html        # Login + setup admin
 ├── admin/index.html        # Panel CRUD (talleres, productos, categorías)
 ├── functions/
 │   ├── [slug].js           # Catch-all: /slug → ficha con SEO en servidor (title, description,
 │   │                       #   canonical, OG, JSON-LD) desde D1; 404 real si el slug no existe
-│   ├── sitemap.xml.js      # GET /sitemap.xml dinámico desde D1 (3 páginas + cada taller aprobado)
+│   ├── sitemap.xml.js      # GET /sitemap.xml dinámico (páginas estáticas + cada taller aprobado)
 │   ├── _lib/shared.js      # JWT, CORS, ensureSchema, slugify
+│   ├── _lib/static-pages.js # Generado: 120 URLs estáticas para el sitemap
 │   └── api/
 │       ├── auth/           # setup, login, me
 │       ├── businesses/     # index (GET/POST), [slug] (GET/PUT/DELETE)
+│       ├── comunas.js      # GET conteo de talleres aprobados por comuna (mapa)
 │       ├── products/       # index (GET/POST)
 │       ├── categories/     # index (GET)
 │       ├── upload.js       # POST imagen a R2
 │       ├── serve.js        # GET imagen desde R2
 │       └── home-data.js    # GET datos agregados para index
 ├── css/styles.css          # Paleta rojo/gris/blanco/negro + verde + capa iOS (safe-area, 16px, 44px)
-├── images/                 # favicon.svg, apple-touch-icon.png (180), icon-192/512.png, og-image.jpg (1200x630)
+├── css/contenido.css       # Estilos de blog, comunas, vehículos, mapa y bloques de la home
+├── images/                 # favicon.svg, apple-touch-icon.png (180), icon-192/512.png, og-image.jpg
+├── images/vehiculos/       # 32 fotos WebP de los modelos (generadas para el modal y las fichas)
 ├── js/                     # app.js, business.js, search.js, admin.js
+├── js/blog.js              # Filtro y búsqueda del blog
+├── js/comuna.js            # Talleres por comuna desde /api/businesses
+├── js/mapa-comunas.js      # Mapa Leaflet con las 52 comunas y talleres
+├── js/vehiculos-modal.js   # Modal de vehículos y filtro por marca
+├── js/vehiculos-index.js   # Filtro y búsqueda del índice /vehiculos/
+├── js/comunas-data.js      # Generado: window.M247_COMUNAS para el mapa
+├── scripts/generate_content.py # Genera las 120 páginas estáticas, sitemap y datos
 ├── schema.sql              # Esquema D1 con prefijo EnsanMeca_
 ├── robots.txt              # Allow /, Disallow /admin /api/
 ├── google7a5c4682e9b25d4f.html  # Verificación Search Console (archivo HTML)
@@ -105,7 +121,7 @@ El sitio está optimizado para Safari iOS y para instalarse en la pantalla de in
 
 **Propiedad:** `https://mecanico247.en-santiago.com/` (verificada con meta tag + archivo `google7a5c4682e9b25d4f.html`).
 
-- **Sitemap:** `https://mecanico247.en-santiago.com/sitemap.xml`, generado por `functions/sitemap.xml.js` desde D1 (home, `/search`, `/marketplace` + cada taller aprobado con su `updated_at`). Los negocios nuevos aparecen solos. Declarado en `robots.txt`.
+- **Sitemap:** `https://mecanico247.en-santiago.com/sitemap.xml`, generado por `functions/sitemap.xml.js` (120 páginas estáticas + cada taller aprobado desde D1, sin duplicados). Los negocios nuevos aparecen solos. Declarado en `robots.txt`.
 - **Meta descriptions** (≤160 caracteres) únicas en home, `/search` y `/marketplace`; en cada ficha se generan en el servidor desde `short_description`.
 - **Canonical + Open Graph + Twitter Card** en páginas públicas; JSON-LD `WebSite` + `Organization` en home y `AutomotiveBusiness` en cada ficha.
 - **No indexables:** `/admin` y `/login` (`noindex`), `/api/` bloqueado en robots.
@@ -114,10 +130,32 @@ El sitio está optimizado para Safari iOS y para instalarse en la pantalla de in
 
 ### Pasos manuales pendientes en Search Console
 
-1. Sitemaps → enviar `sitemap.xml` y confirmar "Correcto" con 12 URLs descubiertas (3 páginas + 9 talleres).
-2. Inspección de URL → probar `/` y 2–3 fichas, "Solicitar indexación".
+1. Sitemaps → enviar `sitemap.xml` y confirmar "Correcto" con las 120 páginas estáticas + los talleres aprobados.
+2. Inspección de URL → probar `/`, `/comunas/`, `/vehiculos/`, `/blog/` y 2–3 fichas, "Solicitar indexación".
 3. Revisar Páginas → "No indexadas" tras 1–2 semanas (esperado: `/admin`, `/login`).
 4. Cuando exista, enlazar la propiedad con GA4 (`G-KBV8M0TFFV`, pendiente de instalar el tag).
+
+---
+
+## Contenido generado
+
+El sitio es estático y no compila en producción: el HTML generado se commitea.
+
+```bash
+python3 scripts/generate_content.py
+```
+
+Regenera:
+
+- `comunas/` (52 landings), `vehiculos/` (32 fichas), `blog/` (30 artículos desde `content/blog/*.html`).
+- Los bloques marcados `BEGIN/END GENERADO` de `index.html`.
+- `js/comunas-data.js`, `functions/_lib/static-pages.js` y las 120 URLs del sitemap.
+
+Al agregar o editar un artículo en `content/blog/`, vuelve a ejecutar el generador. `content/`, `data/` y `scripts/` se excluyen del despliegue con `.assetsignore`.
+
+### Modelo de contacto
+
+El directorio no usa WhatsApp ni botones de llamada: las tarjetas y fichas muestran el teléfono como dato y el CTA lleva a la ficha del taller o al registro. No se inventan reseñas ni cobertura: las comunas sin talleres muestran un estado vacío honesto con CTA de registro.
 
 ---
 
