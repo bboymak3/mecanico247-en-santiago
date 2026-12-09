@@ -43,7 +43,7 @@ $('#navLogout').addEventListener('click', () => {
 let categoriesCache = [];
 async function loadCategories() {
   try {
-    const res = await fetch('/api/categories');
+    const res = await fetch('/api/categories?all=1', { headers: authHeaders() });
     const data = await res.json();
     categoriesCache = data.categories || [];
     // Populate selects
@@ -61,7 +61,11 @@ async function loadCategories() {
           <td><code>${c.slug}</code></td>
           <td><code>${c.icon}</code></td>
           <td>${c.sort_order}</td>
-          <td>${c.business_count || 0}</td>
+          <td>${c.business_count || 0}${c.is_active ? '' : ' <small>(oculta)</small>'}</td>
+          <td>
+            <button class="btn-secondary" onclick="editCategory(${c.id})" style="padding:6px 10px;font-size:0.8rem;"><i class="fas fa-edit"></i></button>
+            <button class="btn-outline" onclick="deleteCategory(${c.id})" style="padding:6px 10px;font-size:0.8rem;border-color:var(--red);color:var(--red);"><i class="fas fa-trash"></i></button>
+          </td>
         </tr>
       `).join('');
     }
@@ -122,6 +126,8 @@ async function loadProducts() {
       tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:30px;color:var(--gray-500);">Aún no hay productos. Crea el primero.</td></tr>';
       return;
     }
+    const dl = $('#prodCatList');
+    if (dl) dl.innerHTML = [...new Set(prods.map(p => p.category).filter(Boolean))].map(c => `<option value="${c}">`).join('');
     tbody.innerHTML = prods.map(p => `
       <tr>
         <td><strong>${p.name}</strong></td>
@@ -130,6 +136,7 @@ async function loadProducts() {
         <td>${p.price ? '$' + Number(p.price).toLocaleString('es-CL') : '—'}</td>
         <td>${p.featured ? '<span class="status-badge status-featured">Sí</span>' : '—'}</td>
         <td>
+          <button class="btn-secondary" onclick="editProduct(${p.id})" style="padding:6px 10px;font-size:0.8rem;"><i class="fas fa-edit"></i></button>
           <button class="btn-outline" onclick="deleteProduct(${p.id})" style="padding:6px 10px;font-size:0.8rem;border-color:var(--red);color:var(--red);"><i class="fas fa-trash"></i></button>
         </td>
       </tr>
@@ -230,14 +237,39 @@ $('#businessForm').addEventListener('submit', async (e) => {
 });
 
 // ─── Product modal ──────────────────────────────────────────
-function openProdModal() { $('#productForm').reset(); $('#productModal').style.display = 'flex'; }
+function openProdModal() {
+  $('#productForm').reset(); $('#prodId').value = '';
+  $('#productModalTitle').textContent = 'Nuevo producto';
+  $('#productModal').style.display = 'flex';
+}
 function closeProdModal() { $('#productModal').style.display = 'none'; }
 window.closeProdModal = closeProdModal;
 window.openProdModal = openProdModal;
 $('#btnNewProduct').addEventListener('click', openProdModal);
 
+async function editProduct(id) {
+  try {
+    const res = await fetch('/api/products/' + id, { headers: authHeaders() });
+    const p = await res.json();
+    if (!res.ok) throw new Error(p.error || 'Error');
+    $('#productModalTitle').textContent = 'Editar: ' + p.name;
+    $('#prodId').value = p.id;
+    $('#prodBusiness').value = p.business_id;
+    $('#prodName').value = p.name || '';
+    $('#prodDesc').value = p.description || '';
+    $('#prodPrice').value = p.price || '';
+    $('#prodCategory').value = p.category || '';
+    $('#prodImage').value = p.image || '';
+    $('#prodStatus').value = p.status || 'active';
+    $('#prodFeatured').checked = !!p.featured;
+    $('#productModal').style.display = 'flex';
+  } catch (e) { showErr('Error: ' + e.message); }
+}
+window.editProduct = editProduct;
+
 $('#productForm').addEventListener('submit', async (e) => {
   e.preventDefault();
+  const id = $('#prodId').value;
   const body = {
     business_id: $('#prodBusiness').value,
     name: $('#prodName').value,
@@ -245,16 +277,55 @@ $('#productForm').addEventListener('submit', async (e) => {
     price: $('#prodPrice').value,
     category: $('#prodCategory').value,
     image: $('#prodImage').value,
+    status: $('#prodStatus').value,
     featured: $('#prodFeatured').checked,
   };
   try {
-    const res = await fetch('/api/products', { method: 'POST', headers: authHeaders(), body: JSON.stringify(body) });
+    const res = await fetch(id ? '/api/products/' + id : '/api/products', { method: id ? 'PUT' : 'POST', headers: authHeaders(), body: JSON.stringify(body) });
     if (!res.ok) { const d = await res.json(); throw new Error(d.error); }
-    showOk('Producto creado');
+    showOk(id ? 'Producto actualizado' : 'Producto creado');
     closeProdModal();
     loadProducts();
   } catch (e) { showErr(e.message); }
 });
+
+// ─── Category modal ─────────────────────────────────────────
+function closeCatModal() { $('#categoryModal').style.display = 'none'; }
+window.closeCatModal = closeCatModal;
+function openCatModal(c) {
+  $('#categoryForm').reset();
+  $('#catId').value = c ? c.id : '';
+  $('#categoryModalTitle').textContent = c ? 'Editar: ' + c.name : 'Nueva categoría';
+  if (c) {
+    $('#catName').value = c.name || ''; $('#catIcon').value = c.icon || ''; $('#catDesc').value = c.description || '';
+    $('#catOrder').value = c.sort_order || 0; $('#catActive').checked = !!c.is_active;
+  }
+  $('#categoryModal').style.display = 'flex';
+}
+window.editCategory = (id) => openCatModal(categoriesCache.find(c => c.id === id));
+$('#btnNewCategory').addEventListener('click', () => openCatModal(null));
+$('#categoryForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const id = $('#catId').value;
+  const body = { name: $('#catName').value, icon: $('#catIcon').value, description: $('#catDesc').value,
+    sort_order: parseInt($('#catOrder').value, 10) || 0, is_active: $('#catActive').checked };
+  try {
+    const res = await fetch(id ? '/api/categories/' + id : '/api/categories', { method: id ? 'PUT' : 'POST', headers: authHeaders(), body: JSON.stringify(body) });
+    if (!res.ok) { const d = await res.json(); throw new Error(d.error); }
+    showOk(id ? 'Categoría actualizada' : 'Categoría creada');
+    closeCatModal();
+    loadCategories();
+  } catch (e) { showErr(e.message); }
+});
+window.deleteCategory = async (id) => {
+  if (!confirm('¿Eliminar esta categoría?')) return;
+  try {
+    const res = await fetch('/api/categories/' + id, { method: 'DELETE', headers: authHeaders() });
+    const d = await res.json();
+    if (!res.ok) throw new Error(d.error || 'Error al eliminar');
+    showOk('Categoría eliminada'); loadCategories();
+  } catch (e) { showErr(e.message); }
+};
 
 async function deleteProduct(id) {
   if (!confirm('¿Eliminar este producto?')) return;

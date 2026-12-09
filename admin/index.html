@@ -81,15 +81,16 @@
 
   <!-- PANEL: CATEGORIES -->
   <div class="admin-panel" id="panel-categories">
+    <div style="margin-bottom:12px;"><button class="btn-primary" id="btnNewCategory"><i class="fas fa-plus"></i> Nueva categoría</button></div>
     <div class="admin-table">
       <table>
         <thead>
           <tr>
-            <th>Categoría</th><th>Slug</th><th>Icono</th><th>Orden</th><th>Negocios</th>
+            <th>Categoría</th><th>Slug</th><th>Icono</th><th>Orden</th><th>Negocios</th><th>Acciones</th>
           </tr>
         </thead>
         <tbody id="categoryTableBody">
-          <tr><td colspan="5" class="loading">Cargando...</td></tr>
+          <tr><td colspan="6" class="loading">Cargando...</td></tr>
         </tbody>
       </table>
     </div>
@@ -97,7 +98,7 @@
 </div>
 
 <!-- MODAL: NEW/EDIT BUSINESS -->
-<div id="businessModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;">
+<div id="businessModal" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;">
   <div style="background:white;border-radius:12px;padding:24px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;">
     <h2 id="businessModalTitle" style="margin-bottom:16px;">Nuevo taller</h2>
     <form id="businessForm">
@@ -132,25 +133,17 @@
 </div>
 
 <!-- MODAL: NEW PRODUCT -->
-<div id="productModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;">
+<div id="productModal" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;">
   <div style="background:white;border-radius:12px;padding:24px;max-width:500px;width:100%;max-height:90vh;overflow-y:auto;">
-    <h2 style="margin-bottom:16px;">Nuevo producto</h2>
+    <h2 id="productModalTitle" style="margin-bottom:16px;">Nuevo producto</h2>
     <form id="productForm">
+      <input type="hidden" id="prodId">
       <div class="form-group"><label>Taller *</label><select id="prodBusiness" required></select></div>
       <div class="form-group"><label>Nombre *</label><input type="text" id="prodName" required></div>
       <div class="form-group"><label>Descripción</label><textarea id="prodDesc" rows="3"></textarea></div>
       <div class="form-group"><label>Precio (CLP)</label><input type="number" id="prodPrice" min="0"></div>
-      <div class="form-group"><label>Categoría producto</label>
-        <select id="prodCategory">
-          <option value="repuestos">Repuestos</option>
-          <option value="accesorios">Accesorios</option>
-          <option value="herramientas">Herramientas</option>
-          <option value="lubricantes">Lubricantes</option>
-          <option value="audio">Audio</option>
-          <option value="alarmas">Alarmas</option>
-          <option value="otros">Otros</option>
-        </select>
-      </div>
+      <div class="form-group"><label>Categoría producto</label><input type="text" id="prodCategory" list="prodCatList" placeholder="Ej: Defensas"><datalist id="prodCatList"></datalist></div>
+      <div class="form-group"><label>Estado</label><select id="prodStatus"><option value="active">Activo</option><option value="inactive">Oculto</option></select></div>
       <div class="form-group"><label>Imagen (R2 key)</label><input type="text" id="prodImage" placeholder="mecanico247/products/.../file.jpg"></div>
       <div class="form-group"><label><input type="checkbox" id="prodFeatured"> Destacado</label></div>
       <div style="display:flex;gap:8px;margin-top:16px;">
@@ -161,6 +154,25 @@
   </div>
 </div>
 
-<script src="/js/admin.js?v=3"></script>
+<!-- MODAL: CATEGORY -->
+<div id="categoryModal" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:white;border-radius:12px;padding:24px;max-width:480px;width:100%;max-height:90vh;overflow-y:auto;">
+    <h2 id="categoryModalTitle" style="margin-bottom:16px;">Nueva categoría</h2>
+    <form id="categoryForm">
+      <input type="hidden" id="catId">
+      <div class="form-group"><label>Nombre *</label><input type="text" id="catName" required></div>
+      <div class="form-group"><label>Icono (Font Awesome)</label><input type="text" id="catIcon" placeholder="fa-wrench"></div>
+      <div class="form-group"><label>Descripción</label><input type="text" id="catDesc"></div>
+      <div class="form-group"><label>Orden</label><input type="number" id="catOrder" min="0" value="0"></div>
+      <div class="form-group"><label><input type="checkbox" id="catActive" checked> Activa (visible en el sitio)</label></div>
+      <div style="display:flex;gap:8px;margin-top:16px;">
+        <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Guardar</button>
+        <button type="button" class="btn-secondary" onclick="closeCatModal()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/js/admin.js?v=4"></script>
 </body>
 </html>
