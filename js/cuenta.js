@@ -44,7 +44,11 @@
     $('#bizForm').reset();
     $('#bizSlug').value = b ? b.slug : '';
     $('#bizTitle').textContent = b ? 'Editar: ' + b.name : 'Publicar un taller';
+    currentBizId = b ? b.id : null;
     $('#fLogo').value = b && b.logo || ''; $('#fBanner').value = b && b.banner || '';
+    $('#fLogoPrev').hidden = !(b && b.logo); if (b && b.logo) $('#fLogoPrev').src = '/img/' + b.logo;
+    $('#fBannerPrev').hidden = !(b && b.banner); if (b && b.banner) $('#fBannerPrev').src = '/img/' + b.banner;
+    $('#galleryBox').hidden = !b; $('#galHint').hidden = !!b; if (b) renderGallery(b.images || []); else $('#galGrid').innerHTML = '';
     $('#fLogoInfo').textContent = b && b.logo ? 'Ya hay un logo cargado (sube otro para reemplazarlo).' : '';
     $('#fBannerInfo').textContent = b && b.banner ? 'Ya hay un banner cargado (sube otro para reemplazarlo).' : '';
     if (b) {
@@ -57,15 +61,63 @@
   }
   function closeModal() { $('#bizModal').style.display = 'none'; }
 
-  async function upload(fileInput, hidden, info) {
-    var f = fileInput.files[0];
-    if (!f) return;
-    info.textContent = 'Subiendo...';
-    var fd = new FormData(); fd.append('file', f);
+  // ---- Imágenes: se convierten a WebP en el teléfono/navegador antes de subir ----
+  async function toWebp(file, maxDim, quality) {
+    try {
+      var bmp;
+      if (window.createImageBitmap) { try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) { bmp = await createImageBitmap(file); } }
+      else { bmp = await new Promise(function (ok, no) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = no; im.src = URL.createObjectURL(file); }); }
+      var w = bmp.width, h = bmp.height, k = Math.min(1, maxDim / Math.max(w, h));
+      var c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      var blob = await new Promise(function (ok) { c.toBlob(ok, 'image/webp', quality); });
+      if (blob && blob.type === 'image/webp') return new File([blob], 'foto.webp', { type: 'image/webp' });
+    } catch (e) { /* si falla, se sube el original */ }
+    return file;
+  }
+  var SIZES = { logo: [800, 0.85], banner: [1920, 0.82], galeria: [1600, 0.8] };
+  function keywords() {
+    return [$('#fName').value, $('#fCat').selectedOptions[0] && $('#fCat').value ? $('#fCat').selectedOptions[0].textContent : '', $('#fComuna').value, 'santiago'].join(' ');
+  }
+  async function sendImage(file, kind, bizId) {
+    var sz = SIZES[kind] || SIZES.galeria;
+    var f = await toWebp(file, sz[0], sz[1]);
+    var fd = new FormData();
+    fd.append('file', f, f.name); fd.append('kind', kind); fd.append('keywords', keywords());
+    if (bizId) fd.append('business_id', bizId);
     var r = await fetch('/api/upload', { method: 'POST', headers: hdr(false), body: fd });
     var d = await r.json();
-    if (!r.ok) { info.textContent = ''; throw new Error(d.error || 'No se pudo subir la imagen'); }
-    hidden.value = d.key; info.textContent = 'Imagen cargada ✓';
+    if (!r.ok) throw new Error(d.error || 'No se pudo subir la imagen');
+    return d;
+  }
+  var currentBizId = null;
+  async function uploadSingle(fileInput, hidden, info, prev, kind) {
+    var f = fileInput.files[0]; if (!f) return;
+    info.textContent = 'Convirtiendo a WebP y subiendo...';
+    var d = await sendImage(f, kind, currentBizId);
+    hidden.value = d.key; info.textContent = 'Imagen cargada ✓ (' + d.key.split('/').pop() + ')';
+    prev.src = d.url; prev.hidden = false;
+  }
+  function renderGallery(images) {
+    $('#galCount').textContent = '(' + images.length + ')';
+    $('#galGrid').innerHTML = images.map(function (im) {
+      return '<div class="gal-item"><img src="/img/' + esc(im.r2_key) + '" alt="' + esc(im.alt || '') + '" loading="lazy"><button type="button" data-delimg="' + im.id + '" aria-label="Eliminar foto"><i class="fas fa-times"></i></button></div>';
+    }).join('');
+  }
+  async function refreshGallery(slug) {
+    var r = await fetch('/api/businesses/' + encodeURIComponent(slug), { headers: hdr() });
+    var b = await r.json(); if (r.ok) renderGallery(b.images || []);
+  }
+  async function uploadGallery(files) {
+    var slug = $('#bizSlug').value; if (!slug || !currentBizId) return;
+    var info = $('#galInfo'), n = 0;
+    for (var i = 0; i < files.length; i++) {
+      info.textContent = 'Subiendo foto ' + (i + 1) + ' de ' + files.length + '...';
+      try { await sendImage(files[i], 'galeria', currentBizId); n++; } catch (e) { msg('#adminError', e.message); break; }
+    }
+    info.textContent = n + ' foto(s) agregada(s). El taller quedó pendiente de aprobación.';
+    $('#fGalFiles').value = ''; $('#fGalCam').value = '';
+    refreshGallery(slug); load();
   }
 
   async function init() {
@@ -76,8 +128,16 @@
     $('#btnNew').addEventListener('click', function () { openModal(null); });
     $('#btnCancel').addEventListener('click', closeModal);
     $('#navLogout').addEventListener('click', function (e) { e.preventDefault(); localStorage.removeItem('mecanico247_token'); location.href = '/login'; });
-    $('#fLogoFile').addEventListener('change', function () { upload($('#fLogoFile'), $('#fLogo'), $('#fLogoInfo')).catch(function (e) { msg('#adminError', e.message); }); });
-    $('#fBannerFile').addEventListener('change', function () { upload($('#fBannerFile'), $('#fBanner'), $('#fBannerInfo')).catch(function (e) { msg('#adminError', e.message); }); });
+    $('#fLogoFile').addEventListener('change', function () { uploadSingle($('#fLogoFile'), $('#fLogo'), $('#fLogoInfo'), $('#fLogoPrev'), 'logo').catch(function (e) { $('#fLogoInfo').textContent = ''; msg('#adminError', e.message); }); });
+    $('#fBannerFile').addEventListener('change', function () { uploadSingle($('#fBannerFile'), $('#fBanner'), $('#fBannerInfo'), $('#fBannerPrev'), 'banner').catch(function (e) { $('#fBannerInfo').textContent = ''; msg('#adminError', e.message); }); });
+    $('#fGalFiles').addEventListener('change', function (e) { uploadGallery([].slice.call(e.target.files)); });
+    $('#fGalCam').addEventListener('change', function (e) { uploadGallery([].slice.call(e.target.files)); });
+    $('#galGrid').addEventListener('click', async function (ev) {
+      var btn = ev.target.closest('[data-delimg]'); if (!btn || !confirm('¿Eliminar esta foto?')) return;
+      var r = await fetch('/api/images/' + btn.dataset.delimg, { method: 'DELETE', headers: hdr() });
+      if (!r.ok) return msg('#adminError', 'No se pudo eliminar la foto');
+      refreshGallery($('#bizSlug').value);
+    });
 
     $('#myBizBody').addEventListener('click', async function (ev) {
       var e = ev.target.closest('button'); if (!e) return;
@@ -105,7 +165,9 @@
         var res = await fetch(slug ? '/api/businesses/' + encodeURIComponent(slug) : '/api/businesses',
           { method: slug ? 'PUT' : 'POST', headers: hdr(true), body: JSON.stringify(body) });
         var d = await res.json(); if (!res.ok) throw new Error(d.error || 'Error');
-        closeModal(); msg('#adminSuccess', 'Guardado. Tu taller está pendiente de aprobación.'); load();
+        msg('#adminSuccess', 'Guardado. Tu taller está pendiente de aprobación.'); load();
+        if (!slug && d.slug) { var nb = await (await fetch('/api/businesses/' + encodeURIComponent(d.slug), { headers: hdr() })).json(); openModal(nb); msg('#adminSuccess', 'Taller creado. Ahora puedes agregar la galería de fotos.'); }
+        else closeModal();
       } catch (e) { msg('#adminError', e.message); }
     });
   }

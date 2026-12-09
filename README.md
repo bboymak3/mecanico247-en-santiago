@@ -138,6 +138,8 @@ Pasos manuales:
 - Cualquiera crea su cuenta en `/login` ("Crear cuenta y publicar mi taller") → `POST /api/auth/register` (rol `owner`, mín. 8 caracteres, máx. 5 registros/hora por IP).
 - En `/cuenta` el dueño crea y edita **sus** talleres (máx. 3, logo y banner por subida a R2). Todo taller nuevo queda `pending`; **si el dueño edita uno ya aprobado, vuelve a `pending`**.
 - El admin (`/admin`) ve los pendientes primero, con contador "N por aprobar", el email del dueño y botones **Aprobar / Rechazar**. Solo `approved` aparece en el sitio, en el sitemap y en el marketplace.
+- **Fotos (R2):** en `/cuenta` el dueño sube logo, banner y galería (hasta 30) desde el teléfono (`accept="image/*"`, cámara incluida). El navegador las **convierte a WebP** y las reduce (logo 800 px, banner 1920 px, galería 1600 px) antes de subir. `functions/api/upload.js` verifica la firma real del archivo y las **renombra con palabras clave con guiones**: `<taller>-<categoria>-<comuna>-santiago-<logo|banner|galeria>-<xxxx>.webp`. Se sirven en `/img/<clave R2>` (`functions/img/[[path]].js`). Subir fotos a un taller aprobado lo devuelve a revisión.
+- **Sitemap:** `/sitemap.xml` se genera desde D1 en cada petición: todo negocio aprobado aparece solo, y cada URL lleva `<image:image>` con su logo, banner, galería y productos; las páginas fijas (home, vehículos) llevan sus imágenes desde `functions/_lib/static-pages.js`.
 - Permisos: `status`, `featured`, `sort_order`, categorías y cambiar slug son solo admin; un dueño solo puede tocar sus negocios/productos (`canManageBusiness` en `functions/_lib/shared.js`). Los productos de un taller no aprobado no se muestran.
 
 ## Tienda Optimus (productos)

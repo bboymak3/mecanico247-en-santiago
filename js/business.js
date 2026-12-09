@@ -15,7 +15,7 @@ function getSlug() {
   // Si el path tiene 1 segmento y no es una ruta conocida, es un slug
   if (segments.length === 1) {
     const slug = segments[0];
-    const reserved = ['search','marketplace','login','admin','business','api','css','js','images','servicios','blog','comunas','vehiculos','cuenta','manifest.json','favicon.svg','favicon.png'];
+    const reserved = ['search','marketplace','login','admin','business','api','css','js','images','servicios','blog','comunas','vehiculos','cuenta','img','manifest.json','favicon.svg','favicon.png'];
     if (!reserved.includes(slug)) return slug;
   }
   return null;

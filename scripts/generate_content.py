@@ -1212,7 +1212,13 @@ def main():
     urls += [{"path": f"/servicios/{x['slug']}", "changefreq": "monthly", "priority": "0.8", "lastmod": TODAY} for x in SERVICIOS_LIST]
     urls += [{"path": f"/blog/{p['slug']}", "changefreq": "monthly", "priority": "0.7", "lastmod": p["date"]} for p in posts]
     urls += [{"path": f"/comunas/{c['slug']}", "changefreq": "weekly", "priority": "0.8", "lastmod": TODAY} for c in COMUNAS]
-    urls += [{"path": f"/vehiculos/{v['slug']}", "changefreq": "monthly", "priority": "0.6", "lastmod": TODAY} for v in VEHICULOS]
+    urls += [{"path": f"/vehiculos/{v['slug']}", "changefreq": "monthly", "priority": "0.6", "lastmod": TODAY,
+              "images": [{"loc": v["img"], "title": f"{v['make']} {v['model']}"}]} for v in VEHICULOS]
+    # Imágenes de las páginas fijas (sitemap de imágenes)
+    for u in urls:
+        if u["path"] == "/":
+            u["images"] = [{"loc": "/images/og-image.jpg", "title": "Mecánico247 En Santiago: directorio de talleres mecánicos"},
+                           {"loc": "/images/icon-512.png", "title": "Logo Mecánico247"}]
     js = "// Generado por scripts/generate_content.py — no editar a mano.\nexport const STATIC_PAGES = " + \
          json.dumps(urls, ensure_ascii=False, indent=2) + ";\n"
     write(os.path.join(ROOT, "functions/_lib/static-pages.js"), js)

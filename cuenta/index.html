@@ -8,6 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="/css/styles.css?v=9">
+<style>.img-slot{display:flex;gap:12px;align-items:center}.img-slot img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid #e5e7eb}.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}.gal-item{position:relative}.gal-item img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}.gal-item button{position:absolute;top:2px;right:2px;background:#dc2626;color:#fff;border:0;border-radius:50%;width:26px;height:26px;cursor:pointer}</style>
 </head>
 <body>
 <nav class="navbar">
@@ -56,8 +57,20 @@
       <div class="form-group"><label>Dirección</label><input type="text" id="fAddr"></div>
       <div class="form-group"><label>Comuna</label><input type="text" id="fComuna"></div>
       <div class="form-group"><label>Horario</label><input type="text" id="fHours" placeholder="Lun-Vie 9:00–18:00"></div>
-      <div class="form-group"><label>Logo (imagen)</label><input type="file" id="fLogoFile" accept="image/*"><input type="hidden" id="fLogo"><small id="fLogoInfo" style="color:var(--gray-500)"></small></div>
-      <div class="form-group"><label>Banner (imagen)</label><input type="file" id="fBannerFile" accept="image/*"><input type="hidden" id="fBanner"><small id="fBannerInfo" style="color:var(--gray-500)"></small></div>
+      <div class="form-group"><label>Logo</label>
+        <div class="img-slot"><img id="fLogoPrev" alt="" hidden><div>
+          <input type="file" id="fLogoFile" accept="image/*"><input type="hidden" id="fLogo"><small id="fLogoInfo" style="color:var(--gray-500);display:block"></small></div></div></div>
+      <div class="form-group"><label>Banner (foto horizontal de portada)</label>
+        <div class="img-slot"><img id="fBannerPrev" alt="" hidden><div>
+          <input type="file" id="fBannerFile" accept="image/*"><input type="hidden" id="fBanner"><small id="fBannerInfo" style="color:var(--gray-500);display:block"></small></div></div></div>
+      <div class="form-group" id="galleryBox" hidden><label>Galería de fotos <small id="galCount" style="color:var(--gray-500)"></small></label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <label class="btn-secondary" style="cursor:pointer;margin:0"><i class="fas fa-images"></i> Elegir fotos<input type="file" id="fGalFiles" accept="image/*" multiple hidden></label>
+          <label class="btn-secondary" style="cursor:pointer;margin:0"><i class="fas fa-camera"></i> Tomar foto<input type="file" id="fGalCam" accept="image/*" capture="environment" hidden></label>
+        </div>
+        <small id="galInfo" style="color:var(--gray-500);display:block;margin-bottom:6px;">Se convierten a WebP y se renombran automáticamente con palabras clave de tu taller.</small>
+        <div id="galGrid" class="gal-grid"></div></div>
+      <small id="galHint" style="color:var(--gray-500);display:block;" hidden>Guarda el taller y luego podrás agregar la galería de fotos.</small>
       <div style="display:flex;gap:8px;margin-top:16px;">
         <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Guardar y enviar a revisión</button>
         <button type="button" class="btn-secondary" id="btnCancel">Cancelar</button>
@@ -67,6 +80,6 @@
 </div>
 
 <script src="/js/app.js?v=7"></script>
-<script src="/js/cuenta.js?v=1"></script>
+<script src="/js/cuenta.js?v=2"></script>
 </body>
 </html>

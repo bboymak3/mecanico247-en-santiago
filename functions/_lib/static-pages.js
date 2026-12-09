@@ -4,7 +4,17 @@ export const STATIC_PAGES = [
     "path": "/",
     "changefreq": "daily",
     "priority": "1.0",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/og-image.jpg",
+        "title": "Mecánico247 En Santiago: directorio de talleres mecánicos"
+      },
+      {
+        "loc": "/images/icon-512.png",
+        "title": "Logo Mecánico247"
+      }
+    ]
   },
   {
     "path": "/search",
@@ -1258,192 +1268,384 @@ export const STATIC_PAGES = [
     "path": "/vehiculos/chevrolet-sail",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/chevrolet-sail.webp",
+        "title": "Chevrolet Sail"
+      }
+    ]
   },
   {
     "path": "/vehiculos/chevrolet-sonic",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/chevrolet-sonic.webp",
+        "title": "Chevrolet Sonic"
+      }
+    ]
   },
   {
     "path": "/vehiculos/chevrolet-spark",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/chevrolet-spark.webp",
+        "title": "Chevrolet Spark"
+      }
+    ]
   },
   {
     "path": "/vehiculos/fiat-bravo-tjet",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/fiat-bravo-tjet.webp",
+        "title": "Fiat Bravo T-Jet"
+      }
+    ]
   },
   {
     "path": "/vehiculos/ford-ecosport",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/ford-ecosport.webp",
+        "title": "Ford EcoSport"
+      }
+    ]
   },
   {
     "path": "/vehiculos/ford-fiesta",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/ford-fiesta.webp",
+        "title": "Ford Fiesta"
+      }
+    ]
   },
   {
     "path": "/vehiculos/honda-city",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/honda-city.webp",
+        "title": "Honda City"
+      }
+    ]
   },
   {
     "path": "/vehiculos/honda-civic",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/honda-civic.webp",
+        "title": "Honda Civic"
+      }
+    ]
   },
   {
     "path": "/vehiculos/honda-cr-v",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/honda-cr-v.webp",
+        "title": "Honda CR-V"
+      }
+    ]
   },
   {
     "path": "/vehiculos/hyundai-accent",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/hyundai-accent.webp",
+        "title": "Hyundai Accent"
+      }
+    ]
   },
   {
     "path": "/vehiculos/hyundai-grand-i10",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/hyundai-grand-i10.webp",
+        "title": "Hyundai Grand i10"
+      }
+    ]
   },
   {
     "path": "/vehiculos/hyundai-tucson",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/hyundai-tucson.webp",
+        "title": "Hyundai Tucson"
+      }
+    ]
   },
   {
     "path": "/vehiculos/kia-morning",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/kia-morning.webp",
+        "title": "Kia Morning"
+      }
+    ]
   },
   {
     "path": "/vehiculos/kia-rio",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/kia-rio.webp",
+        "title": "Kia Rio"
+      }
+    ]
   },
   {
     "path": "/vehiculos/mazda-3",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/mazda-3.webp",
+        "title": "Mazda 3"
+      }
+    ]
   },
   {
     "path": "/vehiculos/mazda-cx-5",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/mazda-cx-5.webp",
+        "title": "Mazda CX-5"
+      }
+    ]
   },
   {
     "path": "/vehiculos/mg-3",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/mg-3.webp",
+        "title": "MG 3"
+      }
+    ]
   },
   {
     "path": "/vehiculos/mg-zs",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/mg-zs.webp",
+        "title": "MG ZS"
+      }
+    ]
   },
   {
     "path": "/vehiculos/nissan-kicks",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/nissan-kicks.webp",
+        "title": "Nissan Kicks"
+      }
+    ]
   },
   {
     "path": "/vehiculos/nissan-versa",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/nissan-versa.webp",
+        "title": "Nissan Versa"
+      }
+    ]
   },
   {
     "path": "/vehiculos/peugeot-208",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/peugeot-208.webp",
+        "title": "Peugeot 208"
+      }
+    ]
   },
   {
     "path": "/vehiculos/peugeot-3008",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/peugeot-3008.webp",
+        "title": "Peugeot 3008"
+      }
+    ]
   },
   {
     "path": "/vehiculos/renault-duster",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/renault-duster.webp",
+        "title": "Renault Duster"
+      }
+    ]
   },
   {
     "path": "/vehiculos/renault-logan",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/renault-logan.webp",
+        "title": "Renault Logan"
+      }
+    ]
   },
   {
     "path": "/vehiculos/subaru-forester",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/subaru-forester.webp",
+        "title": "Subaru Forester"
+      }
+    ]
   },
   {
     "path": "/vehiculos/subaru-xv",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/subaru-xv.webp",
+        "title": "Subaru XV"
+      }
+    ]
   },
   {
     "path": "/vehiculos/suzuki-baleno",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/suzuki-baleno.webp",
+        "title": "Suzuki Baleno"
+      }
+    ]
   },
   {
     "path": "/vehiculos/suzuki-celerio",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/suzuki-celerio.webp",
+        "title": "Suzuki Celerio"
+      }
+    ]
   },
   {
     "path": "/vehiculos/suzuki-swift",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/suzuki-swift.webp",
+        "title": "Suzuki Swift"
+      }
+    ]
   },
   {
     "path": "/vehiculos/toyota-corolla",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/toyota-corolla.webp",
+        "title": "Toyota Corolla"
+      }
+    ]
   },
   {
     "path": "/vehiculos/toyota-yaris",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/toyota-yaris.webp",
+        "title": "Toyota Yaris"
+      }
+    ]
   },
   {
     "path": "/vehiculos/volkswagen-gol",
     "changefreq": "monthly",
     "priority": "0.6",
-    "lastmod": "2026-12-09"
+    "lastmod": "2026-12-09",
+    "images": [
+      {
+        "loc": "/images/vehiculos/volkswagen-gol.webp",
+        "title": "Volkswagen Gol"
+      }
+    ]
   }
 ];
