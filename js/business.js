@@ -15,7 +15,7 @@ function getSlug() {
   // Si el path tiene 1 segmento y no es una ruta conocida, es un slug
   if (segments.length === 1) {
     const slug = segments[0];
-    const reserved = ['search','marketplace','login','admin','business','api','css','js','images','manifest.json','favicon.svg','favicon.png'];
+    const reserved = ['search','marketplace','login','admin','business','api','css','js','images','servicios','blog','comunas','vehiculos','manifest.json','favicon.svg','favicon.png'];
     if (!reserved.includes(slug)) return slug;
   }
   return null;
@@ -49,6 +49,8 @@ async function initBusiness() {
     const services = Array.isArray(b.services) ? b.services : (b.services ? JSON.parse(b.services) : []);
     const products = b.products || [];
     const images = b.images || [];
+    // Landings de servicio que ofrece este negocio (js/servicios-data.js)
+    const landings = (window.M247_SERVICIOS || []).filter(x => (x.negocios || []).indexOf(b.slug) !== -1);
 
     // Construir HTML completo
     $('#detailWrap').innerHTML = `
@@ -88,7 +90,19 @@ async function initBusiness() {
         </div>
       ` : ''}
 
-      ${services.length ? `
+      ${landings.length ? `
+        <div class="detail-section">
+          <h2><i class="fas fa-list-check"></i> Servicios <span class="detail-count-badge">${landings.length}</span></h2>
+          <div class="services-grid">
+            ${landings.map(x => `
+              <a class="service-item" href="/servicios/${encodeURIComponent(x.slug)}">
+                <i class="fas fa-circle-check service-check"></i>
+                <span>${escapeHtml(x.name)}</span>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+      ` : services.length ? `
         <div class="detail-section">
           <h2><i class="fas fa-list-check"></i> Servicios</h2>
           <div class="services-grid">

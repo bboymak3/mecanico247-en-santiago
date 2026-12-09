@@ -3,6 +3,7 @@
 Genera las páginas estáticas de Mecánico247:
   - /comunas/ (índice + 52 landings)
   - /vehiculos/ (índice + 32 modelos)
+  - /servicios/ (índice + una landing por servicio, desde data/servicios.json)
   - /blog/ (índice + artículos desde content/blog/*.html)
   - bloques de la home entre marcadores
   - /js/comunas-data.js
@@ -116,7 +117,7 @@ def head(title, description, canonical, og_type="website", schema=None, extra_he
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="/css/styles.css?v=8">
-<link rel="stylesheet" href="/css/contenido.css?v=1">
+<link rel="stylesheet" href="/css/contenido.css?v=2">
 {extra_head}{schemas}</head>
 <body>
 """
@@ -137,6 +138,7 @@ def navbar(active=""):
     <ul class="nav-menu" id="navMenu">
       {a('/', 'Inicio', 'inicio')}
       {a('/search', 'Talleres', 'talleres')}
+      {a('/servicios/', 'Servicios', 'servicios')}
       {a('/vehiculos/', 'Vehículos', 'vehiculos')}
       {a('/comunas/', 'Comunas', 'comunas')}
       {a('/blog/', 'Blog', 'blog')}
@@ -169,6 +171,7 @@ def footer():
         <h4>Directorio</h4>
         <ul>
           <li><a href="/search">Buscar talleres</a></li>
+          <li><a href="/servicios/">Servicios</a></li>
           <li><a href="/vehiculos/">Vehículos</a></li>
           <li><a href="/comunas/">Las 52 comunas</a></li>
           <li><a href="/blog/">Blog automotriz</a></li>
@@ -906,6 +909,208 @@ def home_blog(posts):
 </section>"""
 
 
+
+# ---------------------------------------------------------------------------
+# Servicios: índice + una landing por servicio (data/servicios.json)
+# ---------------------------------------------------------------------------
+SERV = json.load(open(os.path.join(ROOT, "data/servicios.json"), encoding="utf-8"))
+NEGOCIOS = SERV["negocios"]                      # slug -> nombre visible
+GRUPOS = {g["slug"]: g for g in SERV["grupos"]}
+SERVICIOS_LIST = SERV["servicios"]
+SERV_BY_SLUG = {x["slug"]: x for x in SERVICIOS_LIST}
+
+
+def clip(text, n):
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= n:
+        return text
+    return text[: n - 1].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
+
+
+def nombres_negocios(sv):
+    return [NEGOCIOS[s] for s in sv["negocios"] if s in NEGOCIOS]
+
+
+def srv_card(sv):
+    n = len(sv["negocios"])
+    return f"""<a class="srv-card" href="/servicios/{sv['slug']}" data-grupo="{sv['grupo']}">
+  <span class="srv-icon"><i class="fas {sv['icon']}"></i></span>
+  <span class="srv-name">{e(sv['nombre'])}</span>
+  <span class="srv-count">{n} negocio{'s' if n != 1 else ''}</span>
+</a>"""
+
+
+def mini_cards_static(sv):
+    """Fallback sin JS: la versión dinámica (js/servicios.js) la reemplaza con logos y WhatsApp."""
+    out = []
+    for slug in sv["negocios"]:
+        if slug in NEGOCIOS:
+            out.append(f"""<article class="mini-card"><div class="mini-body"><span class="mini-cat">{e(GRUPOS[sv['grupo']]['nombre'])}</span><a class="mini-title" href="/{slug}">{e(NEGOCIOS[slug])}</a><div class="mini-actions"><a class="btn-secondary mini-btn" href="/{slug}"><i class="fas fa-eye"></i> Ver ficha</a></div></div></article>""")
+    return "".join(out)
+
+
+def servicios_index():
+    chips = "".join(f'<button data-grupo="{g["slug"]}">{e(g["nombre"])}</button>' for g in SERV["grupos"])
+    secciones = ""
+    for g in SERV["grupos"]:
+        items = [x for x in SERVICIOS_LIST if x["grupo"] == g["slug"]]
+        secciones += f"""
+    <div class="srv-group" data-srv-group="{g['slug']}">
+      <h2><i class="fas {g['icon']}"></i> {e(g['nombre'])}</h2>
+      <p class="section-sub">{e(g['descripcion'])}</p>
+      <div class="srv-grid">{''.join(srv_card(x) for x in items)}</div>
+    </div>"""
+    body = f"""
+<section class="page-hero">
+  <div class="container">
+    {crumbs([('Inicio', '/'), ('Servicios', '')])}
+    <span class="kicker"><i class="fas fa-screwdriver-wrench"></i> Servicios del directorio</span>
+    <h1>Servicios mecánicos, electromecánicos y de autolavado en Santiago</h1>
+    <p class="lead">{len(SERVICIOS_LIST)} servicios que ofrecen los negocios del directorio. Cada uno tiene su propia página con qué es, cuándo lo necesitas y los negocios que lo realizan.</p>
+    <div class="page-actions">
+      <a class="btn-primary" href="/search"><i class="fas fa-search"></i> Buscar talleres</a>
+      <a class="btn-outline" href="/comunas/"><i class="fas fa-map"></i> Ver por comuna</a>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="container">
+    <div class="blog-filter" data-srv-filter><button class="on" data-grupo="">Todos</button>{chips}</div>
+    <div class="veh-search" style="margin-bottom:24px">
+      <input class="veh-search-input" type="search" data-srv-search placeholder="Buscar servicio, por ejemplo frenos o grúa" aria-label="Buscar servicio">
+    </div>
+    {secciones}
+    <div class="empty-state" data-srv-empty style="display:none"><i class="fas fa-magnifying-glass"></i><h3>Sin resultados</h3><p>Prueba con otra palabra o elige otra categoría.</p></div>
+  </div>
+</section>
+
+{cta_registro()}
+"""
+    schema = [
+        breadcrumb_schema([("Inicio", "/"), ("Servicios", "/servicios/")]),
+        {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Servicios del directorio",
+         "url": ORIGIN + "/servicios/", "isPartOf": {"@type": "WebSite", "name": SITE, "url": ORIGIN + "/"}},
+        {"@context": "https://schema.org", "@type": "ItemList",
+         "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["nombre"],
+                              "url": f"{ORIGIN}/servicios/{x['slug']}"} for i, x in enumerate(SERVICIOS_LIST)]},
+    ]
+    return page("Servicios mecánicos y de autolavado en Santiago | Mecánico247",
+                f"{len(SERVICIOS_LIST)} servicios automotrices en Santiago: mecánica, electromecánica, grúas, autolavado, tapizado de volantes y más. Elige un servicio y contacta al negocio.",
+                "/servicios/", body, schema=schema, scripts='<script src="/js/servicios.js?v=1" defer></script>', active="servicios")
+
+
+def servicio_page(sv):
+    g = GRUPOS[sv["grupo"]]
+    names = nombres_negocios(sv)
+    url = f"/servicios/{sv['slug']}"
+    otros = [x for x in SERVICIOS_LIST if x["grupo"] == sv["grupo"] and x["slug"] != sv["slug"]]
+    otros_chips = "".join(f'<a class="chip" href="/servicios/{x["slug"]}"><i class="fas {x["icon"]}"></i> {e(x["nombre"])}</a>' for x in otros)
+    otros_sec = f"""
+<section class="page-section alt">
+  <div class="container">
+    <h2><i class="fas {g['icon']}"></i> Otros servicios de {e(g['nombre'].lower())}</h2>
+    <div class="chips">{otros_chips}</div>
+    <div class="page-actions" style="margin-top:18px"><a class="btn-outline" href="/servicios/"><i class="fas fa-list"></i> Ver todos los servicios</a></div>
+  </div>
+</section>""" if otros else ""
+    lista_nombres = ", ".join(names)
+    faqs = [
+        (f"¿Cuándo conviene contratar {sv['nombre'].lower()}?",
+         "Conviene cuando aparece alguna de estas situaciones: " + "; ".join(s_.lower() for s_ in sv["senales"]) + ". Ante la duda, consulta con un negocio antes de seguir usando el vehículo."),
+        (f"¿Cuánto cuesta {sv['nombre'].lower()}?",
+         "El valor depende del modelo del vehículo, del estado y de los repuestos o materiales. Puedes contactar directamente a los negocios del directorio para pedir cotización; Mecánico247 no cobra por mostrar negocios ni por derivar contactos."),
+        (f"¿Qué negocios ofrecen {sv['nombre'].lower()} en Santiago?",
+         f"Actualmente: {lista_nombres}. Abre cada ficha para ver sus datos de contacto y comuna."),
+    ]
+    faq_html = "".join(f'<details class="faq-item"><summary>{e(q)}</summary><div class="faq-body">{e(a)}</div></details>' for q, a in faqs)
+    senales = "".join(f"<li>{e(x)}</li>" for x in sv["senales"])
+    consultar = "".join(f"<li>{e(x)}</li>" for x in sv["consultar"])
+    n = len(names)
+    body = f"""
+<section class="page-hero">
+  <div class="container">
+    {crumbs([('Inicio', '/'), ('Servicios', '/servicios/'), (sv['nombre'], '')])}
+    <span class="kicker"><i class="fas {sv['icon']}"></i> {e(g['nombre'])}</span>
+    <h1>{e(sv['nombre'])} en Santiago</h1>
+    <p class="lead">{e(sv['resumen'])}</p>
+    <div class="page-actions">
+      <a class="btn-primary" href="#negocios"><i class="fas fa-store"></i> Ver {n} negocio{'s' if n != 1 else ''} que lo ofrecen{'' if n != 1 else ''}</a>
+      <a class="btn-outline" href="/servicios/"><i class="fas fa-list"></i> Todos los servicios</a>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="container">
+    <div class="prose">
+      <h2>¿Qué es {e(sv['nombre'].lower())} y cuándo lo necesitas?</h2>
+      <p>{e(sv['resumen'])}</p>
+      <h3>Señales de que lo necesitas</h3>
+      <ul>{senales}</ul>
+      <h3>Qué conviene consultar antes de contratar</h3>
+      <ul>{consultar}</ul>
+      <p class="nota">Esta guía es informativa. El diagnóstico y el valor final los define cada negocio al revisar tu vehículo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="page-section alt">
+  <div class="container">
+    <h2><i class="fas fa-circle-question"></i> Preguntas frecuentes</h2>
+    <div class="faq-list">{faq_html}</div>
+  </div>
+</section>
+{otros_sec}
+<section class="page-section" id="negocios">
+  <div class="container">
+    <h2><i class="fas fa-store"></i> Negocios que ofrecen {e(sv['nombre'].lower())}</h2>
+    <p class="section-sub">Desliza para ver todos. Toca una ficha para ver contacto, servicios y comuna.</p>
+    <div class="mini-scroll" data-negocios="{','.join(sv['negocios'])}" data-servicio="{sv['slug']}" tabindex="0" aria-label="Negocios que ofrecen {e(sv['nombre'])}">{mini_cards_static(sv)}</div>
+  </div>
+</section>
+
+{cta_registro()}
+"""
+    prov = [{"@type": "LocalBusiness", "name": NEGOCIOS[s_], "url": f"{ORIGIN}/{s_}"} for s_ in sv["negocios"] if s_ in NEGOCIOS]
+    schema = [
+        breadcrumb_schema([("Inicio", "/"), ("Servicios", "/servicios/"), (sv["nombre"], url)]),
+        {"@context": "https://schema.org", "@type": "Service", "name": sv["nombre"], "serviceType": sv["nombre"],
+         "description": sv["resumen"], "url": ORIGIN + url,
+         "areaServed": {"@type": "City", "name": "Santiago de Chile"}, "provider": prov},
+        {"@context": "https://schema.org", "@type": "FAQPage",
+         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
+    ]
+    title = f"{sv['nombre']} en Santiago | Mecánico247"
+    desc = clip(f"{sv['nombre']} en Santiago: {sv['resumen']}", 158)
+    return page(title, desc, url, body, schema=schema, scripts='<script src="/js/servicios.js?v=1" defer></script>', active="servicios")
+
+
+def home_servicios():
+    cards = []
+    for g in SERV["grupos"]:
+        items = [x for x in SERVICIOS_LIST if x["grupo"] == g["slug"]]
+        chips = "".join(f'<a class="chip" href="/servicios/{x["slug"]}">{e(x["nombre"])}</a>' for x in items[:5])
+        cards.append(f"""<div class="srv-home-card">
+  <h3><i class="fas {g['icon']}"></i> {e(g['nombre'])}</h3>
+  <p>{e(g['descripcion'])}</p>
+  <div class="chips">{chips}</div>
+</div>""")
+    return f"""
+<section class="section section-alt" id="servicios">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2><i class="fas fa-screwdriver-wrench"></i> Servicios del directorio</h2>
+        <p>{len(SERVICIOS_LIST)} servicios, cada uno con su página y los negocios que lo ofrecen</p>
+      </div>
+      <a href="/servicios/" class="link-more">Ver todos los servicios <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="srv-home-grid">{''.join(cards)}</div>
+  </div>
+</section>"""
+
+
 def replace_markers(path, blocks):
     if not os.path.exists(path):
         return
@@ -936,6 +1141,12 @@ def main():
     for v in VEHICULOS:
         write(os.path.join(ROOT, f"vehiculos/{v['slug']}.html"), vehiculo_page(v))
 
+    write(os.path.join(ROOT, "servicios/index.html"), servicios_index())
+    for sv in SERVICIOS_LIST:
+        write(os.path.join(ROOT, f"servicios/{sv['slug']}.html"), servicio_page(sv))
+    sdata = [{"slug": x["slug"], "name": x["nombre"], "grupo": x["grupo"], "negocios": x["negocios"]} for x in SERVICIOS_LIST]
+    write(os.path.join(ROOT, "js/servicios-data.js"), "window.M247_SERVICIOS = " + json.dumps(sdata, ensure_ascii=False) + ";\n")
+
     write(os.path.join(ROOT, "blog/index.html"), blog_index(posts))
     for p in posts:
         write(os.path.join(ROOT, f"blog/{p['slug']}.html"), blog_post(p, posts))
@@ -946,6 +1157,7 @@ def main():
           "window.M247_COMUNAS = " + json.dumps(data, ensure_ascii=False) + ";\n")
 
     replace_markers(os.path.join(ROOT, "index.html"), {
+        "servicios": home_servicios(),
         "vehiculos": home_vehiculos(),
         "comunas": home_comunas(),
         "blog": home_blog(posts),
@@ -959,7 +1171,9 @@ def main():
         {"path": "/blog/", "changefreq": "weekly", "priority": "0.9", "lastmod": posts[0]["date"] if posts else TODAY},
         {"path": "/comunas/", "changefreq": "weekly", "priority": "0.9", "lastmod": TODAY},
         {"path": "/vehiculos/", "changefreq": "weekly", "priority": "0.8", "lastmod": TODAY},
+        {"path": "/servicios/", "changefreq": "weekly", "priority": "0.9", "lastmod": TODAY},
     ]
+    urls += [{"path": f"/servicios/{x['slug']}", "changefreq": "monthly", "priority": "0.8", "lastmod": TODAY} for x in SERVICIOS_LIST]
     urls += [{"path": f"/blog/{p['slug']}", "changefreq": "monthly", "priority": "0.7", "lastmod": p["date"]} for p in posts]
     urls += [{"path": f"/comunas/{c['slug']}", "changefreq": "weekly", "priority": "0.8", "lastmod": TODAY} for c in COMUNAS]
     urls += [{"path": f"/vehiculos/{v['slug']}", "changefreq": "monthly", "priority": "0.6", "lastmod": TODAY} for v in VEHICULOS]

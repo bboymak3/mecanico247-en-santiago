@@ -37,6 +37,318 @@ export const STATIC_PAGES = [
     "lastmod": "2026-12-09"
   },
   {
+    "path": "/servicios/",
+    "changefreq": "weekly",
+    "priority": "0.9",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/mecanico-a-domicilio",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/mecanico-24-horas",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/cambio-de-aceite",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/cambio-de-frenos",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/embragues-y-distribucion",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/tren-delantero",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/inspeccion-mecanica",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/mantencion-automotriz",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/aire-acondicionado",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/revision-tecnica",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/electromecanico-a-domicilio",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/electricidad-automotriz",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/taller-electrico-24-horas",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/diagnostico-scanner",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/alternadores-y-partida",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/cierre-centralizado",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/alzavidrios-electricos",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/luces-y-ampolletas-led",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/radios-de-auto",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/porta-corrientes-usb",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/alarmas-para-auto",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/inmovilizadores",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/gps-para-auto",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/gps-corta-corriente-y-flotas",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/camaras-de-retroceso",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/sensores-de-retroceso",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/laminas-de-seguridad",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/grabado-de-patentes-en-vidrios",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/fabricacion-de-espejos-retrovisores",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/vidrios-y-parabrisas",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/lavado-de-autos-a-mano",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/lavado-full-interior-exterior",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/lavado-de-motor-y-chasis",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/limpieza-de-tapiz",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/detailing-automotriz",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/descontaminado-clay-bar",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/pulido-de-pintura",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/lavado-a-vapor",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/lavado-en-seco-ecologico",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/lavado-y-encerado",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/lavado-de-camiones-furgones-motos",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/polarizado",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/wrapping",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/desabolladura-y-pintura",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/pulido-de-opticos",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/gruas-para-autos",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/gruas-para-motos",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/gruas-para-camionetas",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/gruas-maquinaria-liviana",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/asistencia-en-ruta",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/servicios/tapizado-de-volantes",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-09"
+  },
+  {
     "path": "/blog/como-funciona-un-motor",
     "changefreq": "monthly",
     "priority": "0.7",

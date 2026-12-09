@@ -39,6 +39,8 @@ mecanico247-en-santiago/
 │       ├── upload.js       # POST imagen a R2
 │       ├── serve.js        # GET imagen desde R2
 │       └── home-data.js    # GET datos agregados para index
+├── servicios/              # GENERADO: índice /servicios/ + 1 landing por servicio (51)
+├── data/servicios.json     # Fuente de los servicios: texto, FAQ y negocios que lo ofrecen
 ├── css/styles.css          # Paleta rojo/gris/blanco/negro + verde + capa iOS (safe-area, 16px, 44px)
 ├── css/contenido.css       # Estilos de blog, comunas, vehículos, mapa y bloques de la home
 ├── images/                 # favicon.svg, apple-touch-icon.png (180), icon-192/512.png, og-image.jpg
@@ -128,6 +130,16 @@ Pasos manuales:
 2. Search Console: crear la propiedad `https://ensantiago.mecanico247.com/` (verificación por meta tag/archivo ya incluidos), enviar `sitemap.xml`.
 3. En la propiedad **antigua** usar "Cambio de dirección" hacia la nueva.
 4. Actualizar el sitio web/enlaces en Google Business Profile, YouTube y los 9 sitios de la Malla Local.
+
+---
+
+## Servicios (landings)
+
+`/servicios/` lista los **51 servicios** del directorio en 6 categorías (mecánica, electromecánica, seguridad y accesorios, autolavado y estética, grúas, tapizado). Cada servicio tiene su landing `/servicios/<slug>` con: qué es y cuándo lo necesitas, qué consultar antes de contratar, preguntas frecuentes, otros servicios de la categoría y, al final, un **carrusel desplazable de fichas pequeñas** con los negocios que lo ofrecen (destacados con badge y botón de WhatsApp, en el orden `sort_order` del directorio). JSON-LD `Service` + `FAQPage` + `BreadcrumbList`.
+
+- **Fuente única:** `data/servicios.json` (servicios, textos y qué negocios los ofrecen, tomados de los menús de servicios de los sitios de cada negocio). Para agregar un servicio o asignarlo a un negocio se edita ese archivo y se ejecuta `python3 scripts/generate_content.py`.
+- El generador crea las páginas, el bloque de servicios de la home, `js/servicios-data.js` (usado por la ficha del negocio para enlazar sus servicios) y las URLs del sitemap.
+- Cobertura actual de datos: GlobalPro, LLANOCAR, Car Wash H&N, Optimus Cars, Grúas Cortes y DR Automotriz según sus sitios. **Electromecánico a Domicilio, Tienda Optimus y Tapizado de Volantes están asignados con información parcial** y conviene confirmarlos.
 
 ---
 

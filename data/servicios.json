@@ -1,0 +1,1109 @@
+{
+ "negocios": {
+  "mecanico-a-domicilio-247": "Mecánico a Domicilio 24/7",
+  "electro-mecanico-a-domicilio": "ELECTRO-MECANICO a Domicilio",
+  "gruas-en-santiago": "Gruas en Santiago",
+  "laminas-de-seguridad": "Láminas de Seguridad",
+  "optimuscarscl-tienda": "OPTIMUSCARS.CL TIENDA",
+  "llanocar-cl-mecanico-a-domicilio": "LLANOCAR CL Mecánico a Domicilio",
+  "dr-mecanico-automotriz": "DR MECANICO AUTOMOTRIZ",
+  "car-wash-hn-autolavado-en-santiago": "Car Wash H&N Autolavado En Santiago",
+  "tapizado-de-volantes": "Tapizado de Volantes"
+ },
+ "grupos": [
+  {
+   "slug": "mecanica",
+   "nombre": "Mecánica general",
+   "icon": "fa-wrench",
+   "descripcion": "Mantención, frenos, embrague, tren delantero y atención mecánica a domicilio."
+  },
+  {
+   "slug": "electromecanica",
+   "nombre": "Electromecánica y electricidad",
+   "icon": "fa-bolt",
+   "descripcion": "Diagnóstico con scanner, sistema de carga, partida, luces y fallas eléctricas."
+  },
+  {
+   "slug": "seguridad",
+   "nombre": "Seguridad, accesorios y vidrios",
+   "icon": "fa-shield-halved",
+   "descripcion": "Alarmas, GPS, cámaras, sensores, láminas de seguridad y vidrios."
+  },
+  {
+   "slug": "autolavado",
+   "nombre": "Autolavado, detailing y estética",
+   "icon": "fa-car-side",
+   "descripcion": "Lavado, pulido, detailing, polarizado y cuidado de la pintura."
+  },
+  {
+   "slug": "gruas",
+   "nombre": "Grúas y asistencia en ruta",
+   "icon": "fa-truck-pickup",
+   "descripcion": "Traslado de autos, motos y camionetas, y asistencia cuando te quedas detenido."
+  },
+  {
+   "slug": "tapizado",
+   "nombre": "Tapizado",
+   "icon": "fa-hands",
+   "descripcion": "Restauración y tapizado de volantes."
+  }
+ ],
+ "servicios": [
+  {
+   "slug": "mecanico-a-domicilio",
+   "nombre": "Mecánico y servicios a domicilio",
+   "grupo": "mecanica",
+   "icon": "fa-house-user",
+   "resumen": "Un mecánico que llega donde está tu vehículo, en tu casa, oficina o en la calle, para diagnosticar o resolver el problema sin necesidad de remolcar el auto a un taller.",
+   "senales": [
+    "El auto no parte y no puedes llevarlo a un taller",
+    "Necesitas una mantención menor y no tienes tiempo de desplazarte",
+    "Una falla te dejó detenido en un lugar incómodo"
+   ],
+   "consultar": [
+    "Si atienden tu comuna y cuánto demora en llegar",
+    "Qué trabajos se pueden hacer en el lugar y cuáles requieren taller",
+    "Si cobran la visita aparte o la incluyen en la cotización"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247",
+    "llanocar-cl-mecanico-a-domicilio",
+    "dr-mecanico-automotriz",
+    "laminas-de-seguridad"
+   ]
+  },
+  {
+   "slug": "mecanico-24-horas",
+   "nombre": "Mecánico 24 horas y de emergencia",
+   "grupo": "mecanica",
+   "icon": "fa-clock",
+   "resumen": "Atención mecánica fuera del horario habitual para fallas imprevistas: el auto se detiene, no arranca o muestra una luz de alerta y necesitas ayuda de inmediato.",
+   "senales": [
+    "El motor se apaga y no vuelve a partir",
+    "Aparece humo, olor a quemado o una luz roja en el tablero",
+    "Una falla ocurre de noche, en fin de semana o en un feriado"
+   ],
+   "consultar": [
+    "Disponibilidad real a la hora que lo necesitas",
+    "Qué zona cubren y el tiempo estimado de llegada",
+    "Si el valor cambia por horario nocturno o festivo"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247"
+   ]
+  },
+  {
+   "slug": "cambio-de-aceite",
+   "nombre": "Cambio y venta de aceites de motor",
+   "grupo": "mecanica",
+   "icon": "fa-oil-can",
+   "resumen": "Reemplazo del aceite del motor y del filtro de aceite, normalmente junto con la revisión de otros filtros y niveles, para mantener el motor lubricado y reducir el desgaste.",
+   "senales": [
+    "Se cumplió el kilometraje o el tiempo indicado por el fabricante",
+    "El aceite se ve muy oscuro, espeso o con olor a quemado",
+    "Se enciende la luz de presión de aceite"
+   ],
+   "consultar": [
+    "Qué viscosidad y especificación pide tu motor",
+    "Si el precio incluye filtro y mano de obra",
+    "Qué otros niveles y filtros revisan en la misma visita"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247",
+    "dr-mecanico-automotriz"
+   ]
+  },
+  {
+   "slug": "cambio-de-frenos",
+   "nombre": "Frenos y cambio de pastillas",
+   "grupo": "mecanica",
+   "icon": "fa-circle-stop",
+   "resumen": "Revisión y reemplazo de pastillas, discos, tambores y líquido de frenos. Es un sistema de seguridad: cualquier ruido o pérdida de recorrido del pedal merece revisión pronto.",
+   "senales": [
+    "Chillido o rechinar al frenar",
+    "El pedal baja más de lo normal o se siente esponjoso",
+    "El auto se desvía hacia un lado al frenar o vibra el volante"
+   ],
+   "consultar": [
+    "Qué piezas cambiarán exactamente y por qué",
+    "Si rectifican o reemplazan los discos",
+    "Si purgan o renuevan el líquido de frenos"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247",
+    "car-wash-hn-autolavado-en-santiago",
+    "laminas-de-seguridad",
+    "dr-mecanico-automotriz"
+   ]
+  },
+  {
+   "slug": "embragues-y-distribucion",
+   "nombre": "Embrague y kit de distribución",
+   "grupo": "mecanica",
+   "icon": "fa-gears",
+   "resumen": "Reemplazo del kit de embrague en autos manuales y de la correa o cadena de distribución, trabajos de mayor costo que conviene hacer a tiempo para evitar daños mayores al motor.",
+   "senales": [
+    "El embrague patina, vibra o el pedal se siente duro o muy blando",
+    "Ruido en la zona de la correa o se acerca el kilometraje de cambio",
+    "Costó engranar las marchas o se siente tirón al soltar"
+   ],
+   "consultar": [
+    "Qué incluye el kit (tensores, bomba de agua, retenes)",
+    "Garantía del trabajo y de los repuestos",
+    "Cuántos días queda el vehículo en el taller"
+   ],
+   "negocios": [
+    "llanocar-cl-mecanico-a-domicilio",
+    "dr-mecanico-automotriz"
+   ]
+  },
+  {
+   "slug": "tren-delantero",
+   "nombre": "Tren delantero, dirección y suspensión",
+   "grupo": "mecanica",
+   "icon": "fa-car-burst",
+   "resumen": "Revisión de rótulas, terminales, amortiguadores, bujes y rodamientos que mantienen la dirección y la estabilidad del auto. Un tren delantero gastado afecta la seguridad y desgasta los neumáticos.",
+   "senales": [
+    "Golpeteos al pasar por baches o lomos de toro",
+    "El volante vibra o el auto tira hacia un lado",
+    "Desgaste irregular de los neumáticos"
+   ],
+   "consultar": [
+    "Qué piezas están gastadas y cuáles pueden esperar",
+    "Si recomiendan alineación después del trabajo",
+    "Si usan repuestos originales o alternativos de calidad"
+   ],
+   "negocios": [
+    "llanocar-cl-mecanico-a-domicilio",
+    "dr-mecanico-automotriz"
+   ]
+  },
+  {
+   "slug": "inspeccion-mecanica",
+   "nombre": "Inspección mecánica y pre-compra",
+   "grupo": "mecanica",
+   "icon": "fa-clipboard-check",
+   "resumen": "Revisión general del vehículo para detectar fallas antes de que se agraven. Es especialmente útil como inspección pre-compra de un auto usado, antes de un viaje largo o de la revisión técnica.",
+   "senales": [
+    "Vas a comprar un auto usado y quieres revisarlo antes",
+    "Antes de un viaje largo o de la revisión técnica",
+    "Notas ruidos, vibraciones o consumo distinto al habitual"
+   ],
+   "consultar": [
+    "Qué puntos revisan y si entregan un informe",
+    "Si la inspección se descuenta del trabajo posterior",
+    "Cuánto tarda y si pueden hacerla a domicilio"
+   ],
+   "negocios": [
+    "llanocar-cl-mecanico-a-domicilio",
+    "dr-mecanico-automotriz"
+   ]
+  },
+  {
+   "slug": "mantencion-automotriz",
+   "nombre": "Mantención y mecánica liviana",
+   "grupo": "mecanica",
+   "icon": "fa-screwdriver-wrench",
+   "resumen": "Mantenciones periódicas y trabajos mecánicos de baja y media complejidad: revisiones por kilometraje, cambio de líquidos, correas, bujías y ajustes generales.",
+   "senales": [
+    "Se cumple el kilometraje de mantención del fabricante",
+    "El auto consume más combustible o se siente con menos fuerza",
+    "Hay pequeñas fugas, ruidos nuevos o testigos encendidos"
+   ],
+   "consultar": [
+    "Si siguen la pauta del fabricante para tu modelo",
+    "Qué incluye cada mantención y qué es opcional",
+    "Si entregan detalle de lo revisado y de lo pendiente"
+   ],
+   "negocios": [
+    "llanocar-cl-mecanico-a-domicilio",
+    "car-wash-hn-autolavado-en-santiago",
+    "dr-mecanico-automotriz"
+   ]
+  },
+  {
+   "slug": "aire-acondicionado",
+   "nombre": "Aire acondicionado y calefacción",
+   "grupo": "mecanica",
+   "icon": "fa-snowflake",
+   "resumen": "Diagnóstico y reparación del sistema de climatización: recarga de gas, detección de fugas, revisión del compresor y limpieza para recuperar el frío y eliminar olores.",
+   "senales": [
+    "El aire sale tibio o enfría poco",
+    "Olor a humedad al encender el aire",
+    "Ruidos del compresor o el aire no sale por todas las salidas"
+   ],
+   "consultar": [
+    "Si buscan fugas antes de recargar el gas",
+    "Qué tipo de gas usa tu vehículo",
+    "Si revisan el filtro de cabina en el mismo trabajo"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247",
+    "laminas-de-seguridad",
+    "car-wash-hn-autolavado-en-santiago",
+    "dr-mecanico-automotriz"
+   ]
+  },
+  {
+   "slug": "revision-tecnica",
+   "nombre": "Servicio de revisión técnica",
+   "grupo": "mecanica",
+   "icon": "fa-clipboard-list",
+   "resumen": "Preparación del vehículo para aprobar la revisión técnica: se revisan luces, frenos, dirección, suspensión, emisiones y otros puntos habituales para corregir fallas antes de presentarse a la planta.",
+   "senales": [
+    "Se acerca el vencimiento de tu revisión técnica",
+    "La revisión anterior fue rechazada y debes corregir fallas",
+    "Notas luces quemadas, frenos débiles o juego en la dirección"
+   ],
+   "consultar": [
+    "Qué puntos revisan antes de la visita a la planta",
+    "Si corrigen las fallas en el mismo servicio",
+    "Si pueden hacer la revisión a domicilio"
+   ],
+   "negocios": [
+    "dr-mecanico-automotriz"
+   ]
+  },
+  {
+   "slug": "electromecanico-a-domicilio",
+   "nombre": "Electromecánico a domicilio",
+   "grupo": "electromecanica",
+   "icon": "fa-bolt",
+   "resumen": "Un técnico que combina mecánica y electricidad automotriz y atiende en el lugar donde quedó el vehículo, útil cuando la falla es eléctrica y el auto no se puede mover.",
+   "senales": [
+    "El auto no arranca o hace un clic al girar la llave",
+    "Se descargó la batería o fallan luces y accesorios",
+    "Un testigo del tablero se mantiene encendido"
+   ],
+   "consultar": [
+    "Qué equipos de diagnóstico llevan al lugar",
+    "Si resuelven en el sitio o requieren llevar el auto al taller",
+    "Qué comunas atienden y en qué horarios"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247",
+    "electro-mecanico-a-domicilio",
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "electricidad-automotriz",
+   "nombre": "Electricidad automotriz",
+   "grupo": "electromecanica",
+   "icon": "fa-plug-circle-bolt",
+   "resumen": "Diagnóstico y reparación del sistema eléctrico: cableado, fusibles, relés, sensores y módulos. Las fallas eléctricas suelen ser intermitentes y requieren equipo adecuado para encontrarlas.",
+   "senales": [
+    "Fallas intermitentes que aparecen y desaparecen",
+    "Fusibles que se queman repetidamente",
+    "Accesorios que dejan de funcionar sin razón aparente"
+   ],
+   "consultar": [
+    "Cómo diagnostican antes de reemplazar piezas",
+    "Si cuentan con scanner multimarca",
+    "Garantía sobre el trabajo eléctrico"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247",
+    "electro-mecanico-a-domicilio",
+    "llanocar-cl-mecanico-a-domicilio",
+    "laminas-de-seguridad"
+   ]
+  },
+  {
+   "slug": "taller-electrico-24-horas",
+   "nombre": "Taller eléctrico 24 horas",
+   "grupo": "electromecanica",
+   "icon": "fa-moon",
+   "resumen": "Atención eléctrica automotriz en horarios extendidos para urgencias: batería, partida, alternador y fallas de luces cuando no puedes esperar al día siguiente.",
+   "senales": [
+    "El auto no parte por la noche o en fin de semana",
+    "Se corta la corriente mientras conduces",
+    "Las luces o el tablero fallan y necesitas moverte"
+   ],
+   "consultar": [
+    "Disponibilidad real en el horario que necesitas",
+    "Si cobran recargo nocturno",
+    "Si atienden en tu comuna"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247"
+   ]
+  },
+  {
+   "slug": "diagnostico-scanner",
+   "nombre": "Diagnóstico con scanner",
+   "grupo": "electromecanica",
+   "icon": "fa-laptop-medical",
+   "resumen": "Lectura de códigos de falla y datos en vivo de la computadora del vehículo, en autos y camiones, para identificar el origen de un testigo encendido o de un funcionamiento irregular.",
+   "senales": [
+    "Se enciende el testigo de motor, ABS o airbag",
+    "El auto pierde potencia o consume más de lo normal",
+    "Antes de comprar un auto usado o de pasar la revisión técnica"
+   ],
+   "consultar": [
+    "Si el scanner es multimarca y cubre tu modelo",
+    "Si entregan el informe con los códigos leídos",
+    "Si el valor del diagnóstico se descuenta de la reparación"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247",
+    "car-wash-hn-autolavado-en-santiago",
+    "laminas-de-seguridad",
+    "dr-mecanico-automotriz"
+   ]
+  },
+  {
+   "slug": "alternadores-y-partida",
+   "nombre": "Alternador, batería y motor de arranque",
+   "grupo": "electromecanica",
+   "icon": "fa-car-battery",
+   "resumen": "Revisión y reparación del sistema de carga y de partida: batería, alternador y motor de arranque, que trabajan juntos para encender el motor y mantener la electricidad del auto.",
+   "senales": [
+    "Partida lenta o clic al girar la llave",
+    "Testigo de batería encendido mientras conduces",
+    "Luces que bajan de intensidad con el motor en marcha"
+   ],
+   "consultar": [
+    "Si miden la carga de la batería y del alternador antes de cambiar",
+    "Si reparan o reemplazan las piezas",
+    "Garantía del alternador o del arranque"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247",
+    "laminas-de-seguridad",
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "cierre-centralizado",
+   "nombre": "Cierre centralizado y solenoides",
+   "grupo": "electromecanica",
+   "icon": "fa-lock",
+   "resumen": "Reparación y reemplazo de actuadores, solenoides y módulos del cierre centralizado cuando una puerta no se bloquea, no se desbloquea o el control remoto falla.",
+   "senales": [
+    "Una puerta no se bloquea con el control",
+    "Se escucha el motor del cierre pero la traba no se mueve",
+    "El cierre funciona a veces y otras no"
+   ],
+   "consultar": [
+    "Si reparan el actuador o lo reemplazan",
+    "Si programan nuevos controles remotos",
+    "Cuánto demora y si trabajan a domicilio"
+   ],
+   "negocios": [
+    "laminas-de-seguridad",
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "alzavidrios-electricos",
+   "nombre": "Alzavidrios eléctricos",
+   "grupo": "electromecanica",
+   "icon": "fa-window-maximize",
+   "resumen": "Reparación de motores, reguladores y mecanismos de alzavidrios eléctricos cuando el vidrio sube lento, se queda a medio camino o no responde al interruptor.",
+   "senales": [
+    "El vidrio sube o baja muy lento",
+    "Se escucha el motor pero el vidrio no se mueve",
+    "El vidrio cae dentro de la puerta"
+   ],
+   "consultar": [
+    "Si el problema es el motor, el regulador o el interruptor",
+    "Si reparan o cambian el mecanismo completo",
+    "Cuánto tiempo requieren con la puerta desarmada"
+   ],
+   "negocios": [
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "luces-y-ampolletas-led",
+   "nombre": "Luces y ampolletas LED",
+   "grupo": "electromecanica",
+   "icon": "fa-lightbulb",
+   "resumen": "Cambio e instalación de ampolletas y luces LED, y revisión de faros, luces de freno y señalización para mejorar la visibilidad y cumplir con la revisión técnica.",
+   "senales": [
+    "Faros que alumbran poco o amarillentos",
+    "Luces quemadas que se repiten",
+    "Necesitas luces en regla para la revisión técnica"
+   ],
+   "consultar": [
+    "Si el kit LED es compatible con tu faro",
+    "Si ajustan la altura para no encandilar",
+    "Garantía de las ampolletas instaladas"
+   ],
+   "negocios": [
+    "laminas-de-seguridad",
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "radios-de-auto",
+   "nombre": "Radios y multimedia",
+   "grupo": "electromecanica",
+   "icon": "fa-radio",
+   "resumen": "Instalación de radios, pantallas multimedia y cámaras, con integración a los comandos del volante y a la cámara de retroceso cuando el vehículo lo permite.",
+   "senales": [
+    "Quieres actualizar la radio original",
+    "Necesitas conectar el teléfono o agregar cámara de retroceso",
+    "La radio actual se apaga o pierde audio"
+   ],
+   "consultar": [
+    "Si la instalación conserva los comandos del volante",
+    "Qué marcos y adaptadores usan para tu modelo",
+    "Garantía de la radio y de la instalación"
+   ],
+   "negocios": [
+    "laminas-de-seguridad"
+   ]
+  },
+  {
+   "slug": "porta-corrientes-usb",
+   "nombre": "Enchufes y puertos USB",
+   "grupo": "electromecanica",
+   "icon": "fa-plug",
+   "resumen": "Instalación de enchufes de 12 V y puertos USB para cargar el teléfono y otros dispositivos sin sobrecargar ni afectar el sistema eléctrico original.",
+   "senales": [
+    "Tu auto no tiene puertos USB o están dañados",
+    "Necesitas cargar varios dispositivos a la vez",
+    "El encendedor original dejó de funcionar"
+   ],
+   "consultar": [
+    "Si la instalación usa un fusible independiente",
+    "Dónde quedará ubicado el puerto",
+    "Potencia de carga que entrega"
+   ],
+   "negocios": [
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "alarmas-para-auto",
+   "nombre": "Alarmas para auto",
+   "grupo": "seguridad",
+   "icon": "fa-bell",
+   "resumen": "Instalación de alarmas y sistemas de aviso para disuadir el robo del vehículo o de sus partes, con sirena, sensores y control remoto.",
+   "senales": [
+    "Tu auto no tiene alarma o la actual falla",
+    "Dejas el auto en la calle o en un lugar de riesgo",
+    "Quieres sumar un seguro adicional contra robo"
+   ],
+   "consultar": [
+    "Qué sensores incluye y si tiene aviso al teléfono",
+    "Si la instalación es limpia y reversible",
+    "Garantía y soporte posterior"
+   ],
+   "negocios": [
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "inmovilizadores",
+   "nombre": "Inmovilizadores",
+   "grupo": "seguridad",
+   "icon": "fa-ban",
+   "resumen": "Dispositivos que impiden el encendido del motor sin la llave o el código autorizado, una capa de protección contra robo independiente de la alarma.",
+   "senales": [
+    "Tu modelo es de los más robados",
+    "Quieres evitar que el auto sea encendido sin autorización",
+    "Buscas una protección que no dependa de la alarma"
+   ],
+   "consultar": [
+    "Cómo se desbloquea y qué pasa si se pierde el control",
+    "Dónde queda instalado el módulo",
+    "Si es compatible con tu alarma"
+   ],
+   "negocios": [
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "gps-para-auto",
+   "nombre": "GPS para auto",
+   "grupo": "seguridad",
+   "icon": "fa-location-crosshairs",
+   "resumen": "Instalación de rastreadores GPS para ubicar el vehículo en tiempo real desde el teléfono, útil ante robo y para seguimiento de recorridos.",
+   "senales": [
+    "Quieres ubicar el auto si lo roban",
+    "Necesitas el historial de recorridos",
+    "Un familiar o un empleado usa el vehículo"
+   ],
+   "consultar": [
+    "Si el servicio requiere mensualidad o SIM",
+    "Cómo se instala y qué tan oculto queda",
+    "Cobertura de la señal en tu zona"
+   ],
+   "negocios": [
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "gps-corta-corriente-y-flotas",
+   "nombre": "GPS con corta corriente y rastreo de flotas",
+   "grupo": "seguridad",
+   "icon": "fa-truck-fast",
+   "resumen": "GPS con corte remoto de corriente para detener el motor ante un robo, y plataformas de rastreo para empresas que administran varios vehículos.",
+   "senales": [
+    "Administras una flota de vehículos o camiones",
+    "Quieres poder cortar el encendido a distancia",
+    "Necesitas reportes de recorridos y detenciones"
+   ],
+   "consultar": [
+    "Cómo funciona el corte y qué tan seguro es hacerlo",
+    "Qué incluye la plataforma de rastreo",
+    "Costo por vehículo y condiciones del servicio"
+   ],
+   "negocios": [
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "camaras-de-retroceso",
+   "nombre": "Cámaras de retroceso",
+   "grupo": "seguridad",
+   "icon": "fa-camera",
+   "resumen": "Instalación de cámaras traseras con pantalla o integradas a la radio para estacionar con más seguridad y ver obstáculos que el espejo no muestra.",
+   "senales": [
+    "Te cuesta estacionar en espacios estrechos",
+    "Tu auto no trae cámara de fábrica",
+    "Quieres evitar golpes con objetos bajos"
+   ],
+   "consultar": [
+    "Si es compatible con tu radio o requiere pantalla",
+    "Calidad de imagen con poca luz",
+    "Si incluye guías de estacionamiento"
+   ],
+   "negocios": [
+    "car-wash-hn-autolavado-en-santiago",
+    "laminas-de-seguridad"
+   ]
+  },
+  {
+   "slug": "sensores-de-retroceso",
+   "nombre": "Sensores de retroceso",
+   "grupo": "seguridad",
+   "icon": "fa-satellite-dish",
+   "resumen": "Sensores que avisan con sonido la distancia a obstáculos al retroceder, una ayuda simple y económica para estacionar.",
+   "senales": [
+    "Tu auto no tiene sensores",
+    "Un sensor original dejó de funcionar",
+    "Quieres una ayuda adicional a la cámara"
+   ],
+   "consultar": [
+    "Cuántos sensores instalan y dónde",
+    "Si requieren perforar el parachoques",
+    "Garantía del equipo"
+   ],
+   "negocios": [
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "laminas-de-seguridad",
+   "nombre": "Láminas de seguridad",
+   "grupo": "seguridad",
+   "icon": "fa-shield-halved",
+   "resumen": "Láminas transparentes que refuerzan los vidrios, dificultan que se quiebren con un golpe y reducen el riesgo de robo o de cortes por vidrios proyectados.",
+   "senales": [
+    "Quieres proteger tu auto contra robo por rotura de ventanas",
+    "Buscas más resistencia ante golpes o piedras",
+    "Quieres reducir el calor y los rayos UV que entran"
+   ],
+   "consultar": [
+    "Si la lámina está certificada y qué garantía tiene",
+    "Qué vidrios cubren y cuánto demoran",
+    "Si es compatible con otros tratamientos del vidrio"
+   ],
+   "negocios": [
+    "laminas-de-seguridad",
+    "dr-mecanico-automotriz"
+   ]
+  },
+  {
+   "slug": "grabado-de-patentes-en-vidrios",
+   "nombre": "Grabado de patentes en vidrios",
+   "grupo": "seguridad",
+   "icon": "fa-id-card",
+   "resumen": "Grabado de la patente en los vidrios del vehículo, una marca permanente que dificulta la venta de partes robadas y ayuda a identificar el auto.",
+   "senales": [
+    "Quieres disuadir el robo del vehículo o de sus vidrios",
+    "Tu aseguradora o una flota lo solicita",
+    "Buscas una marca permanente y visible"
+   ],
+   "consultar": [
+    "Si cumplen con la normativa vigente",
+    "Cuánto demora y si hay que dejar el auto",
+    "Si entregan un comprobante del trabajo"
+   ],
+   "negocios": [
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "fabricacion-de-espejos-retrovisores",
+   "nombre": "Espejos retrovisores",
+   "grupo": "seguridad",
+   "icon": "fa-car-side",
+   "resumen": "Fabricación y reposición de espejos retrovisores exteriores e interiores cuando se rompen por un golpe o ya no se encuentran como repuesto.",
+   "senales": [
+    "El espejo se quebró o se soltó de su base",
+    "Ya no existe el repuesto original de tu modelo",
+    "El mecanismo eléctrico del espejo dejó de moverse"
+   ],
+   "consultar": [
+    "Si reponen solo el cristal o el conjunto",
+    "Si el espejo incluye calefacción o intermitente",
+    "Plazo de fabricación"
+   ],
+   "negocios": [
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "vidrios-y-parabrisas",
+   "nombre": "Vidrios y parabrisas",
+   "grupo": "seguridad",
+   "icon": "fa-window-restore",
+   "resumen": "Cambio, reparación y pulido de vidrios y parabrisas: desde impactos pequeños de piedra hasta el reemplazo completo del cristal.",
+   "senales": [
+    "Una piedra dejó un impacto o una trizadura que crece",
+    "El parabrisas tiene rayas que molestan al conducir",
+    "Un vidrio lateral o trasero se rompió"
+   ],
+   "consultar": [
+    "Si reparan el impacto o recomiendan cambiar el cristal",
+    "Qué tiempo de secado requiere el pegamento",
+    "Si trabajan con seguro y entregan factura"
+   ],
+   "negocios": [
+    "laminas-de-seguridad"
+   ]
+  },
+  {
+   "slug": "lavado-de-autos-a-mano",
+   "nombre": "Lavado de autos a mano",
+   "grupo": "autolavado",
+   "icon": "fa-hand-sparkles",
+   "resumen": "Lavado manual del exterior con productos específicos, más cuidadoso con la pintura que un lavado automático y más preciso en bordes y detalles.",
+   "senales": [
+    "La pintura está con polvo, barro o restos de pájaros",
+    "Quieres limpiar sin rayar la pintura",
+    "Antes de un trámite o de vender el auto"
+   ],
+   "consultar": [
+    "Qué productos y paños usan",
+    "Cuánto demora y si hay que reservar hora",
+    "Si el precio incluye secado y llantas"
+   ],
+   "negocios": [
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "lavado-full-interior-exterior",
+   "nombre": "Lavado full interior y exterior",
+   "grupo": "autolavado",
+   "icon": "fa-spray-can-sparkles",
+   "resumen": "Lavado completo que combina limpieza exterior con aspirado y limpieza interior de asientos, alfombras, tablero y vidrios.",
+   "senales": [
+    "El interior acumula polvo, migas o malos olores",
+    "Quieres dejar el auto como nuevo antes de entregarlo o venderlo",
+    "Tras un viaje largo o una temporada de uso intenso"
+   ],
+   "consultar": [
+    "Qué áreas del interior incluye el servicio",
+    "Si usan productos aptos para cada superficie",
+    "Plazo de entrega"
+   ],
+   "negocios": [
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "lavado-de-motor-y-chasis",
+   "nombre": "Lavado de motor y chasis",
+   "grupo": "autolavado",
+   "icon": "fa-engine",
+   "resumen": "Limpieza del compartimento del motor y de la parte inferior del vehículo para quitar grasa, tierra y sales, y ver con claridad posibles fugas.",
+   "senales": [
+    "Hay grasa o suciedad acumulada en el motor",
+    "Quieres revisar si existen fugas antes de una mantención",
+    "Después de transitar por caminos de tierra o zonas con sal"
+   ],
+   "consultar": [
+    "Cómo protegen los componentes eléctricos",
+    "Si incluyen un protector posterior",
+    "Si es recomendable para el año de tu vehículo"
+   ],
+   "negocios": [
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "limpieza-de-tapiz",
+   "nombre": "Limpieza de tapiz de auto",
+   "grupo": "autolavado",
+   "icon": "fa-couch",
+   "resumen": "Limpieza profunda de asientos y tapices de tela o cuero para eliminar manchas, olores y ácaros, con extracción de humedad y productos específicos.",
+   "senales": [
+    "Hay manchas, olores o derrames en los asientos",
+    "Los asientos se ven opacos y sucios",
+    "Se usa el auto para transportar niños o mascotas"
+   ],
+   "consultar": [
+    "Si el método es para tela, cuero o ambos",
+    "Cuánto demora en secar",
+    "Si ofrecen protección contra manchas"
+   ],
+   "negocios": [
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "detailing-automotriz",
+   "nombre": "Detailing automotriz",
+   "grupo": "autolavado",
+   "icon": "fa-gem",
+   "resumen": "Cuidado minucioso del vehículo, tanto por fuera como por dentro, que va más allá del lavado: descontaminación, pulido, protección y restauración del brillo.",
+   "senales": [
+    "La pintura perdió brillo o tiene micro rayas",
+    "Quieres proteger el auto después de comprarlo",
+    "Antes de vender o de un evento especial"
+   ],
+   "consultar": [
+    "Qué etapas incluye el paquete",
+    "Qué protección aplican y cuánto dura",
+    "Cuántos días requiere el vehículo"
+   ],
+   "negocios": [
+    "car-wash-hn-autolavado-en-santiago",
+    "optimuscarscl-tienda",
+    "laminas-de-seguridad"
+   ]
+  },
+  {
+   "slug": "descontaminado-clay-bar",
+   "nombre": "Descontaminado con clay bar",
+   "grupo": "autolavado",
+   "icon": "fa-wand-magic-sparkles",
+   "resumen": "Proceso que retira contaminantes incrustados en la pintura, como partículas de hierro, brea o savia, que el lavado normal no elimina, y deja la superficie lisa.",
+   "senales": [
+    "La pintura se siente áspera al pasar la mano",
+    "Hay puntos naranjos o manchas que no salen al lavar",
+    "Antes de pulir o de aplicar una protección"
+   ],
+   "consultar": [
+    "Si lo incluyen antes del pulido",
+    "Con qué frecuencia se recomienda",
+    "Qué producto usan para lubricar"
+   ],
+   "negocios": [
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "pulido-de-pintura",
+   "nombre": "Pulido de pintura",
+   "grupo": "autolavado",
+   "icon": "fa-circle-half-stroke",
+   "resumen": "Corrección de la pintura con máquina y pulidores para eliminar micro rayas, opacidad y marcas leves, y recuperar el brillo. Puede hacerse en varios pasos según el estado.",
+   "senales": [
+    "La pintura se ve opaca o con rayas finas",
+    "Marcas de lavados anteriores o de ramas",
+    "Quieres devolver el brillo antes de proteger la pintura"
+   ],
+   "consultar": [
+    "Cuántos pasos de pulido harán y por qué",
+    "Si miden el espesor de la pintura antes de pulir",
+    "Qué protección aplican al final"
+   ],
+   "negocios": [
+    "car-wash-hn-autolavado-en-santiago",
+    "optimuscarscl-tienda",
+    "laminas-de-seguridad"
+   ]
+  },
+  {
+   "slug": "lavado-a-vapor",
+   "nombre": "Lavado a vapor de autos",
+   "grupo": "autolavado",
+   "icon": "fa-cloud",
+   "resumen": "Limpieza con vapor a alta temperatura que desprende suciedad y desinfecta superficies usando muy poca agua, adecuada para interiores y zonas difíciles.",
+   "senales": [
+    "Quieres desinfectar el interior sin mojar de más",
+    "Hay suciedad en rincones y compartimentos difíciles",
+    "Prefieres un lavado con menos agua"
+   ],
+   "consultar": [
+    "Qué zonas pueden limpiar con vapor",
+    "Cuánto demora el secado",
+    "Si se puede hacer a domicilio"
+   ],
+   "negocios": [
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "lavado-en-seco-ecologico",
+   "nombre": "Lavado en seco y ecológico",
+   "grupo": "autolavado",
+   "icon": "fa-leaf",
+   "resumen": "Lavado sin agua o con muy poca, con productos biodegradables que levantan la suciedad y protegen la pintura. Útil donde el agua es escasa o no se permite.",
+   "senales": [
+    "Vives en un edificio sin lugar para lavar",
+    "Quieres reducir el consumo de agua",
+    "Necesitas limpiar el auto donde está estacionado"
+   ],
+   "consultar": [
+    "Si es adecuado para el nivel de suciedad de tu auto",
+    "Qué productos usan",
+    "Si se realiza en tu domicilio"
+   ],
+   "negocios": [
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "lavado-y-encerado",
+   "nombre": "Lavado y encerado",
+   "grupo": "autolavado",
+   "icon": "fa-droplet",
+   "resumen": "Lavado completo seguido de la aplicación de cera para dar brillo y una capa protectora de corta duración contra el agua y el polvo.",
+   "senales": [
+    "Quieres brillo y protección rápida",
+    "El auto está limpio pero sin brillo",
+    "Antes de una salida o de un evento"
+   ],
+   "consultar": [
+    "Qué tipo de cera aplican y cuánto dura",
+    "Si incluye el encerado de plásticos",
+    "Cada cuánto conviene repetirlo"
+   ],
+   "negocios": [
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "lavado-de-camiones-furgones-motos",
+   "nombre": "Lavado de camiones, furgones y motos",
+   "grupo": "autolavado",
+   "icon": "fa-truck",
+   "resumen": "Lavado de vehículos de mayor tamaño o de dos ruedas, con la técnica y el espacio adecuados para cada uno.",
+   "senales": [
+    "Tu vehículo es un furgón, camión liviano o moto",
+    "Necesitas lavar un vehículo de trabajo",
+    "Quieres lavar una flota pequeña"
+   ],
+   "consultar": [
+    "Si cuentan con espacio para el tamaño de tu vehículo",
+    "Valor según tipo de vehículo",
+    "Si ofrecen convenios para flotas"
+   ],
+   "negocios": [
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "polarizado",
+   "nombre": "Polarizado de vidrios",
+   "grupo": "autolavado",
+   "icon": "fa-circle-half-stroke",
+   "resumen": "Aplicación de láminas polarizadas en los vidrios para reducir el calor, el brillo y los rayos UV, y dar mayor privacidad dentro de la normativa vigente.",
+   "senales": [
+    "El interior se calienta demasiado con el sol",
+    "Quieres más privacidad y menos encandilamiento",
+    "Buscas proteger el tapiz de los rayos UV"
+   ],
+   "consultar": [
+    "Qué nivel de oscuridad permite la normativa vigente",
+    "Calidad y garantía de la lámina",
+    "Cuánto tiempo hay que esperar para bajar los vidrios"
+   ],
+   "negocios": [
+    "optimuscarscl-tienda",
+    "laminas-de-seguridad"
+   ]
+  },
+  {
+   "slug": "wrapping",
+   "nombre": "Wrapping vehicular",
+   "grupo": "autolavado",
+   "icon": "fa-paint-roller",
+   "resumen": "Cubrir la pintura con un vinilo adhesivo para cambiar el color o el acabado del auto, o protegerla, sin repintar y con posibilidad de retirarlo después.",
+   "senales": [
+    "Quieres cambiar el color del auto sin repintar",
+    "Buscas un acabado mate, brillante o personalizado",
+    "Necesitas proteger una pintura original"
+   ],
+   "consultar": [
+    "Qué marca y calidad de vinilo usan",
+    "Cuánto dura y qué cuidados requiere",
+    "Si el vehículo se puede devolver a su color original"
+   ],
+   "negocios": [
+    "optimuscarscl-tienda",
+    "laminas-de-seguridad"
+   ]
+  },
+  {
+   "slug": "desabolladura-y-pintura",
+   "nombre": "Desabolladura y pintura",
+   "grupo": "autolavado",
+   "icon": "fa-brush",
+   "resumen": "Reparación de golpes y abolladuras de la carrocería y repintado de las zonas afectadas, igualando el color de fábrica.",
+   "senales": [
+    "Tras un choque o un golpe de estacionamiento",
+    "Rayas profundas que llegan al metal",
+    "Pintura descascarada o con óxido"
+   ],
+   "consultar": [
+    "Si igualan el color con el código de fábrica",
+    "Qué trabajos hacen sin cambiar piezas",
+    "Plazo y garantía de la pintura"
+   ],
+   "negocios": [
+    "laminas-de-seguridad"
+   ]
+  },
+  {
+   "slug": "pulido-de-opticos",
+   "nombre": "Pulido de ópticos (focos delanteros)",
+   "grupo": "autolavado",
+   "icon": "fa-lightbulb",
+   "resumen": "Pulido y restauración de los focos delanteros opacos o amarillentos para recuperar la transparencia y la visibilidad de noche, sin necesidad de cambiar el faro completo.",
+   "senales": [
+    "Los focos se ven opacos o amarillentos",
+    "La luz ilumina poco de noche",
+    "Quieres pasar la revisión técnica con las luces en buen estado"
+   ],
+   "consultar": [
+    "Si aplican protección UV después del pulido",
+    "Cuánto dura el resultado",
+    "Si el foco con humedad interior se puede reparar"
+   ],
+   "negocios": [
+    "dr-mecanico-automotriz"
+   ]
+  },
+  {
+   "slug": "gruas-para-autos",
+   "nombre": "Grúas para autos",
+   "grupo": "gruas",
+   "icon": "fa-truck-pickup",
+   "resumen": "Traslado de vehículos livianos en grúa plataforma o de arrastre cuando el auto no puede moverse por avería, accidente o estacionamiento indebido.",
+   "senales": [
+    "El auto no arranca o se averió en la calle",
+    "Tras un choque, cuando no es seguro conducirlo",
+    "Necesitas trasladar un auto a un taller o a otra comuna"
+   ],
+   "consultar": [
+    "Tipo de grúa (plataforma o arrastre) y su cobertura",
+    "Tarifa por distancia y tiempo de llegada",
+    "Si atienden las 24 horas"
+   ],
+   "negocios": [
+    "gruas-en-santiago"
+   ]
+  },
+  {
+   "slug": "gruas-para-motos",
+   "nombre": "Grúas para motos",
+   "grupo": "gruas",
+   "icon": "fa-motorcycle",
+   "resumen": "Traslado de motocicletas con el equipo y los amarres adecuados para no dañarlas durante el transporte.",
+   "senales": [
+    "La moto no arranca o se averió en ruta",
+    "Tras una caída o un accidente",
+    "Necesitas llevarla a un taller o a una revisión técnica"
+   ],
+   "consultar": [
+    "Si cuentan con rampa y amarres para motos",
+    "Si atienden motos de gran cilindrada",
+    "Tarifa y tiempo de llegada"
+   ],
+   "negocios": [
+    "gruas-en-santiago"
+   ]
+  },
+  {
+   "slug": "gruas-para-camionetas",
+   "nombre": "Grúas para camionetas",
+   "grupo": "gruas",
+   "icon": "fa-truck-monster",
+   "resumen": "Traslado de camionetas, SUV y vehículos medianos con grúa de capacidad suficiente, incluyendo vehículos de tracción 4x4.",
+   "senales": [
+    "Tu camioneta o SUV se averió o quedó atascada",
+    "El vehículo es más pesado de lo habitual",
+    "Necesitas trasladarla a otra comuna"
+   ],
+   "consultar": [
+    "Capacidad de carga de la grúa",
+    "Si pueden mover vehículos 4x4 sin dañarlos",
+    "Tarifa según distancia"
+   ],
+   "negocios": [
+    "gruas-en-santiago"
+   ]
+  },
+  {
+   "slug": "gruas-maquinaria-liviana",
+   "nombre": "Grúas para maquinaria liviana",
+   "grupo": "gruas",
+   "icon": "fa-tractor",
+   "resumen": "Traslado de maquinaria liviana y cargas especiales que requieren un equipo y una persona con experiencia para moverlas con seguridad.",
+   "senales": [
+    "Debes trasladar una máquina o equipo liviano",
+    "El equipo no puede moverse por sus propios medios",
+    "Necesitas un traslado programado"
+   ],
+   "consultar": [
+    "Peso máximo y dimensiones que pueden mover",
+    "Si el servicio incluye carga y descarga",
+    "Tarifa y plazos de agendamiento"
+   ],
+   "negocios": [
+    "gruas-en-santiago"
+   ]
+  },
+  {
+   "slug": "asistencia-en-ruta",
+   "nombre": "Asistencia en ruta",
+   "grupo": "gruas",
+   "icon": "fa-road",
+   "resumen": "Ayuda en el lugar cuando el auto se detiene: paso de corriente, cambio de rueda, suministro de combustible o traslado, según el problema.",
+   "senales": [
+    "La batería se descargó y el auto no parte",
+    "Una rueda se pinchó y no tienes cómo cambiarla",
+    "Te quedaste sin combustible o con una falla leve"
+   ],
+   "consultar": [
+    "Qué tipo de asistencia incluye el servicio",
+    "Tiempo estimado de llegada en tu zona",
+    "Tarifa de la asistencia"
+   ],
+   "negocios": [
+    "gruas-en-santiago"
+   ]
+  },
+  {
+   "slug": "tapizado-de-volantes",
+   "nombre": "Tapizado de volantes",
+   "grupo": "tapizado",
+   "icon": "fa-hands",
+   "resumen": "Restauración y tapizado del volante con cuero, cuero sintético u otros materiales para renovar un volante gastado, resbaloso o agrietado, mejorando agarre y apariencia.",
+   "senales": [
+    "El volante está desgastado, brillante o pegajoso",
+    "El material se agrietó o se desprende",
+    "Quieres cambiar el color o el diseño del volante"
+   ],
+   "consultar": [
+    "Qué materiales y costuras ofrecen",
+    "Cuántos días queda el volante en el taller",
+    "Si trabajan a domicilio y cuidan el airbag"
+   ],
+   "negocios": [
+    "tapizado-de-volantes",
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  }
+ ]
+}
