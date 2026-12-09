@@ -1,0 +1,8 @@
+# Archivos que no deben publicarse como assets estáticos
+.git
+.gitignore
+content
+data
+scripts
+BLOG_SPEC.md
+*.md
