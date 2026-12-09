@@ -67,18 +67,20 @@ mecanico247-en-santiago/
 **D1:** `generico_db` (uuid: `38dd85ba-03dc-4937-af19-4d1c41a18f27`)
 **Prefijo tablas:** `EnsanMeca_`
 
+> Convenciones de datos: `ciudad = 'Santiago'`, `region = 'Región Metropolitana'`, `comuna` = comuna real del negocio, `website` siempre con `https://`. Estos campos alimentan el JSON-LD de cada ficha.
+
 ### Tablas
 - `EnsanMeca_users` — 1 usuario admin
-- `EnsanMeca_categories` — 20 categorías, todas automotrices o afines (ver `migrations/`); duplicadas fusionadas el 2026-12-09
+- `EnsanMeca_categories` — 18 categorías, todas automotrices o afines, sin duplicados (ver `migrations/`)
 - `EnsanMeca_businesses` — 9 talleres automotrices
 - `EnsanMeca_products` — productos vinculados a talleres
-- `EnsanMeca_images` — 580 imágenes en R2
+- `EnsanMeca_images` — 563 imágenes en R2
 - `EnsanMeca_contacts` — leads/contactos
 - `EnsanMeca_settings` — configuración global
 
 ### R2
 **Bucket:** `ensan-meca-images`
-**Objetos:** 580 (logos, banners, galerías de los 9 talleres)
+**Objetos:** 563 (logos, banners, galerías de los 9 talleres)
 
 ---
 
@@ -88,13 +90,13 @@ mecanico247-en-santiago/
 |---|---|---|---|---|
 | 1 | Tapizado de Volantes | `/tapizado-de-volantes` | Tapizado de Volantes | Pedro Aguirre Cerda |
 | 2 | DR MECANICO AUTOMOTRIZ | `/dr-mecanico-automotriz` | Mecánico a Domicilio | Santiago |
-| 3 | ELECTRO-MECANICO a Domicilio | `/electro-mecanico-a-domicilio` | Otros | Santiago |
+| 3 | ELECTRO-MECANICO a Domicilio | `/electro-mecanico-a-domicilio` | Electromecánico | Santiago |
 | 4 | LLANOCAR CL Mecánico a Domicilio | `/llanocar-cl-mecanico-a-domicilio` | Mecánico a Domicilio | Pudahuel |
-| 5 | Mecánico a Domicilio 24/7 | `/mecanico-a-domicilio-247` | Otros | Pedro Aguirre Cerda |
-| 6 | laminas de Seguridad | `/laminas-de-seguridad` | Autolavado | Santiago |
+| 5 | Mecánico a Domicilio 24/7 | `/mecanico-a-domicilio-247` | Mecánico a Domicilio | Pedro Aguirre Cerda |
+| 6 | Láminas de Seguridad | `/laminas-de-seguridad` | Repuestos y Accesorios | Santiago |
 | 7 | Car Wash H&N Autolavado En Santiago | `/car-wash-hn-autolavado-en-santiago` | Autolavado | Estación Central |
 | 8 | OPTIMUSCARS.CL TIENDA | `/optimuscarscl-tienda` | Autolavado | Santiago |
-| 9 | Gruas en Santiago | `/gruas-en-santiago` | Otro | Santiago |
+| 9 | Gruas en Santiago | `/gruas-en-santiago` | Grúas 24/7 | Santiago |
 
 ---
 
