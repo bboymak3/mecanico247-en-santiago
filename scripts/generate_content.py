@@ -199,7 +199,7 @@ def page(title, description, canonical, body, og_type="website", schema=None, ex
         + body
         + footer()
         + f"""
-<script src="/js/app.js?v=6"></script>
+<script src="/js/app.js?v=7"></script>
 {scripts}
 </body>
 </html>

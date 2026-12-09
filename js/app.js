@@ -60,7 +60,8 @@ function setToken(token) {
 function initNavbar() {
   const navToggle = $('#navToggle');
   const navMenu = $('#navMenu');
-  if (navToggle && navMenu) {
+  if (navToggle && navMenu && !navToggle.dataset.bound) {
+    navToggle.dataset.bound = '1'; // evita doble listener (abre y cierra al instante)
     navToggle.addEventListener('click', () => navMenu.classList.toggle('active'));
   }
 
