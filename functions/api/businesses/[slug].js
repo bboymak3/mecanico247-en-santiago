@@ -1,5 +1,5 @@
 // functions/api/businesses/[slug].js — Detalle / actualizar / eliminar negocio
-import { cors, json, error, requireAuth, ensureSchema, slugify, safeUrl, cleanPlaceId } from '../../_lib/shared.js';
+import { cors, json, error, requireAuth, ensureSchema, slugify, safeUrl, cleanPlaceId, cleanReviewUrl } from '../../_lib/shared.js';
 
 export async function onRequestOptions() {
   return new Response(null, { headers: cors });
@@ -68,7 +68,7 @@ export async function onRequestPut(context) {
     // Update
     const fields = ['name', 'description', 'short_description', 'categoria_slug', 'categoria_id',
                     'phone', 'whatsapp', 'email', 'website', 'address', 'comuna', 'ciudad', 'region',
-                    'logo', 'banner', 'services', 'hours', 'status', 'featured', 'sort_order', 'google_place_id'];
+                    'logo', 'banner', 'services', 'hours', 'status', 'featured', 'sort_order', 'google_place_id', 'google_review_url'];
     const adminOnly = ['status', 'featured', 'sort_order'];
     if (!isAdmin) {
       if (body.website && !safeUrl(body.website)) return error('El sitio web debe empezar con http:// o https://');
@@ -87,6 +87,9 @@ export async function onRequestPut(context) {
         } else if (f === 'google_place_id') {
           setParts.push(`${f} = ?`);
           values.push(cleanPlaceId(body[f]));
+        } else if (f === 'google_review_url') {
+          setParts.push(`${f} = ?`);
+          values.push(cleanReviewUrl(body[f]));
         } else if (f === 'featured') {
           setParts.push(`${f} = ?`);
           values.push(body[f] ? 1 : 0);

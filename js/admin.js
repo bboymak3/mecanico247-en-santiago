@@ -247,6 +247,7 @@ async function editBusiness(slug) {
     $('#bizLogo').value = b.logo || '';
     $('#bizBanner').value = b.banner || '';
     $('#bizPlaceId').value = b.google_place_id || '';
+    $('#bizReviewUrl').value = b.google_review_url || '';
     bizEditId = b.id; renderBizGallery(b.images || []);
     $('#bizStatus').value = b.status || 'pending';
     $('#bizFeatured').checked = !!b.featured;
@@ -296,6 +297,7 @@ $('#businessForm').addEventListener('submit', async (e) => {
     logo: $('#bizLogo').value,
     banner: $('#bizBanner').value,
     google_place_id: $('#bizPlaceId').value,
+    google_review_url: $('#bizReviewUrl').value,
     status: $('#bizStatus').value,
     featured: $('#bizFeatured').checked,
     sort_order: parseInt($('#bizSortOrder').value, 10) || 999,

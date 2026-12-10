@@ -235,7 +235,7 @@ async function initBusiness() {
     }
 
     // Reseñas de Google (si el taller tiene Place ID y la API está configurada)
-    if (b.google_place_id) {
+    if (b.google_place_id || b.google_review_url) {
       fetch('/api/reviews/' + encodeURIComponent(b.slug)).then(r => r.json()).then(g => {
         const box = document.getElementById('gReviews');
         if (!box || !g) return;
@@ -243,7 +243,7 @@ async function initBusiness() {
           box.innerHTML = `<h2><i class="fab fa-google"></i> Reseñas en Google</h2>
             <p style="color:var(--gray-600);margin-bottom:12px;">Mira lo que opinan los clientes de este taller o deja tu reseña.</p>
             <div class="g-actions" style="margin-left:0">
-              <a class="btn-outline" href="${escapeHtml(g.mapsUrl)}" target="_blank" rel="noopener"><i class="fas fa-star"></i> Ver reseñas en Google</a>
+              ${g.mapsUrl ? `<a class="btn-outline" href="${escapeHtml(g.mapsUrl)}" target="_blank" rel="noopener"><i class="fas fa-star"></i> Ver reseñas en Google</a>` : ''}
               <a class="btn-secondary" href="${escapeHtml(g.writeUrl)}" target="_blank" rel="noopener"><i class="fas fa-pen"></i> Escribir reseña</a>
             </div>`;
           box.hidden = false; return;
