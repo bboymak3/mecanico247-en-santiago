@@ -162,7 +162,7 @@ export function cleanPlaceId(v) {
 // Enlace de reseñas de Google (g.page/r/.../review, search.google.com, google.com/maps, maps.app.goo.gl)
 export function cleanReviewUrl(v) {
   v = String(v || '').trim();
-  return /^https:\/\/(g\.page|g\.co|goo\.gl|maps\.app\.goo\.gl|search\.google\.com|www\.google\.com|google\.com)\/[^\s<>"']*$/i.test(v) ? v : null;
+  return /^https:\/\/(g\.page|g\.co|share\.google|goo\.gl|maps\.app\.goo\.gl|search\.google\.com|www\.google\.com|google\.com)\/[^\s<>"']*$/i.test(v) ? v : null;
 }
 
 export function safeUrl(u) {
@@ -278,6 +278,7 @@ export async function ensureSchema(env) {
     `ALTER TABLE EnsanMeca_businesses ADD COLUMN sort_order INTEGER DEFAULT 999`,
     `ALTER TABLE EnsanMeca_businesses ADD COLUMN google_place_id TEXT`,
     `ALTER TABLE EnsanMeca_businesses ADD COLUMN google_review_url TEXT`,
+    `ALTER TABLE EnsanMeca_businesses ADD COLUMN google_profile_url TEXT`,
   ];
   for (const sql of stmts) {
     try { await env.DB.prepare(sql).run(); } catch (e) { /* already exists */ }

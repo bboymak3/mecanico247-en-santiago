@@ -15,18 +15,18 @@ export async function onRequestGet(context) {
   const { env, params } = context;
   try {
     await ensureSchema(env);
-    const biz = await env.DB.prepare("SELECT id, google_place_id, google_review_url FROM EnsanMeca_businesses WHERE slug = ? AND status = 'approved'").bind(params.slug).first();
-    if (!biz || (!biz.google_place_id && !biz.google_review_url)) return json({ available: false });
+    const biz = await env.DB.prepare("SELECT id, google_place_id, google_review_url, google_profile_url FROM EnsanMeca_businesses WHERE slug = ? AND status = 'approved'").bind(params.slug).first();
+    if (!biz || (!biz.google_place_id && !biz.google_review_url && !biz.google_profile_url)) return json({ available: false });
     const placeId = biz.google_place_id || '';
-    if (!placeId) return json({ available: false, linksOnly: true, mapsUrl: null, writeUrl: biz.google_review_url });
+    if (!placeId) return json({ available: false, linksOnly: true, mapsUrl: biz.google_profile_url || null, writeUrl: biz.google_review_url || biz.google_profile_url || null });
     const writeUrl = biz.google_review_url || 'https://search.google.com/local/writereview?placeid=' + encodeURIComponent(placeId);
     // Modo gratuito (sin API key): solo enlaces al perfil de Google y a "escribir reseña"
     // Si el valor es solo números, es un CID de Google Maps (no un Place ID "ChIJ..."): se abre la ficha de Maps
     if (/^\d+$/.test(placeId)) {
       const maps = 'https://www.google.com/maps?cid=' + placeId;
-      return json({ available: false, linksOnly: true, mapsUrl: maps, writeUrl: biz.google_review_url || maps });
+      return json({ available: false, linksOnly: true, mapsUrl: biz.google_profile_url || maps, writeUrl: biz.google_review_url || biz.google_profile_url || maps });
     }
-    const linksOnly = { available: false, linksOnly: true, writeUrl, mapsUrl: 'https://www.google.com/maps/place/?q=place_id:' + encodeURIComponent(placeId) };
+    const linksOnly = { available: false, linksOnly: true, writeUrl, mapsUrl: biz.google_profile_url || 'https://www.google.com/maps/place/?q=place_id:' + encodeURIComponent(placeId) };
 
     const cached = await env.DB.prepare('SELECT data, fetched_at FROM EnsanMeca_google_reviews WHERE business_id = ?').bind(biz.id).first();
     if (cached && Date.now() - cached.fetched_at < TTL_MS) {

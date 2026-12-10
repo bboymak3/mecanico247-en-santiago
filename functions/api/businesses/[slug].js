@@ -68,7 +68,7 @@ export async function onRequestPut(context) {
     // Update
     const fields = ['name', 'description', 'short_description', 'categoria_slug', 'categoria_id',
                     'phone', 'whatsapp', 'email', 'website', 'address', 'comuna', 'ciudad', 'region',
-                    'logo', 'banner', 'services', 'hours', 'status', 'featured', 'sort_order', 'google_place_id', 'google_review_url'];
+                    'logo', 'banner', 'services', 'hours', 'status', 'featured', 'sort_order', 'google_place_id', 'google_review_url', 'google_profile_url'];
     const adminOnly = ['status', 'featured', 'sort_order'];
     if (!isAdmin) {
       if (body.website && !safeUrl(body.website)) return error('El sitio web debe empezar con http:// o https://');
@@ -87,7 +87,7 @@ export async function onRequestPut(context) {
         } else if (f === 'google_place_id') {
           setParts.push(`${f} = ?`);
           values.push(cleanPlaceId(body[f]));
-        } else if (f === 'google_review_url') {
+        } else if ((f === 'google_review_url' || f === 'google_profile_url')) {
           setParts.push(`${f} = ?`);
           values.push(cleanReviewUrl(body[f]));
         } else if (f === 'featured') {

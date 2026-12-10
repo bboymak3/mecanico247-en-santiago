@@ -56,7 +56,7 @@
       $('#fName').value = b.name || ''; $('#fCat').value = b.categoria_slug || ''; $('#fShort').value = b.short_description || '';
       $('#fDesc').value = b.description || ''; $('#fPhone').value = b.phone || ''; $('#fWa').value = b.whatsapp || '';
       $('#fEmail').value = b.email || ''; $('#fWeb').value = b.website || ''; $('#fAddr').value = b.address || '';
-      $('#fComuna').value = b.comuna || ''; $('#fHours').value = b.hours || ''; $('#fPlace').value = b.google_place_id || ''; $('#fReviewUrl').value = b.google_review_url || '';
+      $('#fComuna').value = b.comuna || ''; $('#fHours').value = b.hours || ''; $('#fPlace').value = b.google_place_id || ''; $('#fReviewUrl').value = b.google_review_url || ''; $('#fProfileUrl').value = b.google_profile_url || '';
     }
     $('#bizModal').style.display = 'flex';
   }
@@ -227,7 +227,7 @@
       var body = {
         name: $('#fName').value, categoria_slug: $('#fCat').value, short_description: $('#fShort').value,
         description: $('#fDesc').value, phone: $('#fPhone').value, whatsapp: $('#fWa').value, email: $('#fEmail').value,
-        website: $('#fWeb').value, address: $('#fAddr').value, comuna: $('#fComuna').value, hours: $('#fHours').value, google_place_id: $('#fPlace').value, google_review_url: $('#fReviewUrl').value,
+        website: $('#fWeb').value, address: $('#fAddr').value, comuna: $('#fComuna').value, hours: $('#fHours').value, google_place_id: $('#fPlace').value, google_review_url: $('#fReviewUrl').value, google_profile_url: $('#fProfileUrl').value,
         logo: $('#fLogo').value || null, banner: $('#fBanner').value || null,
       };
       try {
