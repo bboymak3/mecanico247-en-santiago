@@ -120,6 +120,8 @@ async function initBusiness() {
         </div>
       ` : ''}
 
+      <div class="detail-section" id="gReviews" hidden></div>
+
       ${images.length ? `
         <div class="detail-section">
           <h2><i class="fas fa-images"></i> Galería <span class="detail-count-badge">${images.length}</span></h2>
@@ -230,6 +232,37 @@ async function initBusiness() {
           $('#detailWrap').appendChild(simSection);
         }
       } catch (e) { /* silent */ }
+    }
+
+    // Reseñas de Google (si el taller tiene Place ID y la API está configurada)
+    if (b.google_place_id) {
+      fetch('/api/reviews/' + encodeURIComponent(b.slug)).then(r => r.json()).then(g => {
+        const box = document.getElementById('gReviews');
+        if (!box || !g || !g.available) return;
+        const stars = (n) => '<span class="g-stars" aria-label="' + n + ' de 5">' + '★'.repeat(Math.round(n)) + '<span class="g-stars-off">' + '★'.repeat(5 - Math.round(n)) + '</span></span>';
+        box.innerHTML = `
+          <h2><i class="fab fa-google"></i> Reseñas en Google</h2>
+          <div class="g-summary">
+            <span class="g-score">${g.rating ? Number(g.rating).toFixed(1) : '—'}</span>
+            <div>${g.rating ? stars(g.rating) : ''}<div class="g-count">${g.total || 0} reseñas</div></div>
+            <div class="g-actions">
+              ${g.mapsUrl ? `<a class="btn-outline" href="${escapeHtml(g.mapsUrl)}" target="_blank" rel="noopener">Ver todas en Google</a>` : ''}
+              ${g.writeUrl ? `<a class="btn-secondary" href="${escapeHtml(g.writeUrl)}" target="_blank" rel="noopener"><i class="fas fa-pen"></i> Escribir reseña</a>` : ''}
+            </div>
+          </div>
+          <div class="g-list">
+            ${(g.reviews || []).map(v => `
+              <article class="g-review">
+                <div class="g-head">
+                  ${v.photo ? `<img src="${escapeHtml(v.photo)}" alt="" width="36" height="36" loading="lazy" referrerpolicy="no-referrer">` : '<span class="g-avatar"><i class="fas fa-user"></i></span>'}
+                  <div><strong>${v.authorUrl ? `<a href="${escapeHtml(v.authorUrl)}" target="_blank" rel="noopener nofollow">${escapeHtml(v.author)}</a>` : escapeHtml(v.author)}</strong><div class="g-when">${stars(v.rating)} ${escapeHtml(v.when)}</div></div>
+                </div>
+                ${v.text ? `<p>${escapeHtml(v.text)}</p>` : ''}
+              </article>`).join('')}
+          </div>
+          <p class="g-attr">Reseñas de Google. Se actualizan cada 24 horas.</p>`;
+        box.hidden = false;
+      }).catch(() => {});
     }
 
     // Lightbox básico para galería

@@ -1,5 +1,5 @@
 // functions/api/businesses/index.js — Listar y crear negocios
-import { cors, json, error, requireAuth, ensureSchema, slugify, safeUrl } from '../../_lib/shared.js';
+import { cors, json, error, requireAuth, ensureSchema, slugify, safeUrl, cleanPlaceId } from '../../_lib/shared.js';
 
 export async function onRequestOptions() {
   return new Response(null, { headers: cors });
@@ -134,8 +134,8 @@ export async function onRequestPost(context) {
         user_id, name, slug, description, short_description,
         categoria_slug, categoria_id, phone, whatsapp, email, website,
         address, comuna, ciudad, region, logo, banner, services, hours,
-        status, featured
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        status, featured, google_place_id
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).bind(
       payload.sub,
       name,
@@ -157,7 +157,8 @@ export async function onRequestPost(context) {
       body.services || null,
       body.hours || null,
       isAdmin ? (body.status || 'pending') : 'pending',
-      isAdmin && body.featured ? 1 : 0
+      isAdmin && body.featured ? 1 : 0,
+      cleanPlaceId(body.google_place_id)
     ).run();
 
     const newId = result.meta.last_row_id;

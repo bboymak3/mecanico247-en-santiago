@@ -1352,3 +1352,18 @@ input[type="checkbox"], input[type="radio"] { -webkit-appearance: auto; appearan
 .pwa-bar span { flex: 1; }
 .pwa-install { background: var(--red, #dc2626); color: #fff; border: 0; border-radius: 10px; padding: 0 16px; min-height: 44px; font-weight: 700; cursor: pointer; }
 .pwa-close { background: transparent; color: #9ca3af; border: 0; font-size: 1.6rem; min-width: 44px; min-height: 44px; cursor: pointer; }
+
+/* Reseñas de Google (ficha) */
+.g-summary { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:16px; }
+.g-score { font-size:2.4rem; font-weight:800; line-height:1; }
+.g-stars { color:#f59e0b; letter-spacing:2px; } .g-stars-off { color:#d1d5db; }
+.g-count { color:var(--gray-500); font-size:.85rem; }
+.g-actions { display:flex; gap:8px; flex-wrap:wrap; margin-left:auto; }
+.g-list { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); }
+.g-review { background:var(--gray-50,#f9fafb); border-radius:10px; padding:14px; }
+.g-head { display:flex; gap:10px; align-items:center; margin-bottom:8px; }
+.g-head img, .g-avatar { width:36px; height:36px; border-radius:50%; background:var(--gray-200); display:flex; align-items:center; justify-content:center; flex:none; }
+.g-when { font-size:.78rem; color:var(--gray-500); }
+.g-review p { font-size:.9rem; line-height:1.5; margin:0; word-break:break-word; }
+.g-attr { font-size:.75rem; color:var(--gray-500); margin-top:10px; }
+@media (max-width:575.98px) { .g-actions { margin-left:0; width:100%; } .g-actions a { flex:1; text-align:center; } }

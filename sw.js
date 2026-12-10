@@ -2,7 +2,7 @@
    - Páginas: red primero; si no hay conexión, copia guardada o /offline.html
    - CSS/JS/imágenes: se sirven rápido desde caché y se actualizan en segundo plano
    - Nunca se guarda: /api/, /admin, /cuenta, /login (datos privados o siempre frescos) */
-const VERSION = 'm247-v3';
+const VERSION = 'm247-v4';
 const SHELL = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-runtime`;
 const PRECACHE = ['/offline.html', '/images/llave-192.png', '/images/llave-512.png', '/images/llave-favicon.svg'];

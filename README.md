@@ -163,6 +163,16 @@ La ficha `optimuscarscl-tienda` (business_id 127) es una **tienda**: sus 166 pro
 
 ---
 
+## Reseñas de Google
+
+- Cada taller puede tener un **Google Place ID** (campo en `/admin` y en `/cuenta`). La ficha muestra nota, total y hasta 5 reseñas recientes, con enlace "Ver todas en Google" y "Escribir reseña" (`functions/api/reviews/[slug].js`, caché de 24 h en `EnsanMeca_google_reviews`).
+- Requiere el **secreto `GOOGLE_PLACES_API_KEY`** en Cloudflare Pages (Settings → Variables and Secrets → *Secret*) con la **Places API (New)** habilitada en Google Cloud. Sin la clave, la sección simplemente no se muestra.
+- No se publica marcado schema.org de reseñas: Google no lo acepta como rich result cuando el propio sitio muestra reseñas de sus negocios.
+
+## APK (Android)
+
+La PWA ya cumple los requisitos para empaquetarse como **Trusted Web Activity**. Camino recomendado: https://www.pwabuilder.com → URL `https://ensantiago.mecanico247.com` → *Package for stores → Android* → descargar el `.aab`/`.apk` y **guardar el keystore y su contraseña**. Luego hay que publicar `/.well-known/assetlinks.json` con la huella SHA-256 del keystore para que la app abra sin barra del navegador.
+
 ## PWA (app instalable)
 
 - `manifest.json` (iconos normales y *maskable*, accesos directos: Talleres, Servicios, Productos, Mi cuenta), `sw.js` (service worker) y `offline.html`.

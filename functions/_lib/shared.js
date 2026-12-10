@@ -153,6 +153,12 @@ export async function canManageBusiness(env, payload, businessId) {
   return !!b && b.user_id === payload.sub;
 }
 
+// Place ID de Google: solo letras, números, guion y guion bajo
+export function cleanPlaceId(v) {
+  v = String(v || '').trim();
+  return /^[A-Za-z0-9_-]{10,200}$/.test(v) ? v : null;
+}
+
 export function safeUrl(u) {
   u = String(u || '').trim();
   return /^https?:\/\//i.test(u) ? u : null;
@@ -258,7 +264,13 @@ export async function ensureSchema(env) {
       ts INTEGER NOT NULL
     )`,
     // Migración para bases existentes
+    `CREATE TABLE IF NOT EXISTS EnsanMeca_google_reviews (
+      business_id INTEGER PRIMARY KEY,
+      data TEXT NOT NULL,
+      fetched_at INTEGER NOT NULL
+    )`,
     `ALTER TABLE EnsanMeca_businesses ADD COLUMN sort_order INTEGER DEFAULT 999`,
+    `ALTER TABLE EnsanMeca_businesses ADD COLUMN google_place_id TEXT`,
   ];
   for (const sql of stmts) {
     try { await env.DB.prepare(sql).run(); } catch (e) { /* already exists */ }
