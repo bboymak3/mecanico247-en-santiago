@@ -20,6 +20,11 @@ export async function onRequestGet(context) {
     const placeId = biz.google_place_id;
     const writeUrl = 'https://search.google.com/local/writereview?placeid=' + encodeURIComponent(placeId);
     // Modo gratuito (sin API key): solo enlaces al perfil de Google y a "escribir reseña"
+    // Si el valor es solo números, es un CID de Google Maps (no un Place ID "ChIJ..."): se abre la ficha de Maps
+    if (/^\d+$/.test(placeId)) {
+      const maps = 'https://www.google.com/maps?cid=' + placeId;
+      return json({ available: false, linksOnly: true, mapsUrl: maps, writeUrl: maps });
+    }
     const linksOnly = { available: false, linksOnly: true, writeUrl, mapsUrl: 'https://www.google.com/maps/place/?q=place_id:' + encodeURIComponent(placeId) };
 
     const cached = await env.DB.prepare('SELECT data, fetched_at FROM EnsanMeca_google_reviews WHERE business_id = ?').bind(biz.id).first();
