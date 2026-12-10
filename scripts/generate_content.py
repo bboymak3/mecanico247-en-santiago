@@ -44,6 +44,60 @@ SERVICIOS = [
     ("Mantención preventiva", "fa-oil-can", "Aceite, filtros, correas y revisión por kilometraje.", "mantencion"),
 ]
 
+# Servicios "más solicitados" presentados por tipo de comuna. Sirven para que
+# cada comuna tenga un bloque propio que varía según su perfil (urbano,
+# residencial, periférico, industrial) y no quede como doorway page.
+SERVICIOS_POR_TIPO = {
+    "urbano": [
+        ("Mecánico a domicilio", "fa-house-chimney-medical", "Atención en casa u oficina sin desplazar el vehículo.", "mecanico a domicilio"),
+        ("Scanner y diagnóstico", "fa-laptop-medical", "Lectura de códigos OBD-II y diagnóstico electrónico.", "scanner"),
+        ("Electromecánica", "fa-bolt", "Baterías, alternadores, sistemas de partida y luces.", "electromecanico"),
+        ("Inyección electrónica", "fa-microchip", "Mantención de inyección y diagnóstico de sensores.", "inyeccion electronica"),
+        ("Aire acondicionado", "fa-snowflake", "Carga de gas, limpieza y revisión del sistema de clima.", "aire acondicionado"),
+        ("Mantención preventiva", "fa-oil-can", "Aceite, filtros y revisión por kilometraje.", "mantencion"),
+    ],
+    "residencial": [
+        ("Cambio de aceite", "fa-oil-can", "Aceite motor, filtro y revisión básica.", "cambio de aceite"),
+        ("Frenos y embrague", "fa-circle-stop", "Pastillas, discos, líquido y kit de embrague.", "frenos"),
+        ("Mantención preventiva", "fa-oil-can", "Plan de mantención por kilometraje para autos familiares.", "mantencion"),
+        ("Aire acondicionado", "fa-snowflake", "Carga de gas y revisión antes del verano.", "aire acondicionado"),
+        ("Scanner y diagnóstico", "fa-laptop-medical", "Lectura de testigos del tablero.", "scanner"),
+        ("Mecánica general", "fa-wrench", "Revisión de motor, ruidos y fugas.", "mecanica"),
+    ],
+    "periferico": [
+        ("Grúas para autos", "fa-truck-pickup", "Traslado de vehículos averiados o chocados.", "gruas"),
+        ("Asistencia en ruta", "fa-life-ring", "Auxilio mecánico en carretera y caminos rurales.", "asistencia en ruta"),
+        ("Revisión técnica", "fa-clipboard-check", "Preparación para planta revisora y revisión técnica.", "revision tecnica"),
+        ("Mecánica diésel", "fa-gas-pump", "Mantención de motores diésel de camionetas y comerciales.", "mecanica diesel"),
+        ("Frenos y embrague", "fa-circle-stop", "Pastillas, discos y embragues para uso intensivo.", "frenos"),
+        ("Mantención preventiva", "fa-oil-can", "Aceite, filtros y revisión por kilometraje.", "mantencion"),
+    ],
+    "industrial": [
+        ("Mecánica diésel", "fa-gas-pump", "Diagnóstico y reparación de motores diésel de flotas.", "mecanica diesel"),
+        ("Mantención de flotas", "fa-truck", "Planes de mantención para vehículos comerciales.", "flotas"),
+        ("Camionetas y SUV", "fa-truck-pickup", "Servicio especializado en camionetas y vehículos de carga.", "camionetas"),
+        ("Frenos pesados", "fa-circle-stop", "Sistemas de frenos para uso intensivo y comercial.", "frenos"),
+        ("Electromecánica", "fa-bolt", "Alternadores, baterías y sistemas eléctricos de uso intensivo.", "electromecanico"),
+        ("Scanner y diagnóstico", "fa-laptop-medical", "Diagnóstico electrónico para flotas y vehículos comerciales.", "scanner"),
+    ],
+    "mixto": [
+        ("Mecánica general", "fa-wrench", "Revisión de motor, ruidos y fugas.", "mecanica"),
+        ("Frenos y embrague", "fa-circle-stop", "Pastillas, discos y líquido de frenos.", "frenos"),
+        ("Scanner y diagnóstico", "fa-laptop-medical", "Lectura de códigos y testigos del tablero.", "scanner"),
+        ("Aire acondicionado", "fa-snowflake", "Carga de gas y revisión del sistema.", "aire acondicionado"),
+        ("Mantención preventiva", "fa-oil-can", "Aceite, filtros y revisión por kilometraje.", "mantencion"),
+        ("Electromecánica", "fa-bolt", "Baterías, alternadores y fallas eléctricas.", "electromecanico"),
+    ],
+}
+
+INTRO_POR_TIPO = {
+    "urbano": "comuna urbana de alta densidad comercial y de oficinas",
+    "residencial": "comuna residencial con fuerte presencia de familias y vehículos particulares",
+    "periferico": "comuna periférica de la Región Metropolitana, con mezcla de zonas rurales y urbanas",
+    "industrial": "comuna con alta concentración industrial, flotas y vehículos comerciales",
+    "mixto": "comuna de carácter mixto de la Región Metropolitana",
+}
+
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
          "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 
@@ -391,6 +445,195 @@ def comunas_index():
                 "/comunas/", body, schema=schema, extra_head=extras, scripts=scripts, active="comunas")
 
 
+# ---------------------------------------------------------------------------
+# Helpers para enriquecer cada landing de comuna y evitar thin content /
+# doorway pages: cada comuna recibe un párrafo de apertura, una lista de
+# servicios más solicitados y un set de FAQs que varían según su perfil.
+# ---------------------------------------------------------------------------
+def _intro_servicios(tipo, name):
+    """Intro para 'Servicios más solicitados', varía por tipo de comuna."""
+    if tipo == "urbano":
+        return (f"En {name}, la densidad de oficinas y edificios hace que los conductores valoren "
+                f"el mecánico a domicilio, el scanner y la electromecánica. Estos son los trabajos "
+                f"que con más frecuencia solicitan quienes buscan talleres en la comuna.")
+    if tipo == "residencial":
+        return (f"En {name}, la mayoría de los vehículos son autos familiares que se usan a diario "
+                f"para el trabajo y el colegio. Por eso, cambio de aceite, frenos y mantención "
+                f"preventiva encabezan las solicitudes a los talleres del sector.")
+    if tipo == "periferico":
+        return (f"Por su distancia del centro y la mezcla de caminos urbanos y rurales, en {name} "
+                f"abundan las solicitudes de grúas, asistencia en ruta y preparación para revisión "
+                f"técnica, además de mecánica diésel para camionetas y vehículos comerciales.")
+    if tipo == "industrial":
+        return (f"{name} concentra zonas industriales y flotas comerciales. Los talleres del sector "
+                f"reciben principalmente solicitudes de mecánica diésel, mantención de flotas y "
+                f"atención de camionetas y vehículos de carga.")
+    return (f"Estos son los trabajos que con más frecuencia solicitan los conductores de {name} "
+            f"cuando buscan talleres en el directorio.")
+
+
+def _intro_vehiculos(c, tipo):
+    """Intro para 'Vehículos más comunes', varía por tipo de comuna."""
+    name = c['name']
+    if tipo == "urbano":
+        return (f"En {name} circulan muchos sedanes y SUV de gamas media y alta, con fuerte "
+                f"presencia de marcas como Toyota, Hyundai, Mazda y Honda. Estos son los modelos "
+                f"que los talleres del sector ven con más frecuencia.")
+    if tipo == "residencial":
+        return (f"En {name} predominan los autos particulares de gama media y de entrada, con "
+                f"marcas como Chevrolet, MG, Suzuki, Kia y Hyundai. Estos son los modelos que más "
+                f"llegan a los talleres del sector.")
+    if tipo == "periferico":
+        return (f"En {name}, los caminos rurales y la distancia al centro hacen que las "
+                f"camionetas y los SUV sean especialmente comunes. Estos son los modelos que con "
+                f"más frecuencia llegan a los talleres de la zona.")
+    if tipo == "industrial":
+        return (f"{name} mezcla vehículos comerciales, camionetas y autos particulares. Los "
+                f"talleres del sector suelen atender estos modelos que se ven a diario en las "
+                f"zonas industriales.")
+    return f"Estos son los modelos que con más frecuencia buscan talleres en {name}."
+
+
+def _intro_paragraph(c, tipo):
+    """Párrafo de apertura variado para 'Cómo buscar un taller'."""
+    name = c['name']
+    province = c['province']
+    km = c['km']
+    tipo_desc = INTRO_POR_TIPO.get(tipo, INTRO_POR_TIPO['mixto'])
+    if km == 0:
+        loc = "en pleno centro histórico y financiero de Santiago"
+    elif km <= 10:
+        loc = f"a unos {km} km del centro de Santiago, dentro del anillo pericentral"
+    elif km <= 30:
+        loc = f"a unos {km} km del centro de Santiago, en la periferia de la ciudad"
+    else:
+        loc = (f"a unos {km} km del centro de Santiago, en el extremo de la Región "
+               f"Metropolitana")
+    return (f"{name} es una {tipo_desc}, {loc}. Pertenece a la provincia de {province}. "
+            f"{c['resumen']}")
+
+
+def _build_faqs(c, near):
+    """7 FAQs: 3 comuna-specific (km, provincia, comunas cercanas) + 4 comunes
+    con respuestas adaptadas al tipo de comuna."""
+    name = c['name']
+    province = c['province']
+    km = c['km']
+    tipo = c.get('tipo', 'mixto')
+    near_names = [x['name'] for x in near]
+
+    # --- 3 preguntas únicas por comuna ---
+    # Q1: distancia desde el centro (varía por km)
+    if km == 0:
+        q1a = (f"{name} coincide con el centro de Santiago, así que la mayoría de los talleres "
+               f"están a pocos minutos a pie desde estaciones como Plaza de Armas o Universidad "
+               f"de Chile (líneas 3 y 5 del Metro). Considera que el aparcamiento en el casco "
+               f"histórico es escaso y muchas calles son peatonales o con restricción vehicular.")
+    elif km <= 10:
+        q1a = (f"{name} está a unos {km} km del centro de Santiago. En auto, calcula entre 15 y "
+               f"30 minutos según el horario; en transporte público (Metro combinado con buses) "
+               f"suele tomar entre 25 y 45 minutos. Evita las horas punta (07:30-09:30 y "
+               f"17:30-19:30) si vas a un taller.")
+    elif km <= 30:
+        q1a = (f"Son aproximadamente {km} km desde el centro de Santiago. En auto son entre 35 y "
+               f"60 minutos según el tráfico; en transporte público puede tomar más de una hora "
+               f"si la comuna no tiene conexión directa al Metro. Planifica la visita al taller "
+               f"con margen.")
+    else:
+        q1a = (f"{name} está a unos {km} km del centro de Santiago, en la periferia de la Región "
+               f"Metropolitana. El viaje en auto puede superar la hora fuera de hora punta y más "
+               f"aún en taco. Si vas a dejar el vehículo en un taller, coordina horario y "
+               f"considera alternativas como grúa o servicio de traslado.")
+    q1 = (f"¿Cuánto se demora llegar desde el centro de Santiago a {name}?", q1a)
+
+    # Q2: provincia (comunas en la misma provincia)
+    same_prov = [x['name'] for x in COMUNAS
+                 if x['province'] == province and x['slug'] != c['slug']]
+    if same_prov:
+        if len(same_prov) <= 3:
+            others = ", ".join(same_prov)
+            tail = ""
+        else:
+            others = ", ".join(same_prov[:3])
+            restantes = len(same_prov) - 3
+            if restantes == 1:
+                tail = " y otra 1 comuna más"
+            else:
+                tail = f" y otras {restantes} comunas más"
+        q2a = (f"Sí, {name} pertenece a la provincia de {province}, junto con {others}{tail}. "
+               f"Comparten circuitos comerciales y de servicios con la zona.")
+    else:
+        q2a = (f"Sí, {name} es la única comuna del directorio en la provincia de {province}, lo "
+               f"que la convierte en un punto de referencia para los conductores de la zona.")
+    q2 = (f"¿{name} pertenece a la provincia de {province}?", q2a)
+
+    # Q3: comunas vecinas con talleres
+    near_pairs = [f"{x['name']} (~{haversine(c, x)} km)" for x in near[:3]]
+    q3a = (f"Las comunas más cercanas a {name} en el directorio son {', '.join(near_pairs)}. "
+           f"Si no encuentras el servicio que necesitas en {name}, revisa estas alternativas y "
+           f"compara fichas antes de viajar.")
+    q3 = (f"¿Qué comunas vecinas a {name} tienen talleres?", q3a)
+
+    # --- 4 preguntas comunes con respuestas comuna-specific ---
+    cq1a = (f"En esta página aparecen los talleres registrados en {name}. Si todavía no hay "
+            f"ninguno, puedes revisar las comunas cercanas ({', '.join(near_names[:2])}) o usar "
+            f"el buscador para filtrar por servicio y marca.")
+    cq1 = (f"¿Cómo encuentro un taller mecánico en {name}?", cq1a)
+
+    if tipo == "urbano":
+        cq2a = (f"Varios talleres que cubren {name} ofrecen mecánico a domicilio, útil si "
+                f"trabajas en el sector y no tienes dónde dejar el auto. Revisa el campo 'a "
+                f"domicilio' en la ficha del negocio antes de agendar.")
+    elif tipo == "residencial":
+        cq2a = (f"En {name}, los talleres suelen recibir el vehículo en su local, pero algunos "
+                f"ofrecen atención a domicilio para servicios básicos como cambio de aceite, "
+                f"scanner y revisión de batería. Para frenos o reparaciones mayores, normalmente "
+                f"hay que llevar el auto al taller.")
+    elif tipo == "periferico":
+        cq2a = (f"Por la distancia desde el centro y la dispersión de {name}, muchos servicios "
+                f"aquí funcionan con grúa o asistencia en ruta en lugar de mecánico a domicilio "
+                f"tradicional. Confirma costos de traslado antes de aceptar el servicio.")
+    elif tipo == "industrial":
+        cq2a = (f"En {name}, donde abundan flotas y vehículos comerciales, los servicios a "
+                f"domicilio suelen estar orientados a camionetas y vehículos de empresa. Algunos "
+                f"talleres ofrecen mantención programada en sitio para flotas.")
+    else:
+        cq2a = ("Depende de cada taller. Algunos ofrecen atención a domicilio y otros solo reciben "
+                "el vehículo en su local. Revisa la ficha del negocio o consulta directamente antes "
+                "de trasladarte.")
+    cq2 = (f"¿Los talleres de {name} atienden a domicilio?", cq2a)
+
+    cq3a = (f"Sí. El registro es gratuito. Crea tu cuenta en la sección de acceso, completa la "
+            f"ficha con tus servicios, comuna ({name}, provincia de {province}) y datos de "
+            f"contacto, y el taller aparecerá cuando sea aprobado.")
+    cq3 = (f"¿Puedo registrar mi taller de {name} en el directorio?", cq3a)
+
+    if tipo == "urbano":
+        cq4a = (f"En {name} los servicios más solicitados son mecánico a domicilio, scanner y "
+                f"diagnóstico, electromecánica y mantención preventiva para autos de uso diario. "
+                f"También hay talleres especializados en aire acondicionado e inyección "
+                f"electrónica para modelos modernos.")
+    elif tipo == "residencial":
+        cq4a = (f"En comunas residenciales como {name}, los servicios más pedidos son cambio de "
+                f"aceite, frenos, mantención preventiva y revisión de batería. Muchos talleres "
+                f"también atienden aire acondicionado y electromecánica básica.")
+    elif tipo == "periferico":
+        cq4a = (f"En {name} abundan las solicitudes de grúas, asistencia en ruta y preparación "
+                f"para revisión técnica. También hay demanda de mecánica diésel para camionetas y "
+                f"vehículos comerciales que circulan por las rutas de la zona.")
+    elif tipo == "industrial":
+        cq4a = (f"En {name}, donde hay alta concentración de flotas y vehículos comerciales, los "
+                f"servicios más solicitados son mecánica diésel, mantención de flotas, frenos "
+                f"pesados y electromecánica para uso intensivo.")
+    else:
+        cq4a = ("Mecánica general, electromecánica, frenos, scanner y diagnóstico, aire "
+                "acondicionado y mantención preventiva. La oferta depende de los talleres "
+                "registrados en la comuna.")
+    cq4 = ("¿Qué servicios se pueden encontrar en el directorio?", cq4a)
+
+    return [q1, q2, q3, cq1, cq2, cq3, cq4]
+
+
 def comuna_page(c):
     near = cercanas(c, 6)
     near_chips = "".join(
@@ -400,22 +643,25 @@ def comuna_page(c):
         f'<a class="category-card" href="/search?q={e(q)}"><div class="category-card-icon"><i class="fas {icon}"></i></div>'
         f'<div class="category-card-name">{e(name)}</div></a>' for name, icon, desc, q in SERVICIOS)
     veh_cards = "".join(veh_card(VEH_BY_SLUG[s]) for s in POPULARES)
-    faqs = [
-        (f"¿Cómo encuentro un taller mecánico en {c['name']}?",
-         f"En esta página aparecen los talleres registrados en {c['name']}. Si todavía no hay ninguno, puedes revisar las comunas cercanas o usar el buscador para filtrar por servicio."),
-        (f"¿Los talleres de {c['name']} atienden a domicilio?",
-         "Depende de cada taller. Algunos ofrecen atención a domicilio y otros solo reciben el vehículo en su local. Revisa la ficha del negocio o consulta directamente antes de trasladarte."),
-        (f"¿Puedo registrar mi taller de {c['name']} en el directorio?",
-         "Sí. El registro es gratuito. Crea tu cuenta en la sección de acceso, completa la ficha con tus servicios y datos de contacto, y el taller aparecerá cuando sea aprobado."),
-        ("¿Qué servicios se pueden encontrar en el directorio?",
-         "Mecánica general, electromecánica, frenos y embrague, scanner y diagnóstico, aire acondicionado, mantención preventiva y otros servicios automotrices. La oferta depende de los talleres registrados en cada comuna."),
-        ("¿El directorio cobra por contactar a un taller?",
-         "No. Mecánico247 es un directorio: mostrar talleres y derivar contactos no tiene costo para el conductor. Cada taller fija sus precios y condiciones."),
-        (f"¿Cómo llegar a {c['name']}?",
-         f"{c['detalle']} Si vas en auto, revisa el estado del tránsito y considera espacio para estacionar cerca del taller."),
-        ("¿Atienden vehículos híbridos o eléctricos?",
-         "Algunos talleres trabajan sistemas híbridos y eléctricos, pero no todos. Revisa los servicios declarados en la ficha y confirma con el taller antes de agendar."),
-    ]
+
+    tipo = c.get('tipo', 'mixto')
+    pop_slugs = [s for s in c.get('vehiculos_populares', []) if s in VEH_BY_SLUG] or POPULARES[:4]
+    pop_veh_html = veh_grid([VEH_BY_SLUG[s] for s in pop_slugs])
+
+    top_serv = SERVICIOS_POR_TIPO.get(tipo, SERVICIOS_POR_TIPO['mixto'])
+    top_serv_html = "".join(
+        f'<a class="category-card" href="/search?q={e(q)}"><div class="category-card-icon"><i class="fas {icon}"></i></div>'
+        f'<div class="category-card-name">{e(name)}</div></a>' for name, icon, desc, q in top_serv)
+    top_serv_intro = _intro_servicios(tipo, c['name'])
+    pop_veh_intro = _intro_vehiculos(c, tipo)
+
+    consejos = c.get('consejos', [])
+    consejos_html = "".join(
+        f'<li><i class="fas fa-circle-check" style="color:var(--green);margin-right:8px"></i><span>{e(t)}</span></li>'
+        for t in consejos)
+
+    intro_p = _intro_paragraph(c, tipo)
+    faqs = _build_faqs(c, near)
     faq_html = "".join(
         f'<details class="faq-item"><summary>{e(q)}</summary><div class="faq-body">{e(a)}</div></details>'
         for q, a in faqs)
@@ -432,6 +678,7 @@ def comuna_page(c):
     <div class="chips">
       <span class="chip"><i class="fas fa-route"></i> ~{c['km']} km del centro de Santiago</span>
       <span class="chip"><i class="fas fa-map"></i> {e(c['province'])}</span>
+      <span class="chip"><i class="fas fa-tag"></i> Perfil: {e(tipo)}</span>
       <span class="chip" data-comuna-count>Talleres registrados en el directorio</span>
     </div>
     <div class="page-actions">
@@ -457,11 +704,29 @@ def comuna_page(c):
   <div class="container">
     <div class="prose">
       <h2>Cómo buscar un taller en {e(c['name'])}</h2>
-      <p>{e(c['name'])} es una comuna de la provincia de {e(c['province'])}, a unos {c['km']} km del centro de Santiago. {e(c['resumen'])}</p>
+      <p>{e(intro_p)}</p>
       <p>{e(c['detalle'])} Por eso, antes de trasladar el vehículo conviene confirmar la dirección, el horario y si el taller trabaja el sistema o la marca que necesitas.</p>
       <p>En este directorio puedes comparar talleres de {e(c['name'])} por tipo de servicio, revisar su ficha y contactarlos directamente. La información de cada negocio es responsabilidad del taller; si detectas un dato desactualizado, avísanos para corregirlo.</p>
       <p>Si tienes un taller en {e(c['name'])} y aún no aparece, puedes <a href="/login">registrarlo gratis</a> y completar sus servicios y datos de contacto.</p>
     </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="container">
+    <div class="prose">
+      <h2><i class="fas fa-lightbulb"></i> Consejos para conductores en {e(c['name'])}</h2>
+      <p class="section-sub">Recomendaciones prácticas basadas en las calles y rincones de la comuna, para que tu visita al taller sea más rápida y sin contratiempos.</p>
+      <ul>{consejos_html}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="page-section alt">
+  <div class="container">
+    <h2><i class="fas fa-fire"></i> Servicios más solicitados en {e(c['name'])}</h2>
+    <p class="section-sub">{e(top_serv_intro)}</p>
+    <div class="grid grid-categories">{top_serv_html}</div>
   </div>
 </section>
 
@@ -486,6 +751,14 @@ def comuna_page(c):
 </section>
 
 <section class="page-section">
+  <div class="container">
+    <h2><i class="fas fa-car-side"></i> Vehículos más comunes en {e(c['name'])}</h2>
+    <p class="section-sub">{e(pop_veh_intro)}</p>
+    {pop_veh_html}
+  </div>
+</section>
+
+<section class="page-section alt">
   <div class="container">
     <h2><i class="fas fa-location-dot"></i> Comunas cercanas a {e(c['name'])}</h2>
     <p class="section-sub">Si no encuentras el servicio que buscas, revisa estas comunas. La distancia es aproximada y en línea recta.</p>

@@ -7,7 +7,20 @@
   "lat": -33.448,
   "lon": -70.657,
   "resumen": "Centro histórico y financiero de la Región Metropolitana, con la mayor concentración de talleres y servicios automotrices.",
-  "detalle": "La Alameda, la Plaza de Armas y los ejes de Brasil y Matta concentran gran parte de la actividad."
+  "detalle": "La Alameda, la Plaza de Armas y los ejes de Brasil y Matta concentran gran parte de la actividad.",
+  "tipo": "urbano",
+  "vehiculos_populares": [
+   "nissan-kicks",
+   "toyota-corolla",
+   "hyundai-tucson",
+   "mazda-cx-5"
+  ],
+  "consejos": [
+   "Santiago tiene alta densidad comercial en la Alameda, por lo que estacionar en la vía suele ser complicado; busca estacionamientos pagados o calles laterales con permiso.",
+   "La Alameda suele congestionarse en hora punta de la mañana; salir después de las 09:30 ahorra varios minutos si llevas el vehículo al taller.",
+   "Si dejas tu auto en el taller, la Alameda tiene alternativas de buses, colectivos y aplicaciones para regresar a casa o al trabajo.",
+   "Los talleres de Santiago suelen atender de lunes a viernes en horario continuo y algunos abren el sábado en la mañana. Agenda con anticipación por la alta demanda."
+  ]
  },
  {
   "slug": "providencia",
@@ -17,7 +30,20 @@
   "lat": -33.432,
   "lon": -70.609,
   "resumen": "Comuna del sector oriente con alta densidad de oficinas, comercio y edificios residenciales.",
-  "detalle": "La avenida Providencia y la línea 1 del Metro facilitan el acceso desde toda la ciudad."
+  "detalle": "La avenida Providencia y la línea 1 del Metro facilitan el acceso desde toda la ciudad.",
+  "tipo": "urbano",
+  "vehiculos_populares": [
+   "honda-cr-v",
+   "subaru-xv",
+   "subaru-forester",
+   "mazda-3"
+  ],
+  "consejos": [
+   "Las plazas de avenida Providencia se llenan rápido entre 09:00 y 18:00; si llevas el auto al taller, confirma antes si ofrece estacionamiento al cliente.",
+   "Las conexiones desde avenida Providencia hacia el centro se complican en la tarde; planifica la visita al taller con margen de tiempo.",
+   "Providencia está cubierta por la línea 1 del Metro y varias líneas de buses; útil si dejas el vehículo en el taller y vuelves en transporte público.",
+   "Llama antes de viajar: muchos talleres del sector cierran entre 13:00 y 14:30 y no todos abren el fin de semana."
+  ]
  },
  {
   "slug": "las-condes",
@@ -27,7 +53,20 @@
   "lat": -33.411,
   "lon": -70.567,
   "resumen": "Uno de los principales polos comerciales y empresariales del sector oriente.",
-  "detalle": "Avenida Apoquindo, Kennedy y la línea 1 del Metro articulan la comuna."
+  "detalle": "Avenida Apoquindo, Kennedy y la línea 1 del Metro articulan la comuna.",
+  "tipo": "urbano",
+  "vehiculos_populares": [
+   "subaru-forester",
+   "mazda-3",
+   "nissan-kicks",
+   "toyota-corolla"
+  ],
+  "consejos": [
+   "Las plazas de Apoquindo se llenan rápido entre 09:00 y 18:00; si llevas el auto al taller, confirma antes si ofrece estacionamiento al cliente.",
+   "El taco en Las Condes se concentra en Apoquindo entre 17:30 y 19:30; si vas al taller, programa la visita después de las 10:00 o antes de las 16:30.",
+   "Si dejas tu auto en el taller, Apoquindo tiene alternativas de buses, colectivos y aplicaciones para regresar a casa o al trabajo.",
+   "Llama antes de viajar: muchos talleres del sector cierran entre 13:00 y 14:30 y no todos abren el fin de semana."
+  ]
  },
  {
   "slug": "vitacura",
@@ -37,7 +76,20 @@
   "lat": -33.39,
   "lon": -70.574,
   "resumen": "Comuna residencial y comercial del sector oriente, cercana a Las Condes y Lo Barnechea.",
-  "detalle": "La avenida Vitacura y Alonso de Córdova concentran comercio y servicios."
+  "detalle": "La avenida Vitacura y Alonso de Córdova concentran comercio y servicios.",
+  "tipo": "urbano",
+  "vehiculos_populares": [
+   "honda-cr-v",
+   "subaru-xv",
+   "subaru-forester",
+   "mazda-3"
+  ],
+  "consejos": [
+   "Las plazas de avenida Vitacura se llenan rápido entre 09:00 y 18:00; si llevas el auto al taller, confirma antes si ofrece estacionamiento al cliente.",
+   "Las conexiones desde avenida Vitacura hacia el centro se complican en la tarde; planifica la visita al taller con margen de tiempo.",
+   "Vitacura está cubierta por el Metro y los buses y varias líneas de buses; útil si dejas el vehículo en el taller y vuelves en transporte público.",
+   "Llama antes de viajar: muchos talleres del sector cierran entre 13:00 y 14:30 y no todos abren el fin de semana."
+  ]
  },
  {
   "slug": "lo-barnechea",
@@ -47,7 +99,20 @@
   "lat": -33.352,
   "lon": -70.518,
   "resumen": "Comuna precordillerana del sector oriente, con barrios residenciales y accesos a Farellones.",
-  "detalle": "La avenida Los Trapenses y el camino a Farellones son sus principales ejes viales."
+  "detalle": "La avenida Los Trapenses y el camino a Farellones son sus principales ejes viales.",
+  "tipo": "urbano",
+  "vehiculos_populares": [
+   "toyota-corolla",
+   "hyundai-tucson",
+   "mazda-cx-5",
+   "peugeot-3008"
+  ],
+  "consejos": [
+   "Las plazas de avenida Los Trapenses se llenan rápido entre 09:00 y 18:00; si llevas el auto al taller, confirma antes si ofrece estacionamiento al cliente.",
+   "Las conexiones desde avenida Los Trapenses hacia el centro se complican en la tarde; planifica la visita al taller con margen de tiempo.",
+   "Lo Barnechea está cubierta por el Metro y los buses y varias líneas de buses; útil si dejas el vehículo en el taller y vuelves en transporte público.",
+   "Llama antes de viajar: muchos talleres del sector cierran entre 13:00 y 14:30 y no todos abren el fin de semana."
+  ]
  },
  {
   "slug": "la-reina",
@@ -57,7 +122,20 @@
   "lat": -33.445,
   "lon": -70.54,
   "resumen": "Comuna residencial del sector oriente, entre Ñuñoa, Las Condes y Peñalolén.",
-  "detalle": "Avenida Ossa y Tobalaba conectan la comuna con el resto de Santiago."
+  "detalle": "Avenida Ossa y Tobalaba conectan la comuna con el resto de Santiago.",
+  "tipo": "urbano",
+  "vehiculos_populares": [
+   "honda-civic",
+   "honda-cr-v",
+   "subaru-xv",
+   "subaru-forester"
+  ],
+  "consejos": [
+   "Las plazas de avenida Ossa se llenan rápido entre 09:00 y 18:00; si llevas el auto al taller, confirma antes si ofrece estacionamiento al cliente.",
+   "Las conexiones desde avenida Ossa hacia el centro se complican en la tarde; planifica la visita al taller con margen de tiempo.",
+   "La Reina está cubierta por el Metro y los buses y varias líneas de buses; útil si dejas el vehículo en el taller y vuelves en transporte público.",
+   "Llama antes de viajar: muchos talleres del sector cierran entre 13:00 y 14:30 y no todos abren el fin de semana."
+  ]
  },
  {
   "slug": "macul",
@@ -67,7 +145,20 @@
   "lat": -33.491,
   "lon": -70.598,
   "resumen": "Comuna residencial del sector suroriente, con fuerte presencia de estudiantes y familias.",
-  "detalle": "Avenida Vicuña Mackenna y la línea 4 del Metro cruzan la comuna."
+  "detalle": "Avenida Vicuña Mackenna y la línea 4 del Metro cruzan la comuna.",
+  "tipo": "residencial",
+  "vehiculos_populares": [
+   "hyundai-grand-i10",
+   "kia-morning",
+   "chevrolet-spark",
+   "suzuki-celerio"
+  ],
+  "consejos": [
+   "En Macul, estacionar cerca de Vicuña Mackenna suele ser más sencillo que en comunas céntricas; los talleres típicamente tienen espacio para varios vehículos.",
+   "Vicuña Mackenna suele congestionarse entre 17:30 y 19:30 por el regreso a casa; si entregas o retiras vehículo en el taller, evita esa franja.",
+   "Si no llevas auto al taller, los buses y colectivos de Vicuña Mackenna son alternativas útiles para moverte en Macul.",
+   "Talleres de Macul suelen atender autos familiares y modelos populares; muchos abren el sábado en la mañana, ideal para mantenciones."
+  ]
  },
  {
   "slug": "penalolen",
@@ -77,7 +168,20 @@
   "lat": -33.486,
   "lon": -70.544,
   "resumen": "Comuna del sector oriente que combina barrios residenciales y sectores precordilleranos.",
-  "detalle": "Avenida Grecia, Los Presidentes y la línea 4 del Metro son sus principales accesos."
+  "detalle": "Avenida Grecia, Los Presidentes y la línea 4 del Metro son sus principales accesos.",
+  "tipo": "residencial",
+  "vehiculos_populares": [
+   "hyundai-accent",
+   "nissan-versa",
+   "hyundai-grand-i10",
+   "kia-morning"
+  ],
+  "consejos": [
+   "Las plazas de avenida Grecia son amplias fuera de hora punta; si llevas el auto al taller, confirma si tiene estacionamiento al cliente.",
+   "El taco de Peñalolén se acumula en los ejes viales como avenida Grecia; usar calles paralelas ahorra tiempo cuando vas al taller.",
+   "El transporte público en Peñalolén depende principalmente de buses y, en algunos sectores, del Metro; revisa las rutas antes de viajar.",
+   "En Peñalolén, los talleres de barrio suelen ser más económicos que los del sector oriente; pregunta por repuestos alternativos si el presupuesto apreta."
+  ]
  },
  {
   "slug": "la-florida",
@@ -87,7 +191,20 @@
   "lat": -33.523,
   "lon": -70.577,
   "resumen": "Comuna residencial y comercial del sector suroriente, con alta población y actividad de servicios.",
-  "detalle": "Avenida Vicuña Mackenna, la línea 4 del Metro y el Mall Florida Center marcan su centralidad."
+  "detalle": "Avenida Vicuña Mackenna, la línea 4 del Metro y el Mall Florida Center marcan su centralidad.",
+  "tipo": "residencial",
+  "vehiculos_populares": [
+   "mazda-3",
+   "ford-fiesta",
+   "renault-logan",
+   "chevrolet-sail"
+  ],
+  "consejos": [
+   "En La Florida, estacionar cerca de Vicuña Mackenna suele ser más sencillo que en comunas céntricas; los talleres típicamente tienen espacio para varios vehículos.",
+   "El taco de La Florida se acumula en los ejes viales como Vicuña Mackenna; usar calles paralelas ahorra tiempo cuando vas al taller.",
+   "La Florida tiene cobertura de buses que recorren Vicuña Mackenna; si dejas el vehículo en el taller, puedes volver en transporte público.",
+   "Talleres de La Florida suelen atender autos familiares y modelos populares; muchos abren el sábado en la mañana, ideal para mantenciones."
+  ]
  },
  {
   "slug": "puente-alto",
@@ -97,7 +214,20 @@
   "lat": -33.611,
   "lon": -70.575,
   "resumen": "Comuna más poblada del país, con un centro comercial y de servicios muy activo.",
-  "detalle": "La Plaza de Puente Alto, avenida Concha y Toro y la línea 4 del Metro estructuran la comuna."
+  "detalle": "La Plaza de Puente Alto, avenida Concha y Toro y la línea 4 del Metro estructuran la comuna.",
+  "tipo": "residencial",
+  "vehiculos_populares": [
+   "nissan-versa",
+   "hyundai-grand-i10",
+   "kia-morning",
+   "chevrolet-spark"
+  ],
+  "consejos": [
+   "Barrios residenciales como Puente Alto tienen estacionamiento en calles laterales; revisa las restricciones de permisos residentes antes de dejar el vehículo.",
+   "El tráfico en Puente Alto se concentra en avenida Concha y Toro en hora punta de entrada y salida laboral; fuera de esos bloques la comuna es fluida.",
+   "Puente Alto tiene cobertura de buses que recorren avenida Concha y Toro; si dejas el vehículo en el taller, puedes volver en transporte público.",
+   "Los horarios en Puente Alto varían según el taller; confirma antes de viajar, especialmente si necesitas scanner o diagnóstico electrónico."
+  ]
  },
  {
   "slug": "san-joaquin",
@@ -107,7 +237,20 @@
   "lat": -33.495,
   "lon": -70.628,
   "resumen": "Comuna residencial del sector sur, con tradición industrial y comercial.",
-  "detalle": "Avenida Vicuña Mackenna y la línea 5 del Metro conectan la comuna."
+  "detalle": "Avenida Vicuña Mackenna y la línea 5 del Metro conectan la comuna.",
+  "tipo": "residencial",
+  "vehiculos_populares": [
+   "renault-logan",
+   "chevrolet-sail",
+   "mg-3",
+   "suzuki-swift"
+  ],
+  "consejos": [
+   "Barrios residenciales como San Joaquín tienen estacionamiento en calles laterales; revisa las restricciones de permisos residentes antes de dejar el vehículo.",
+   "El tráfico en San Joaquín se concentra en Vicuña Mackenna en hora punta de entrada y salida laboral; fuera de esos bloques la comuna es fluida.",
+   "San Joaquín tiene cobertura de buses que recorren Vicuña Mackenna; si dejas el vehículo en el taller, puedes volver en transporte público.",
+   "Los horarios en San Joaquín varían según el taller; confirma antes de viajar, especialmente si necesitas scanner o diagnóstico electrónico."
+  ]
  },
  {
   "slug": "san-miguel",
@@ -117,7 +260,20 @@
   "lat": -33.497,
   "lon": -70.651,
   "resumen": "Comuna del sector sur con gran actividad comercial y de servicios.",
-  "detalle": "La Gran Avenida y la línea 2 del Metro son sus ejes principales."
+  "detalle": "La Gran Avenida y la línea 2 del Metro son sus ejes principales.",
+  "tipo": "residencial",
+  "vehiculos_populares": [
+   "hyundai-grand-i10",
+   "kia-morning",
+   "chevrolet-spark",
+   "suzuki-celerio"
+  ],
+  "consejos": [
+   "En San Miguel, estacionar cerca de Gran Avenida suele ser más sencillo que en comunas céntricas; los talleres típicamente tienen espacio para varios vehículos.",
+   "El taco de San Miguel se acumula en los ejes viales como Gran Avenida; usar calles paralelas ahorra tiempo cuando vas al taller.",
+   "San Miguel tiene cobertura de buses que recorren Gran Avenida; si dejas el vehículo en el taller, puedes volver en transporte público.",
+   "Talleres de San Miguel suelen atender autos familiares y modelos populares; muchos abren el sábado en la mañana, ideal para mantenciones."
+  ]
  },
  {
   "slug": "san-ramon",
@@ -127,7 +283,20 @@
   "lat": -33.536,
   "lon": -70.642,
   "resumen": "Comuna residencial del sector sur, limítrofe con La Granja y San Joaquín.",
-  "detalle": "Avenida Santa Rosa y sus conexiones con Gran Avenida facilitan el acceso."
+  "detalle": "Avenida Santa Rosa y sus conexiones con Gran Avenida facilitan el acceso.",
+  "tipo": "residencial",
+  "vehiculos_populares": [
+   "hyundai-accent",
+   "nissan-versa",
+   "hyundai-grand-i10",
+   "kia-morning"
+  ],
+  "consejos": [
+   "Las plazas de Santa Rosa son amplias fuera de hora punta; si llevas el auto al taller, confirma si tiene estacionamiento al cliente.",
+   "El taco de San Ramón se acumula en los ejes viales como Santa Rosa; usar calles paralelas ahorra tiempo cuando vas al taller.",
+   "El transporte público en San Ramón depende principalmente de buses y, en algunos sectores, del Metro; revisa las rutas antes de viajar.",
+   "En San Ramón, los talleres de barrio suelen ser más económicos que los del sector oriente; pregunta por repuestos alternativos si el presupuesto apreta."
+  ]
  },
  {
   "slug": "la-pintana",
@@ -137,7 +306,20 @@
   "lat": -33.583,
   "lon": -70.634,
   "resumen": "Comuna del sector sur con barrios residenciales y sectores de expansión urbana.",
-  "detalle": "Avenida Santa Rosa y el eje de la Ruta 5 Sur conectan la comuna."
+  "detalle": "Avenida Santa Rosa y el eje de la Ruta 5 Sur conectan la comuna.",
+  "tipo": "residencial",
+  "vehiculos_populares": [
+   "suzuki-swift",
+   "kia-rio",
+   "hyundai-accent",
+   "nissan-versa"
+  ],
+  "consejos": [
+   "Barrios residenciales como La Pintana tienen estacionamiento en calles laterales; revisa las restricciones de permisos residentes antes de dejar el vehículo.",
+   "Santa Rosa suele congestionarse entre 17:30 y 19:30 por el regreso a casa; si entregas o retiras vehículo en el taller, evita esa franja.",
+   "El transporte público en La Pintana depende principalmente de buses y, en algunos sectores, del Metro; revisa las rutas antes de viajar.",
+   "Los horarios en La Pintana varían según el taller; confirma antes de viajar, especialmente si necesitas scanner o diagnóstico electrónico."
+  ]
  },
  {
   "slug": "la-granja",
@@ -147,7 +329,20 @@
   "lat": -33.537,
   "lon": -70.622,
   "resumen": "Comuna residencial del sector sur, cercana a La Pintana y San Ramón.",
-  "detalle": "Avenida Santa Rosa y Amunátegui son sus principales vías."
+  "detalle": "Avenida Santa Rosa y Amunátegui son sus principales vías.",
+  "tipo": "residencial",
+  "vehiculos_populares": [
+   "suzuki-baleno",
+   "volkswagen-gol",
+   "mg-zs",
+   "peugeot-208"
+  ],
+  "consejos": [
+   "Las plazas de Santa Rosa son amplias fuera de hora punta; si llevas el auto al taller, confirma si tiene estacionamiento al cliente.",
+   "El taco de La Granja se acumula en los ejes viales como Santa Rosa; usar calles paralelas ahorra tiempo cuando vas al taller.",
+   "El transporte público en La Granja depende principalmente de buses y, en algunos sectores, del Metro; revisa las rutas antes de viajar.",
+   "En La Granja, los talleres de barrio suelen ser más económicos que los del sector oriente; pregunta por repuestos alternativos si el presupuesto apreta."
+  ]
  },
  {
   "slug": "la-cisterna",
@@ -157,7 +352,20 @@
   "lat": -33.531,
   "lon": -70.661,
   "resumen": "Comuna del sector sur con un importante terminal de buses y actividad comercial.",
-  "detalle": "La Gran Avenida y la línea 2 del Metro, con combinación a la línea 4A, la conectan."
+  "detalle": "La Gran Avenida y la línea 2 del Metro, con combinación a la línea 4A, la conectan.",
+  "tipo": "residencial",
+  "vehiculos_populares": [
+   "kia-rio",
+   "hyundai-accent",
+   "nissan-versa",
+   "hyundai-grand-i10"
+  ],
+  "consejos": [
+   "En La Cisterna, estacionar cerca de Gran Avenida suele ser más sencillo que en comunas céntricas; los talleres típicamente tienen espacio para varios vehículos.",
+   "Gran Avenida suele congestionarse entre 17:30 y 19:30 por el regreso a casa; si entregas o retiras vehículo en el taller, evita esa franja.",
+   "Si no llevas auto al taller, los buses y colectivos de Gran Avenida son alternativas útiles para moverte en La Cisterna.",
+   "Talleres de La Cisterna suelen atender autos familiares y modelos populares; muchos abren el sábado en la mañana, ideal para mantenciones."
+  ]
  },
  {
   "slug": "el-bosque",
@@ -167,7 +375,20 @@
   "lat": -33.567,
   "lon": -70.675,
   "resumen": "Comuna residencial del sector sur, con eje comercial en Gran Avenida.",
-  "detalle": "La Gran Avenida y la avenida Padre Hurtado articulan el acceso."
+  "detalle": "La Gran Avenida y la avenida Padre Hurtado articulan el acceso.",
+  "tipo": "residencial",
+  "vehiculos_populares": [
+   "suzuki-celerio",
+   "suzuki-baleno",
+   "volkswagen-gol",
+   "mg-zs"
+  ],
+  "consejos": [
+   "En El Bosque, estacionar cerca de Gran Avenida suele ser más sencillo que en comunas céntricas; los talleres típicamente tienen espacio para varios vehículos.",
+   "Gran Avenida suele congestionarse entre 17:30 y 19:30 por el regreso a casa; si entregas o retiras vehículo en el taller, evita esa franja.",
+   "Si no llevas auto al taller, los buses y colectivos de Gran Avenida son alternativas útiles para moverte en El Bosque.",
+   "Talleres de El Bosque suelen atender autos familiares y modelos populares; muchos abren el sábado en la mañana, ideal para mantenciones."
+  ]
  },
  {
   "slug": "san-bernardo",
@@ -177,7 +398,20 @@
   "lat": -33.592,
   "lon": -70.7,
   "resumen": "Comuna del sur de Santiago con actividad industrial, comercial y residencial.",
-  "detalle": "La Ruta 5 Sur, Gran Avenida y el tren a Nos marcan su conectividad."
+  "detalle": "La Ruta 5 Sur, Gran Avenida y el tren a Nos marcan su conectividad.",
+  "tipo": "industrial",
+  "vehiculos_populares": [
+   "toyota-corolla",
+   "renault-logan",
+   "ford-ecosport",
+   "renault-duster"
+  ],
+  "consejos": [
+   "Estacionar en las zonas industriales de San Bernardo es más fácil que en sector céntrico; los talleres suelen tener patio amplio.",
+   "El taco en San Bernardo no es solo de autos particulares, sino de camiones y flotas; revisa el horario de los turnos industriales antes de viajar.",
+   "El transporte público en San Bernardo es limitado por la dispersión de las zonas industriales; coordina traslado si dejas el vehículo.",
+   "En San Bernardo, algunos talleres ofrecen planes de mantención para flotas; útil si tienes varios vehículos comerciales."
+  ]
  },
  {
   "slug": "lo-espejo",
@@ -187,7 +421,20 @@
   "lat": -33.523,
   "lon": -70.69,
   "resumen": "Comuna residencial del sector surponiente, cercana a Cerrillos y La Cisterna.",
-  "detalle": "La Autopista Central y avenida Lo Espejo facilitan la conexión."
+  "detalle": "La Autopista Central y avenida Lo Espejo facilitan la conexión.",
+  "tipo": "residencial",
+  "vehiculos_populares": [
+   "chevrolet-spark",
+   "suzuki-celerio",
+   "suzuki-baleno",
+   "volkswagen-gol"
+  ],
+  "consejos": [
+   "Barrios residenciales como Lo Espejo tienen estacionamiento en calles laterales; revisa las restricciones de permisos residentes antes de dejar el vehículo.",
+   "El tráfico en Lo Espejo se concentra en avenida Lo Espejo en hora punta de entrada y salida laboral; fuera de esos bloques la comuna es fluida.",
+   "Lo Espejo tiene cobertura de buses que recorren avenida Lo Espejo; si dejas el vehículo en el taller, puedes volver en transporte público.",
+   "Los horarios en Lo Espejo varían según el taller; confirma antes de viajar, especialmente si necesitas scanner o diagnóstico electrónico."
+  ]
  },
  {
   "slug": "estacion-central",
@@ -197,7 +444,20 @@
   "lat": -33.459,
   "lon": -70.697,
   "resumen": "Comuna pericentral con el principal terminal de buses y ferrocarriles del país.",
-  "detalle": "La Alameda, avenida Lib. Bernardo O'Higgins y la línea 1 del Metro son sus ejes."
+  "detalle": "La Alameda, avenida Lib. Bernardo O'Higgins y la línea 1 del Metro son sus ejes.",
+  "tipo": "industrial",
+  "vehiculos_populares": [
+   "volkswagen-gol",
+   "hyundai-tucson",
+   "nissan-kicks",
+   "peugeot-3008"
+  ],
+  "consejos": [
+   "En Estación Central, los talleres suelen tener amplios espacios para vehículos comerciales y camionetas por la cantidad de flotas que circulan.",
+   "El taco en Estación Central no es solo de autos particulares, sino de camiones y flotas; revisa el horario de los turnos industriales antes de viajar.",
+   "Estación Central tiene cobertura de buses pero las zonas industriales suelen estar lejos de las paradas; conviene ir en auto o coordinar con el taller.",
+   "Talleres de Estación Central suelen especializarse en mecánica diésel, flotas y camionetas; pregunta por experiencia con tu vehículo comercial."
+  ]
  },
  {
   "slug": "pudahuel",
@@ -207,7 +467,20 @@
   "lat": -33.44,
   "lon": -70.744,
   "resumen": "Comuna del sector poniente que alberga el aeropuerto internacional de Santiago.",
-  "detalle": "La Ruta 68, avenida Américo Vespucio y la línea 1 del Metro conectan la comuna."
+  "detalle": "La Ruta 68, avenida Américo Vespucio y la línea 1 del Metro conectan la comuna.",
+  "tipo": "industrial",
+  "vehiculos_populares": [
+   "honda-cr-v",
+   "toyota-corolla",
+   "renault-logan",
+   "ford-ecosport"
+  ],
+  "consejos": [
+   "Las zonas industriales de Pudahuel tienen estacionamiento amplio; el reto está en el tráfico de camiones y vehículos de carga.",
+   "El tráfico en Pudahuel se concentra en Ruta 68 por la cantidad de camiones; evita las horas de entrada y salida de turnos industriales.",
+   "Pudahuel tiene cobertura de buses pero las zonas industriales suelen estar lejos de las paradas; conviene ir en auto o coordinar con el taller.",
+   "Talleres de zonas industriales como Pudahuel suelen atender camionetas, vans y vehículos comerciales; agenda con anticipación por la demanda."
+  ]
  },
  {
   "slug": "lo-prado",
@@ -217,7 +490,20 @@
   "lat": -33.444,
   "lon": -70.725,
   "resumen": "Comuna residencial del sector poniente, cercana a Estación Central y Cerro Navia.",
-  "detalle": "Avenida San Pablo y la línea 1 del Metro facilitan el acceso."
+  "detalle": "Avenida San Pablo y la línea 1 del Metro facilitan el acceso.",
+  "tipo": "residencial",
+  "vehiculos_populares": [
+   "renault-logan",
+   "chevrolet-sail",
+   "mg-3",
+   "suzuki-swift"
+  ],
+  "consejos": [
+   "Barrios residenciales como Lo Prado tienen estacionamiento en calles laterales; revisa las restricciones de permisos residentes antes de dejar el vehículo.",
+   "El tráfico en Lo Prado se concentra en avenida San Pablo en hora punta de entrada y salida laboral; fuera de esos bloques la comuna es fluida.",
+   "Lo Prado tiene cobertura de buses que recorren avenida San Pablo; si dejas el vehículo en el taller, puedes volver en transporte público.",
+   "Los horarios en Lo Prado varían según el taller; confirma antes de viajar, especialmente si necesitas scanner o diagnóstico electrónico."
+  ]
  },
  {
   "slug": "cerro-navia",
@@ -227,7 +513,20 @@
   "lat": -33.422,
   "lon": -70.735,
   "resumen": "Comuna del sector poniente, con barrios residenciales junto al río Mapocho.",
-  "detalle": "Avenida Dorsal y la Ruta 68 conectan la comuna con el resto de Santiago."
+  "detalle": "Avenida Dorsal y la Ruta 68 conectan la comuna con el resto de Santiago.",
+  "tipo": "residencial",
+  "vehiculos_populares": [
+   "kia-morning",
+   "chevrolet-spark",
+   "suzuki-celerio",
+   "suzuki-baleno"
+  ],
+  "consejos": [
+   "Las plazas de avenida Dorsal son amplias fuera de hora punta; si llevas el auto al taller, confirma si tiene estacionamiento al cliente.",
+   "El taco de Cerro Navia se acumula en los ejes viales como avenida Dorsal; usar calles paralelas ahorra tiempo cuando vas al taller.",
+   "El transporte público en Cerro Navia depende principalmente de buses y, en algunos sectores, del Metro; revisa las rutas antes de viajar.",
+   "En Cerro Navia, los talleres de barrio suelen ser más económicos que los del sector oriente; pregunta por repuestos alternativos si el presupuesto apreta."
+  ]
  },
  {
   "slug": "renca",
@@ -237,7 +536,20 @@
   "lat": -33.403,
   "lon": -70.728,
   "resumen": "Comuna del sector norte, con cerros, barrios residenciales y zonas industriales.",
-  "detalle": "Avenida Presidente Riesco y la Ruta 5 Norte son sus principales accesos."
+  "detalle": "Avenida Presidente Riesco y la Ruta 5 Norte son sus principales accesos.",
+  "tipo": "industrial",
+  "vehiculos_populares": [
+   "honda-cr-v",
+   "toyota-corolla",
+   "renault-logan",
+   "ford-ecosport"
+  ],
+  "consejos": [
+   "En Renca, los talleres suelen tener amplios espacios para vehículos comerciales y camionetas por la cantidad de flotas que circulan.",
+   "Presidente Riesco en Renca suele tener flujo pesado entre 06:00 y 08:00 y al final de la tarde; maneja con precaución por vehículos de carga.",
+   "Si dejas tu vehículo comercial en un taller de Renca, asegúrate de tener traslado coordinado por la ubicación de las zonas industriales.",
+   "Talleres de Renca suelen especializarse en mecánica diésel, flotas y camionetas; pregunta por experiencia con tu vehículo comercial."
+  ]
  },
  {
   "slug": "quilicura",
@@ -247,7 +559,20 @@
   "lat": -33.36,
   "lon": -70.73,
   "resumen": "Comuna del sector norte con parques industriales y nuevos barrios residenciales.",
-  "detalle": "La Ruta 5 Norte, avenida Matta y Américo Vespucio articulan la comuna."
+  "detalle": "La Ruta 5 Norte, avenida Matta y Américo Vespucio articulan la comuna.",
+  "tipo": "industrial",
+  "vehiculos_populares": [
+   "honda-cr-v",
+   "toyota-corolla",
+   "renault-logan",
+   "ford-ecosport"
+  ],
+  "consejos": [
+   "Las zonas industriales de Quilicura tienen estacionamiento amplio; el reto está en el tráfico de camiones y vehículos de carga.",
+   "El tráfico en Quilicura se concentra en Américo Vespucio por la cantidad de camiones; evita las horas de entrada y salida de turnos industriales.",
+   "Quilicura tiene cobertura de buses pero las zonas industriales suelen estar lejos de las paradas; conviene ir en auto o coordinar con el taller.",
+   "Talleres de zonas industriales como Quilicura suelen atender camionetas, vans y vehículos comerciales; agenda con anticipación por la demanda."
+  ]
  },
  {
   "slug": "conchali",
@@ -257,7 +582,20 @@
   "lat": -33.384,
   "lon": -70.675,
   "resumen": "Comuna del sector norte, con actividad comercial en torno a avenida Independencia.",
-  "detalle": "Avenida Independencia y la línea 2 del Metro conectan la comuna."
+  "detalle": "Avenida Independencia y la línea 2 del Metro conectan la comuna.",
+  "tipo": "residencial",
+  "vehiculos_populares": [
+   "mg-3",
+   "suzuki-swift",
+   "kia-rio",
+   "hyundai-accent"
+  ],
+  "consejos": [
+   "Las plazas de Independencia son amplias fuera de hora punta; si llevas el auto al taller, confirma si tiene estacionamiento al cliente.",
+   "El taco de Conchalí se acumula en los ejes viales como Independencia; usar calles paralelas ahorra tiempo cuando vas al taller.",
+   "El transporte público en Conchalí depende principalmente de buses y, en algunos sectores, del Metro; revisa las rutas antes de viajar.",
+   "En Conchalí, los talleres de barrio suelen ser más económicos que los del sector oriente; pregunta por repuestos alternativos si el presupuesto apreta."
+  ]
  },
  {
   "slug": "independencia",
@@ -267,7 +605,20 @@
   "lat": -33.415,
   "lon": -70.664,
   "resumen": "Comuna pericentral del sector norte, con comercio, servicios y el hipódromo.",
-  "detalle": "Avenida Independencia y la línea 2 del Metro son sus ejes principales."
+  "detalle": "Avenida Independencia y la línea 2 del Metro son sus ejes principales.",
+  "tipo": "urbano",
+  "vehiculos_populares": [
+   "honda-civic",
+   "honda-cr-v",
+   "subaru-xv",
+   "subaru-forester"
+  ],
+  "consejos": [
+   "Independencia tiene alta densidad comercial en Independencia, por lo que estacionar en la vía suele ser complicado; busca estacionamientos pagados o calles laterales con permiso.",
+   "Las conexiones desde Independencia hacia el centro se complican en la tarde; planifica la visita al taller con margen de tiempo.",
+   "El transporte público de Independencia incluye buses que recorren Independencia; revisa la app de RED o Google Maps para planificar el viaje sin auto.",
+   "Los talleres de Independencia suelen atender de lunes a viernes en horario continuo y algunos abren el sábado en la mañana. Agenda con anticipación por la alta demanda."
+  ]
  },
  {
   "slug": "recoleta",
@@ -277,7 +628,20 @@
   "lat": -33.405,
   "lon": -70.64,
   "resumen": "Comuna del sector norte con barrios históricos, comercio y el cementerio general.",
-  "detalle": "Avenida Recoleta y la línea 2 del Metro articulan la comuna."
+  "detalle": "Avenida Recoleta y la línea 2 del Metro articulan la comuna.",
+  "tipo": "urbano",
+  "vehiculos_populares": [
+   "hyundai-tucson",
+   "mazda-cx-5",
+   "peugeot-3008",
+   "honda-civic"
+  ],
+  "consejos": [
+   "Estacionar en avenida Recoleta requiere atención a la señalética: muchas calles tienen restricción por horario o permisos de residente.",
+   "El taco en Recoleta se concentra en avenida Recoleta entre 17:30 y 19:30; si vas al taller, programa la visita después de las 10:00 o antes de las 16:30.",
+   "El transporte público de Recoleta incluye buses que recorren avenida Recoleta; revisa la app de RED o Google Maps para planificar el viaje sin auto.",
+   "Talleres de Recoleta suelen trabajar marcas premium y modelos modernos; confirma si atienden tu marca y año antes de agendar."
+  ]
  },
  {
   "slug": "huechuraba",
@@ -287,7 +651,20 @@
   "lat": -33.37,
   "lon": -70.636,
   "resumen": "Comuna del sector norte con centros empresariales y barrios residenciales.",
-  "detalle": "Avenida Américo Vespucio y Pedro Fontova son sus principales accesos."
+  "detalle": "Avenida Américo Vespucio y Pedro Fontova son sus principales accesos.",
+  "tipo": "residencial",
+  "vehiculos_populares": [
+   "mazda-3",
+   "ford-fiesta",
+   "renault-logan",
+   "chevrolet-sail"
+  ],
+  "consejos": [
+   "En Huechuraba, estacionar cerca de Américo Vespucio suele ser más sencillo que en comunas céntricas; los talleres típicamente tienen espacio para varios vehículos.",
+   "El taco de Huechuraba se acumula en los ejes viales como Américo Vespucio; usar calles paralelas ahorra tiempo cuando vas al taller.",
+   "Huechuraba tiene cobertura de buses que recorren Américo Vespucio; si dejas el vehículo en el taller, puedes volver en transporte público.",
+   "Talleres de Huechuraba suelen atender autos familiares y modelos populares; muchos abren el sábado en la mañana, ideal para mantenciones."
+  ]
  },
  {
   "slug": "maipu",
@@ -297,7 +674,20 @@
   "lat": -33.51,
   "lon": -70.757,
   "resumen": "Comuna del sector poniente con alta población, comercio y servicios.",
-  "detalle": "Avenida Pajaritos, la línea 5 del Metro y la Ruta 78 estructuran la comuna."
+  "detalle": "Avenida Pajaritos, la línea 5 del Metro y la Ruta 78 estructuran la comuna.",
+  "tipo": "residencial",
+  "vehiculos_populares": [
+   "peugeot-208",
+   "toyota-yaris",
+   "mazda-3",
+   "ford-fiesta"
+  ],
+  "consejos": [
+   "Las plazas de Pajaritos son amplias fuera de hora punta; si llevas el auto al taller, confirma si tiene estacionamiento al cliente.",
+   "El taco de Maipú se acumula en los ejes viales como Pajaritos; usar calles paralelas ahorra tiempo cuando vas al taller.",
+   "El transporte público en Maipú depende principalmente de buses y, en algunos sectores, del Metro; revisa las rutas antes de viajar.",
+   "En Maipú, los talleres de barrio suelen ser más económicos que los del sector oriente; pregunta por repuestos alternativos si el presupuesto apreta."
+  ]
  },
  {
   "slug": "colina",
@@ -307,7 +697,20 @@
   "lat": -33.2,
   "lon": -70.675,
   "resumen": "Comuna del sector norte en plena expansión residencial e industrial.",
-  "detalle": "La Autopista Los Libertadores y la Ruta 5 Norte conectan la comuna."
+  "detalle": "La Autopista Los Libertadores y la Ruta 5 Norte conectan la comuna.",
+  "tipo": "periferico",
+  "vehiculos_populares": [
+   "chevrolet-sail",
+   "renault-logan",
+   "nissan-versa",
+   "ford-ecosport"
+  ],
+  "consejos": [
+   "Estacionar en Autopista Los Libertadores suele ser más fácil que en comunas urbanas; el reto es coordinar el viaje de ida y vuelta desde Santiago.",
+   "Autopista Los Libertadores es el eje principal hacia Colina; revisa el estado del camino antes de viajar, especialmente en invierno o tras lluvias.",
+   "Colina no tiene cobertura directa de Metro; depende de buses interurbanos y servicios como el Metrotren. Coordina traslado si dejas el auto.",
+   "En Colina, algunos talleres ofrecen servicio de grúa o traslado desde Santiago; pregunta por el costo antes de aceptar el servicio."
+  ]
  },
  {
   "slug": "cerrillos",
@@ -317,7 +720,20 @@
   "lat": -33.5,
   "lon": -70.716,
   "resumen": "Comuna del sector poniente con parques industriales, comercio y el Parque Bicentenario.",
-  "detalle": "Avenida Pedro Aguirre Cerda y la línea 6 del Metro facilitan el acceso."
+  "detalle": "Avenida Pedro Aguirre Cerda y la línea 6 del Metro facilitan el acceso.",
+  "tipo": "residencial",
+  "vehiculos_populares": [
+   "mg-3",
+   "suzuki-swift",
+   "kia-rio",
+   "hyundai-accent"
+  ],
+  "consejos": [
+   "Las plazas de Pedro Aguirre Cerda son amplias fuera de hora punta; si llevas el auto al taller, confirma si tiene estacionamiento al cliente.",
+   "El taco de Cerrillos se acumula en los ejes viales como Pedro Aguirre Cerda; usar calles paralelas ahorra tiempo cuando vas al taller.",
+   "El transporte público en Cerrillos depende principalmente de buses y, en algunos sectores, del Metro; revisa las rutas antes de viajar.",
+   "En Cerrillos, los talleres de barrio suelen ser más económicos que los del sector oriente; pregunta por repuestos alternativos si el presupuesto apreta."
+  ]
  },
  {
   "slug": "quinta-normal",
@@ -327,7 +743,20 @@
   "lat": -33.428,
   "lon": -70.698,
   "resumen": "Comuna pericentral del sector poniente, conocida por su parque y museos.",
-  "detalle": "Avenida Matucana y la línea 5 del Metro conectan la comuna."
+  "detalle": "Avenida Matucana y la línea 5 del Metro conectan la comuna.",
+  "tipo": "residencial",
+  "vehiculos_populares": [
+   "nissan-versa",
+   "hyundai-grand-i10",
+   "kia-morning",
+   "chevrolet-spark"
+  ],
+  "consejos": [
+   "Barrios residenciales como Quinta Normal tienen estacionamiento en calles laterales; revisa las restricciones de permisos residentes antes de dejar el vehículo.",
+   "Matucana suele congestionarse entre 17:30 y 19:30 por el regreso a casa; si entregas o retiras vehículo en el taller, evita esa franja.",
+   "El transporte público en Quinta Normal depende principalmente de buses y, en algunos sectores, del Metro; revisa las rutas antes de viajar.",
+   "Los horarios en Quinta Normal varían según el taller; confirma antes de viajar, especialmente si necesitas scanner o diagnóstico electrónico."
+  ]
  },
  {
   "slug": "pirque",
@@ -337,7 +766,20 @@
   "lat": -33.635,
   "lon": -70.575,
   "resumen": "Comuna precordillerana de la provincia Cordillera, con viñas y sectores rurales.",
-  "detalle": "La Ruta 63 y el camino a El Principal conectan Pirque con Puente Alto."
+  "detalle": "La Ruta 63 y el camino a El Principal conectan Pirque con Puente Alto.",
+  "tipo": "periferico",
+  "vehiculos_populares": [
+   "chevrolet-sail",
+   "renault-logan",
+   "nissan-versa",
+   "ford-ecosport"
+  ],
+  "consejos": [
+   "En Pirque, los talleres suelen tener espacio amplio para estacionar; el desafío está en la distancia desde el centro, no en encontrar dónde dejar el auto.",
+   "El taco no es el problema en Pirque, pero la distancia desde el centro hace que el viaje tome más de una hora fuera de hora punta.",
+   "Si dejas el vehículo en un taller de Pirque, conviene coordinar traslado con anticipación por la distancia y la cobertura limitada de transporte público.",
+   "Talleres de Pirque suelen atender camionetas, SUV y vehículos comerciales por las características rurales de la zona."
+  ]
  },
  {
   "slug": "san-jose-de-maipo",
@@ -347,7 +789,20 @@
   "lat": -33.64,
   "lon": -70.352,
   "resumen": "Comuna cordillerana que da acceso al Cajón del Maipo y a los centros de montaña.",
-  "detalle": "La Ruta G-345 sigue el curso del río Maipo desde Puente Alto."
+  "detalle": "La Ruta G-345 sigue el curso del río Maipo desde Puente Alto.",
+  "tipo": "periferico",
+  "vehiculos_populares": [
+   "mg-zs",
+   "hyundai-tucson",
+   "toyota-corolla",
+   "peugeot-208"
+  ],
+  "consejos": [
+   "Estacionar en Ruta G-345 suele ser más fácil que en comunas urbanas; el reto es coordinar el viaje de ida y vuelta desde Santiago.",
+   "Ruta G-345 es el eje principal hacia San José de Maipo; revisa el estado del camino antes de viajar, especialmente en invierno o tras lluvias.",
+   "San José de Maipo no tiene cobertura directa de Metro; depende de buses interurbanos y servicios como el Metrotren. Coordina traslado si dejas el auto.",
+   "En San José de Maipo, algunos talleres ofrecen servicio de grúa o traslado desde Santiago; pregunta por el costo antes de aceptar el servicio."
+  ]
  },
  {
   "slug": "buin",
@@ -357,7 +812,20 @@
   "lat": -33.732,
   "lon": -70.742,
   "resumen": "Comuna agrícola y residencial de la provincia de Maipo, con crecimiento urbano.",
-  "detalle": "La Ruta 5 Sur y el acceso por avenida San Martín ordenan su conectividad."
+  "detalle": "La Ruta 5 Sur y el acceso por avenida San Martín ordenan su conectividad.",
+  "tipo": "periferico",
+  "vehiculos_populares": [
+   "chevrolet-sail",
+   "renault-logan",
+   "nissan-versa",
+   "ford-ecosport"
+  ],
+  "consejos": [
+   "Estacionar en Ruta 5 Sur suele ser más fácil que en comunas urbanas; el reto es coordinar el viaje de ida y vuelta desde Santiago.",
+   "Las rutas a Buin por Ruta 5 Sur pueden tener tráfico intermitente por camiones y vehículos agrícolas; maneja con precaución y revisa el estado del camino.",
+   "Si dejas el vehículo en un taller de Buin, conviene coordinar traslado con anticipación por la distancia y la cobertura limitada de transporte público.",
+   "En Buin, algunos talleres ofrecen servicio de grúa o traslado desde Santiago; pregunta por el costo antes de aceptar el servicio."
+  ]
  },
  {
   "slug": "calera-de-tango",
@@ -367,7 +835,20 @@
   "lat": -33.63,
   "lon": -70.78,
   "resumen": "Comuna semirrural de la provincia de Maipo, con parcelas y barrios residenciales.",
-  "detalle": "El camino a Calera de Tango y la Ruta 78 conectan con San Bernardo y Santiago."
+  "detalle": "El camino a Calera de Tango y la Ruta 78 conectan con San Bernardo y Santiago.",
+  "tipo": "periferico",
+  "vehiculos_populares": [
+   "hyundai-tucson",
+   "toyota-corolla",
+   "peugeot-208",
+   "chevrolet-sail"
+  ],
+  "consejos": [
+   "Barrios periféricos como Calera de Tango tienen poco problema de estacionamiento, pero los caminos rurales requieren cuidado extra con el vehículo.",
+   "Las rutas a Calera de Tango por camino a Calera de Tango pueden tener tráfico intermitente por camiones y vehículos agrícolas; maneja con precaución y revisa el estado del camino.",
+   "El transporte público en Calera de Tango es limitado; muchos conductores prefieren usar vehículo propio o coordinar grúa con el taller.",
+   "Talleres de zonas periféricas como Calera de Tango suelen especializarse en mecánica diésel y revisión técnica; agenda con anticipación."
+  ]
  },
  {
   "slug": "paine",
@@ -377,7 +858,20 @@
   "lat": -33.808,
   "lon": -70.74,
   "resumen": "Comuna del extremo sur de la Región Metropolitana, con actividad agrícola y residencial.",
-  "detalle": "La Ruta 5 Sur es el principal eje de conexión con Santiago."
+  "detalle": "La Ruta 5 Sur es el principal eje de conexión con Santiago.",
+  "tipo": "periferico",
+  "vehiculos_populares": [
+   "peugeot-208",
+   "chevrolet-sail",
+   "renault-logan",
+   "nissan-versa"
+  ],
+  "consejos": [
+   "En Paine, los talleres suelen tener espacio amplio para estacionar; el desafío está en la distancia desde el centro, no en encontrar dónde dejar el auto.",
+   "El taco no es el problema en Paine, pero la distancia desde el centro hace que el viaje tome más de una hora fuera de hora punta.",
+   "Si dejas el vehículo en un taller de Paine, conviene coordinar traslado con anticipación por la distancia y la cobertura limitada de transporte público.",
+   "Talleres de Paine suelen atender camionetas, SUV y vehículos comerciales por las características rurales de la zona."
+  ]
  },
  {
   "slug": "lampa",
@@ -387,7 +881,20 @@
   "lat": -33.286,
   "lon": -70.876,
   "resumen": "Comuna del sector norte con fuerte crecimiento inmobiliario e industrial.",
-  "detalle": "La Ruta 5 Norte y la Autopista Los Libertadores conectan la comuna."
+  "detalle": "La Ruta 5 Norte y la Autopista Los Libertadores conectan la comuna.",
+  "tipo": "periferico",
+  "vehiculos_populares": [
+   "volkswagen-gol",
+   "mg-zs",
+   "hyundai-tucson",
+   "toyota-corolla"
+  ],
+  "consejos": [
+   "Barrios periféricos como Lampa tienen poco problema de estacionamiento, pero los caminos rurales requieren cuidado extra con el vehículo.",
+   "Las rutas a Lampa por Ruta 5 Norte pueden tener tráfico intermitente por camiones y vehículos agrícolas; maneja con precaución y revisa el estado del camino.",
+   "El transporte público en Lampa es limitado; muchos conductores prefieren usar vehículo propio o coordinar grúa con el taller.",
+   "Talleres de zonas periféricas como Lampa suelen especializarse en mecánica diésel y revisión técnica; agenda con anticipación."
+  ]
  },
  {
   "slug": "tiltil",
@@ -397,7 +904,20 @@
   "lat": -33.083,
   "lon": -70.927,
   "resumen": "Comuna rural del norte de la región, con localidades históricas y actividad minera.",
-  "detalle": "La Ruta 5 Norte es la vía principal de acceso."
+  "detalle": "La Ruta 5 Norte es la vía principal de acceso.",
+  "tipo": "periferico",
+  "vehiculos_populares": [
+   "chevrolet-sail",
+   "renault-logan",
+   "nissan-versa",
+   "ford-ecosport"
+  ],
+  "consejos": [
+   "Estacionar en Ruta 5 Norte suele ser más fácil que en comunas urbanas; el reto es coordinar el viaje de ida y vuelta desde Santiago.",
+   "Ruta 5 Norte es el eje principal hacia Tiltil; revisa el estado del camino antes de viajar, especialmente en invierno o tras lluvias.",
+   "Tiltil no tiene cobertura directa de Metro; depende de buses interurbanos y servicios como el Metrotren. Coordina traslado si dejas el auto.",
+   "En Tiltil, algunos talleres ofrecen servicio de grúa o traslado desde Santiago; pregunta por el costo antes de aceptar el servicio."
+  ]
  },
  {
   "slug": "talagante",
@@ -407,7 +927,20 @@
   "lat": -33.664,
   "lon": -70.928,
   "resumen": "Capital de la provincia de Talagante, con comercio, servicios y tradición agrícola.",
-  "detalle": "La Ruta 78 y avenida Bernardo O'Higgins conectan la comuna."
+  "detalle": "La Ruta 78 y avenida Bernardo O'Higgins conectan la comuna.",
+  "tipo": "periferico",
+  "vehiculos_populares": [
+   "peugeot-208",
+   "chevrolet-sail",
+   "renault-logan",
+   "nissan-versa"
+  ],
+  "consejos": [
+   "Estacionar en Ruta 78 suele ser más fácil que en comunas urbanas; el reto es coordinar el viaje de ida y vuelta desde Santiago.",
+   "Ruta 78 es el eje principal hacia Talagante; revisa el estado del camino antes de viajar, especialmente en invierno o tras lluvias.",
+   "Talagante no tiene cobertura directa de Metro; depende de buses interurbanos y servicios como el Metrotren. Coordina traslado si dejas el auto.",
+   "En Talagante, algunos talleres ofrecen servicio de grúa o traslado desde Santiago; pregunta por el costo antes de aceptar el servicio."
+  ]
  },
  {
   "slug": "el-monte",
@@ -417,7 +950,20 @@
   "lat": -33.68,
   "lon": -71.017,
   "resumen": "Comuna de la provincia de Talagante, con barrios residenciales y campos agrícolas.",
-  "detalle": "La Ruta 78 y el camino a El Monte facilitan el acceso."
+  "detalle": "La Ruta 78 y el camino a El Monte facilitan el acceso.",
+  "tipo": "periferico",
+  "vehiculos_populares": [
+   "mg-zs",
+   "hyundai-tucson",
+   "toyota-corolla",
+   "peugeot-208"
+  ],
+  "consejos": [
+   "En El Monte, los talleres suelen tener espacio amplio para estacionar; el desafío está en la distancia desde el centro, no en encontrar dónde dejar el auto.",
+   "El taco no es el problema en El Monte, pero la distancia desde el centro hace que el viaje tome más de una hora fuera de hora punta.",
+   "Si dejas el vehículo en un taller de El Monte, conviene coordinar traslado con anticipación por la distancia y la cobertura limitada de transporte público.",
+   "Talleres de El Monte suelen atender camionetas, SUV y vehículos comerciales por las características rurales de la zona."
+  ]
  },
  {
   "slug": "isla-de-maipo",
@@ -427,7 +973,20 @@
   "lat": -33.753,
   "lon": -70.885,
   "resumen": "Comuna agrícola y vitivinícola de la provincia de Talagante.",
-  "detalle": "La Ruta 78 y los caminos rurales la conectan con Talagante y Santiago."
+  "detalle": "La Ruta 78 y los caminos rurales la conectan con Talagante y Santiago.",
+  "tipo": "periferico",
+  "vehiculos_populares": [
+   "volkswagen-gol",
+   "mg-zs",
+   "hyundai-tucson",
+   "toyota-corolla"
+  ],
+  "consejos": [
+   "En Isla de Maipo, los talleres suelen tener espacio amplio para estacionar; el desafío está en la distancia desde el centro, no en encontrar dónde dejar el auto.",
+   "Ruta 78 es el eje principal hacia Isla de Maipo; revisa el estado del camino antes de viajar, especialmente en invierno o tras lluvias.",
+   "El transporte público en Isla de Maipo es limitado; muchos conductores prefieren usar vehículo propio o coordinar grúa con el taller.",
+   "Talleres de Isla de Maipo suelen atender camionetas, SUV y vehículos comerciales por las características rurales de la zona."
+  ]
  },
  {
   "slug": "padre-hurtado",
@@ -437,7 +996,20 @@
   "lat": -33.567,
   "lon": -70.833,
   "resumen": "Comuna residencial del sector surponiente, con crecimiento urbano y comercio.",
-  "detalle": "La Ruta 78 y avenida Padre Hurtado son sus principales accesos."
+  "detalle": "La Ruta 78 y avenida Padre Hurtado son sus principales accesos.",
+  "tipo": "periferico",
+  "vehiculos_populares": [
+   "chevrolet-sail",
+   "renault-logan",
+   "nissan-versa",
+   "ford-ecosport"
+  ],
+  "consejos": [
+   "Estacionar en Ruta 78 suele ser más fácil que en comunas urbanas; el reto es coordinar el viaje de ida y vuelta desde Santiago.",
+   "Las rutas a Padre Hurtado por Ruta 78 pueden tener tráfico intermitente por camiones y vehículos agrícolas; maneja con precaución y revisa el estado del camino.",
+   "Si dejas el vehículo en un taller de Padre Hurtado, conviene coordinar traslado con anticipación por la distancia y la cobertura limitada de transporte público.",
+   "En Padre Hurtado, algunos talleres ofrecen servicio de grúa o traslado desde Santiago; pregunta por el costo antes de aceptar el servicio."
+  ]
  },
  {
   "slug": "penaflor",
@@ -447,7 +1019,20 @@
   "lat": -33.606,
   "lon": -70.876,
   "resumen": "Comuna residencial y comercial de la provincia de Talagante, junto al río Mapocho.",
-  "detalle": "La Ruta 78 conecta Peñaflor con Santiago y Melipilla."
+  "detalle": "La Ruta 78 conecta Peñaflor con Santiago y Melipilla.",
+  "tipo": "periferico",
+  "vehiculos_populares": [
+   "nissan-versa",
+   "ford-ecosport",
+   "renault-duster",
+   "volkswagen-gol"
+  ],
+  "consejos": [
+   "En Peñaflor, los talleres suelen tener espacio amplio para estacionar; el desafío está en la distancia desde el centro, no en encontrar dónde dejar el auto.",
+   "El taco no es el problema en Peñaflor, pero la distancia desde el centro hace que el viaje tome más de una hora fuera de hora punta.",
+   "Si dejas el vehículo en un taller de Peñaflor, conviene coordinar traslado con anticipación por la distancia y la cobertura limitada de transporte público.",
+   "Talleres de Peñaflor suelen atender camionetas, SUV y vehículos comerciales por las características rurales de la zona."
+  ]
  },
  {
   "slug": "melipilla",
@@ -457,7 +1042,20 @@
   "lat": -33.687,
   "lon": -71.215,
   "resumen": "Capital de la provincia de Melipilla, con servicios, comercio y actividad agropecuaria.",
-  "detalle": "La Ruta 78 es el principal acceso desde Santiago."
+  "detalle": "La Ruta 78 es el principal acceso desde Santiago.",
+  "tipo": "periferico",
+  "vehiculos_populares": [
+   "renault-logan",
+   "nissan-versa",
+   "ford-ecosport",
+   "renault-duster"
+  ],
+  "consejos": [
+   "Estacionar en Ruta 78 suele ser más fácil que en comunas urbanas; el reto es coordinar el viaje de ida y vuelta desde Santiago.",
+   "Ruta 78 es el eje principal hacia Melipilla; revisa el estado del camino antes de viajar, especialmente en invierno o tras lluvias.",
+   "Melipilla no tiene cobertura directa de Metro; depende de buses interurbanos y servicios como el Metrotren. Coordina traslado si dejas el auto.",
+   "En Melipilla, algunos talleres ofrecen servicio de grúa o traslado desde Santiago; pregunta por el costo antes de aceptar el servicio."
+  ]
  },
  {
   "slug": "alhue",
@@ -467,7 +1065,20 @@
   "lat": -34.034,
   "lon": -71.1,
   "resumen": "Comuna rural del extremo surponiente de la región, con viñas y paisajes de valle.",
-  "detalle": "Se accede por Melipilla y caminos rurales de la provincia."
+  "detalle": "Se accede por Melipilla y caminos rurales de la provincia.",
+  "tipo": "periferico",
+  "vehiculos_populares": [
+   "renault-logan",
+   "nissan-versa",
+   "ford-ecosport",
+   "renault-duster"
+  ],
+  "consejos": [
+   "Barrios periféricos como Alhué tienen poco problema de estacionamiento, pero los caminos rurales requieren cuidado extra con el vehículo.",
+   "Las rutas a Alhué por el acceso por Melipilla pueden tener tráfico intermitente por camiones y vehículos agrícolas; maneja con precaución y revisa el estado del camino.",
+   "El transporte público en Alhué es limitado; muchos conductores prefieren usar vehículo propio o coordinar grúa con el taller.",
+   "Talleres de zonas periféricas como Alhué suelen especializarse en mecánica diésel y revisión técnica; agenda con anticipación."
+  ]
  },
  {
   "slug": "curacavi",
@@ -477,7 +1088,20 @@
   "lat": -33.4,
   "lon": -71.15,
   "resumen": "Comuna de la Ruta 68, conocida por su comercio, artesanía y cocinerías.",
-  "detalle": "La Ruta 68 conecta Curacaví con Santiago y Valparaíso."
+  "detalle": "La Ruta 68 conecta Curacaví con Santiago y Valparaíso.",
+  "tipo": "periferico",
+  "vehiculos_populares": [
+   "peugeot-208",
+   "chevrolet-sail",
+   "renault-logan",
+   "nissan-versa"
+  ],
+  "consejos": [
+   "Barrios periféricos como Curacaví tienen poco problema de estacionamiento, pero los caminos rurales requieren cuidado extra con el vehículo.",
+   "Las rutas a Curacaví por Ruta 68 pueden tener tráfico intermitente por camiones y vehículos agrícolas; maneja con precaución y revisa el estado del camino.",
+   "El transporte público en Curacaví es limitado; muchos conductores prefieren usar vehículo propio o coordinar grúa con el taller.",
+   "Talleres de zonas periféricas como Curacaví suelen especializarse en mecánica diésel y revisión técnica; agenda con anticipación."
+  ]
  },
  {
   "slug": "maria-pinto",
@@ -487,7 +1111,20 @@
   "lat": -33.515,
   "lon": -71.12,
   "resumen": "Comuna rural de la provincia de Melipilla, con actividad agrícola y parcelas.",
-  "detalle": "La Ruta 78 y caminos rurales conectan la comuna."
+  "detalle": "La Ruta 78 y caminos rurales conectan la comuna.",
+  "tipo": "periferico",
+  "vehiculos_populares": [
+   "toyota-corolla",
+   "peugeot-208",
+   "chevrolet-sail",
+   "renault-logan"
+  ],
+  "consejos": [
+   "Barrios periféricos como María Pinto tienen poco problema de estacionamiento, pero los caminos rurales requieren cuidado extra con el vehículo.",
+   "Las rutas a María Pinto por Ruta 78 pueden tener tráfico intermitente por camiones y vehículos agrícolas; maneja con precaución y revisa el estado del camino.",
+   "El transporte público en María Pinto es limitado; muchos conductores prefieren usar vehículo propio o coordinar grúa con el taller.",
+   "Talleres de zonas periféricas como María Pinto suelen especializarse en mecánica diésel y revisión técnica; agenda con anticipación."
+  ]
  },
  {
   "slug": "san-pedro",
@@ -497,7 +1134,20 @@
   "lat": -33.896,
   "lon": -71.457,
   "resumen": "Comuna rural del poniente de la provincia de Melipilla, con paisajes de valle.",
-  "detalle": "Se accede desde Melipilla por caminos rurales."
+  "detalle": "Se accede desde Melipilla por caminos rurales.",
+  "tipo": "periferico",
+  "vehiculos_populares": [
+   "peugeot-208",
+   "chevrolet-sail",
+   "renault-logan",
+   "nissan-versa"
+  ],
+  "consejos": [
+   "En San Pedro, los talleres suelen tener espacio amplio para estacionar; el desafío está en la distancia desde el centro, no en encontrar dónde dejar el auto.",
+   "El taco no es el problema en San Pedro, pero la distancia desde el centro hace que el viaje tome más de una hora fuera de hora punta.",
+   "Si dejas el vehículo en un taller de San Pedro, conviene coordinar traslado con anticipación por la distancia y la cobertura limitada de transporte público.",
+   "Talleres de San Pedro suelen atender camionetas, SUV y vehículos comerciales por las características rurales de la zona."
+  ]
  },
  {
   "slug": "nunoa",
@@ -507,7 +1157,20 @@
   "lat": -33.456,
   "lon": -70.598,
   "resumen": "Comuna residencial y cultural del sector oriente, con alta calidad de vida y comercio local.",
-  "detalle": "Plaza Ñuñoa, avenida Irarrázaval y las líneas 3 y 6 del Metro la conectan."
+  "detalle": "Plaza Ñuñoa, avenida Irarrázaval y las líneas 3 y 6 del Metro la conectan.",
+  "tipo": "urbano",
+  "vehiculos_populares": [
+   "peugeot-3008",
+   "honda-civic",
+   "honda-cr-v",
+   "subaru-xv"
+  ],
+  "consejos": [
+   "Las plazas de Plaza Ñuñoa se llenan rápido entre 09:00 y 18:00; si llevas el auto al taller, confirma antes si ofrece estacionamiento al cliente.",
+   "Las conexiones desde Plaza Ñuñoa hacia el centro se complican en la tarde; planifica la visita al taller con margen de tiempo.",
+   "Ñuñoa está cubierta por el Metro y los buses y varias líneas de buses; útil si dejas el vehículo en el taller y vuelves en transporte público.",
+   "Llama antes de viajar: muchos talleres del sector cierran entre 13:00 y 14:30 y no todos abren el fin de semana."
+  ]
  },
  {
   "slug": "pedro-aguirre-cerda",
@@ -517,6 +1180,19 @@
   "lat": -33.492,
   "lon": -70.677,
   "resumen": "Comuna del sector sur con barrios residenciales, comercio y tradición industrial.",
-  "detalle": "Avenida Pedro Aguirre Cerda y la Autopista Central facilitan el acceso."
+  "detalle": "Avenida Pedro Aguirre Cerda y la Autopista Central facilitan el acceso.",
+  "tipo": "residencial",
+  "vehiculos_populares": [
+   "suzuki-baleno",
+   "volkswagen-gol",
+   "mg-zs",
+   "peugeot-208"
+  ],
+  "consejos": [
+   "Las plazas de avenida Pedro Aguirre Cerda son amplias fuera de hora punta; si llevas el auto al taller, confirma si tiene estacionamiento al cliente.",
+   "El tráfico en Pedro Aguirre Cerda se concentra en avenida Pedro Aguirre Cerda en hora punta de entrada y salida laboral; fuera de esos bloques la comuna es fluida.",
+   "Si no llevas auto al taller, los buses y colectivos de avenida Pedro Aguirre Cerda son alternativas útiles para moverte en Pedro Aguirre Cerda.",
+   "En Pedro Aguirre Cerda, los talleres de barrio suelen ser más económicos que los del sector oriente; pregunta por repuestos alternativos si el presupuesto apreta."
+  ]
  }
 ]

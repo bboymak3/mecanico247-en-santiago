@@ -437,37 +437,13 @@ export const STATIC_PAGES = [
     "lastmod": "2026-12-10"
   },
   {
-    "path": "/blog/laminas-de-seguridad-en-4x4-suzuki-jimny-y-jeep-wrangler",
-    "changefreq": "monthly",
-    "priority": "0.7",
-    "lastmod": "2026-11-20"
-  },
-  {
-    "path": "/blog/laminas-de-seguridad-8-o-12-micras-toyota-hilux-y-rav4",
-    "changefreq": "monthly",
-    "priority": "0.7",
-    "lastmod": "2026-11-20"
-  },
-  {
-    "path": "/blog/limpieza-de-tapiceria-hyundai-tucson-antes-y-despues",
-    "changefreq": "monthly",
-    "priority": "0.7",
-    "lastmod": "2026-11-20"
-  },
-  {
-    "path": "/blog/recarga-de-aire-acondicionado-a-domicilio-como-lo-hacemos",
-    "changefreq": "monthly",
-    "priority": "0.7",
-    "lastmod": "2026-11-20"
-  },
-  {
     "path": "/blog/vinilos-graficas-personalizadas-jimny-y-proteccion-zocalos-rubicon",
     "changefreq": "monthly",
     "priority": "0.7",
     "lastmod": "2026-11-20"
   },
   {
-    "path": "/blog/polarizado-nanoceramico-bmw-550i-retiro-y-medicion",
+    "path": "/blog/recarga-de-aire-acondicionado-a-domicilio-como-lo-hacemos",
     "changefreq": "monthly",
     "priority": "0.7",
     "lastmod": "2026-11-20"
@@ -491,7 +467,31 @@ export const STATIC_PAGES = [
     "lastmod": "2026-11-20"
   },
   {
+    "path": "/blog/laminas-de-seguridad-en-4x4-suzuki-jimny-y-jeep-wrangler",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-11-20"
+  },
+  {
+    "path": "/blog/laminas-de-seguridad-8-o-12-micras-toyota-hilux-y-rav4",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-11-20"
+  },
+  {
+    "path": "/blog/polarizado-nanoceramico-bmw-550i-retiro-y-medicion",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-11-20"
+  },
+  {
     "path": "/blog/cambio-de-parabrisas-bmw-218-paso-a-paso",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2026-11-20"
+  },
+  {
+    "path": "/blog/limpieza-de-tapiceria-hyundai-tucson-antes-y-despues",
     "changefreq": "monthly",
     "priority": "0.7",
     "lastmod": "2026-11-20"
@@ -773,25 +773,25 @@ export const STATIC_PAGES = [
     "lastmod": "2024-06-20"
   },
   {
-    "path": "/blog/algunos-tips-que-te-ayudaran-a-superar-estos-dias-frios",
-    "changefreq": "monthly",
-    "priority": "0.7",
-    "lastmod": "2024-06-16"
-  },
-  {
     "path": "/blog/cuanto-cuesta-una-grua-en-santiago",
     "changefreq": "monthly",
     "priority": "0.7",
     "lastmod": "2024-06-16"
   },
   {
-    "path": "/blog/alzas-en-fletes-para-importaciones-se-mantendran-hasta-el-primer-semestre-del-2023",
+    "path": "/blog/algunos-tips-que-te-ayudaran-a-superar-estos-dias-frios",
+    "changefreq": "monthly",
+    "priority": "0.7",
+    "lastmod": "2024-06-16"
+  },
+  {
+    "path": "/blog/grua-de-plataforma-o-grua-con-gancho",
     "changefreq": "monthly",
     "priority": "0.7",
     "lastmod": "2024-06-12"
   },
   {
-    "path": "/blog/grua-de-plataforma-o-grua-con-gancho",
+    "path": "/blog/alzas-en-fletes-para-importaciones-se-mantendran-hasta-el-primer-semestre-del-2023",
     "changefreq": "monthly",
     "priority": "0.7",
     "lastmod": "2024-06-12"
@@ -809,13 +809,13 @@ export const STATIC_PAGES = [
     "lastmod": "2024-06-08"
   },
   {
-    "path": "/blog/bieleta-de-alta-tecnologia-de-ctr",
+    "path": "/blog/trasladar-maquinaria-liviana-en-santiago",
     "changefreq": "monthly",
     "priority": "0.7",
     "lastmod": "2024-06-04"
   },
   {
-    "path": "/blog/trasladar-maquinaria-liviana-en-santiago",
+    "path": "/blog/bieleta-de-alta-tecnologia-de-ctr",
     "changefreq": "monthly",
     "priority": "0.7",
     "lastmod": "2024-06-04"
