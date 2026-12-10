@@ -166,7 +166,7 @@ La ficha `optimuscarscl-tienda` (business_id 127) es una **tienda**: sus 166 pro
 ## Reseñas de Google
 
 - Cada taller puede tener un **Google Place ID** (campo en `/admin` y en `/cuenta`). La ficha muestra nota, total y hasta 5 reseñas recientes, con enlace "Ver todas en Google" y "Escribir reseña" (`functions/api/reviews/[slug].js`, caché de 24 h en `EnsanMeca_google_reviews`).
-- Requiere el **secreto `GOOGLE_PLACES_API_KEY`** en Cloudflare Pages (Settings → Variables and Secrets → *Secret*) con la **Places API (New)** habilitada en Google Cloud. Sin la clave, la sección simplemente no se muestra.
+- Requiere el **secreto `GOOGLE_PLACES_API_KEY`** en Cloudflare Pages (Settings → Variables and Secrets → *Secret*) con la **Places API (New)** habilitada en Google Cloud. **Modo gratuito:** sin la clave, la ficha muestra solo los botones "Ver reseñas en Google" y "Escribir reseña" (se arman con el Place ID, sin costo).
 - No se publica marcado schema.org de reseñas: Google no lo acepta como rich result cuando el propio sitio muestra reseñas de sus negocios.
 
 ## APK (Android)

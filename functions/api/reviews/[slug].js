@@ -19,13 +19,15 @@ export async function onRequestGet(context) {
     if (!biz || !biz.google_place_id) return json({ available: false });
     const placeId = biz.google_place_id;
     const writeUrl = 'https://search.google.com/local/writereview?placeid=' + encodeURIComponent(placeId);
+    // Modo gratuito (sin API key): solo enlaces al perfil de Google y a "escribir reseña"
+    const linksOnly = { available: false, linksOnly: true, writeUrl, mapsUrl: 'https://www.google.com/maps/place/?q=place_id:' + encodeURIComponent(placeId) };
 
     const cached = await env.DB.prepare('SELECT data, fetched_at FROM EnsanMeca_google_reviews WHERE business_id = ?').bind(biz.id).first();
     if (cached && Date.now() - cached.fetched_at < TTL_MS) {
       return reply({ ...JSON.parse(cached.data), writeUrl });
     }
     if (!env.GOOGLE_PLACES_API_KEY) {
-      return cached ? reply({ ...JSON.parse(cached.data), writeUrl }) : json({ available: false, reason: 'sin-api-key' });
+      return cached ? reply({ ...JSON.parse(cached.data), writeUrl }) : json(linksOnly);
     }
 
     const r = await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}?languageCode=es`, {
@@ -35,7 +37,7 @@ export async function onRequestGet(context) {
       },
     });
     if (!r.ok) {
-      return cached ? reply({ ...JSON.parse(cached.data), writeUrl }) : json({ available: false, reason: 'google-' + r.status });
+      return cached ? reply({ ...JSON.parse(cached.data), writeUrl }) : json(linksOnly);
     }
     const g = await r.json();
     const data = {

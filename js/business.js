@@ -238,7 +238,17 @@ async function initBusiness() {
     if (b.google_place_id) {
       fetch('/api/reviews/' + encodeURIComponent(b.slug)).then(r => r.json()).then(g => {
         const box = document.getElementById('gReviews');
-        if (!box || !g || !g.available) return;
+        if (!box || !g) return;
+        if (!g.available && g.linksOnly) {
+          box.innerHTML = `<h2><i class="fab fa-google"></i> Reseñas en Google</h2>
+            <p style="color:var(--gray-600);margin-bottom:12px;">Mira lo que opinan los clientes de este taller o deja tu reseña.</p>
+            <div class="g-actions" style="margin-left:0">
+              <a class="btn-outline" href="${escapeHtml(g.mapsUrl)}" target="_blank" rel="noopener"><i class="fas fa-star"></i> Ver reseñas en Google</a>
+              <a class="btn-secondary" href="${escapeHtml(g.writeUrl)}" target="_blank" rel="noopener"><i class="fas fa-pen"></i> Escribir reseña</a>
+            </div>`;
+          box.hidden = false; return;
+        }
+        if (!g.available) return;
         const stars = (n) => '<span class="g-stars" aria-label="' + n + ' de 5">' + '★'.repeat(Math.round(n)) + '<span class="g-stars-off">' + '★'.repeat(5 - Math.round(n)) + '</span></span>';
         box.innerHTML = `
           <h2><i class="fab fa-google"></i> Reseñas en Google</h2>
