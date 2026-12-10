@@ -68,8 +68,8 @@ export async function onRequestPut(context) {
     // Update
     const fields = ['name', 'description', 'short_description', 'categoria_slug', 'categoria_id',
                     'phone', 'whatsapp', 'email', 'website', 'address', 'comuna', 'ciudad', 'region',
-                    'logo', 'banner', 'services', 'hours', 'status', 'featured', 'sort_order', 'google_place_id', 'google_review_url', 'google_profile_url'];
-    const adminOnly = ['status', 'featured', 'sort_order'];
+                    'logo', 'banner', 'services', 'hours', 'status', 'featured', 'sort_order', 'google_place_id', 'google_review_url', 'google_profile_url', 'google_rating', 'google_review_count', 'google_rating_date'];
+    const adminOnly = ['status', 'featured', 'sort_order', 'google_rating', 'google_review_count', 'google_rating_date'];
     if (!isAdmin) {
       if (body.website && !safeUrl(body.website)) return error('El sitio web debe empezar con http:// o https://');
       for (const k of ['logo', 'banner']) {
@@ -90,6 +90,17 @@ export async function onRequestPut(context) {
         } else if ((f === 'google_review_url' || f === 'google_profile_url')) {
           setParts.push(`${f} = ?`);
           values.push(cleanReviewUrl(body[f]));
+        } else if (f === 'google_rating') {
+          const n = parseFloat(body[f]);
+          setParts.push(`${f} = ?`);
+          values.push(isFinite(n) && n >= 0 && n <= 5 ? Math.round(n * 10) / 10 : null);
+        } else if (f === 'google_review_count') {
+          const n = parseInt(body[f], 10);
+          setParts.push(`${f} = ?`);
+          values.push(isFinite(n) && n >= 0 ? n : null);
+        } else if (f === 'google_rating_date') {
+          setParts.push(`${f} = ?`);
+          values.push(/^\d{4}-\d{2}-\d{2}$/.test(String(body[f])) ? body[f] : null);
         } else if (f === 'featured') {
           setParts.push(`${f} = ?`);
           values.push(body[f] ? 1 : 0);

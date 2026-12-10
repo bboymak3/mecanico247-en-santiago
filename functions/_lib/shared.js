@@ -279,6 +279,9 @@ export async function ensureSchema(env) {
     `ALTER TABLE EnsanMeca_businesses ADD COLUMN google_place_id TEXT`,
     `ALTER TABLE EnsanMeca_businesses ADD COLUMN google_review_url TEXT`,
     `ALTER TABLE EnsanMeca_businesses ADD COLUMN google_profile_url TEXT`,
+    `ALTER TABLE EnsanMeca_businesses ADD COLUMN google_rating REAL`,
+    `ALTER TABLE EnsanMeca_businesses ADD COLUMN google_review_count INTEGER`,
+    `ALTER TABLE EnsanMeca_businesses ADD COLUMN google_rating_date TEXT`,
   ];
   for (const sql of stmts) {
     try { await env.DB.prepare(sql).run(); } catch (e) { /* already exists */ }

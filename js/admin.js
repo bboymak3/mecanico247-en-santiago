@@ -249,6 +249,9 @@ async function editBusiness(slug) {
     $('#bizPlaceId').value = b.google_place_id || '';
     $('#bizReviewUrl').value = b.google_review_url || '';
     $('#bizProfileUrl').value = b.google_profile_url || '';
+    $('#bizRating').value = b.google_rating || '';
+    $('#bizReviewCount').value = b.google_review_count || '';
+    $('#bizRatingDate').value = b.google_rating_date || '';
     bizEditId = b.id; renderBizGallery(b.images || []);
     $('#bizStatus').value = b.status || 'pending';
     $('#bizFeatured').checked = !!b.featured;
@@ -300,6 +303,9 @@ $('#businessForm').addEventListener('submit', async (e) => {
     google_place_id: $('#bizPlaceId').value,
     google_review_url: $('#bizReviewUrl').value,
     google_profile_url: $('#bizProfileUrl').value,
+    google_rating: $('#bizRating').value,
+    google_review_count: $('#bizReviewCount').value,
+    google_rating_date: $('#bizRatingDate').value,
     status: $('#bizStatus').value,
     featured: $('#bizFeatured').checked,
     sort_order: parseInt($('#bizSortOrder').value, 10) || 999,

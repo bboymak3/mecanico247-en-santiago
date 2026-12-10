@@ -3,3 +3,6 @@ CREATE TABLE IF NOT EXISTS EnsanMeca_google_reviews (business_id INTEGER PRIMARY
 ALTER TABLE EnsanMeca_businesses ADD COLUMN google_place_id TEXT;
 ALTER TABLE EnsanMeca_businesses ADD COLUMN google_review_url TEXT; -- ya aplicada
 ALTER TABLE EnsanMeca_businesses ADD COLUMN google_profile_url TEXT; -- ya aplicada
+ALTER TABLE EnsanMeca_businesses ADD COLUMN google_rating REAL; -- ya aplicada
+ALTER TABLE EnsanMeca_businesses ADD COLUMN google_review_count INTEGER; -- ya aplicada
+ALTER TABLE EnsanMeca_businesses ADD COLUMN google_rating_date TEXT; -- ya aplicada
