@@ -8,31 +8,31 @@
   "theme_color": "#dc2626",
   "icons": [
     {
-      "src": "/images/icon-192.png",
+      "src": "/images/llave-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/images/icon-512.png",
+      "src": "/images/llave-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/images/icon-maskable-192.png",
+      "src": "/images/llave-maskable-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/images/icon-maskable-512.png",
+      "src": "/images/llave-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/images/favicon.svg",
+      "src": "/images/llave-favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
     }
@@ -57,7 +57,7 @@
       "url": "/search",
       "icons": [
         {
-          "src": "/images/icon-192.png",
+          "src": "/images/llave-192.png",
           "sizes": "192x192"
         }
       ]
@@ -68,7 +68,7 @@
       "url": "/servicios/",
       "icons": [
         {
-          "src": "/images/icon-192.png",
+          "src": "/images/llave-192.png",
           "sizes": "192x192"
         }
       ]
@@ -79,7 +79,7 @@
       "url": "/marketplace",
       "icons": [
         {
-          "src": "/images/icon-192.png",
+          "src": "/images/llave-192.png",
           "sizes": "192x192"
         }
       ]
@@ -90,7 +90,7 @@
       "url": "/cuenta",
       "icons": [
         {
-          "src": "/images/icon-192.png",
+          "src": "/images/llave-192.png",
           "sizes": "192x192"
         }
       ]

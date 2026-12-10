@@ -256,7 +256,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.getElementById('pwaBar') || dismissed()) return;
     const el = document.createElement('div');
     el.id = 'pwaBar'; el.className = 'pwa-bar'; el.setAttribute('role', 'dialog');
-    el.innerHTML = `<img src="/images/icon-192.png" alt="" width="40" height="40"><span>${html}</span>` +
+    el.innerHTML = `<img src="/images/llave-192.png" alt="" width="40" height="40"><span>${html}</span>` +
       (onInstall ? '<button type="button" class="pwa-install">Instalar</button>' : '') +
       '<button type="button" class="pwa-close" aria-label="Cerrar">&times;</button>';
     document.body.appendChild(el);

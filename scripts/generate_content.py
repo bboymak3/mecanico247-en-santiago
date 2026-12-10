@@ -100,8 +100,8 @@ def head(title, description, canonical, og_type="website", schema=None, extra_he
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="{ORIGIN}{canonical}">
 <meta name="theme-color" content="#dc2626">
-<link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
-<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/images/llave-favicon.svg">
+<link rel="apple-touch-icon" href="/images/llave-apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{SITE}">
@@ -1229,7 +1229,7 @@ def main():
     for u in urls:
         if u["path"] == "/":
             u["images"] = [{"loc": "/images/og-image.jpg", "title": "Mecánico247 En Santiago: directorio de talleres mecánicos"},
-                           {"loc": "/images/icon-512.png", "title": "Logo Mecánico247"}]
+                           {"loc": "/images/llave-512.png", "title": "Logo Mecánico247"}]
     js = "// Generado por scripts/generate_content.py — no editar a mano.\nexport const STATIC_PAGES = " + \
          json.dumps(urls, ensure_ascii=False, indent=2) + ";\n"
     write(os.path.join(ROOT, "functions/_lib/static-pages.js"), js)
