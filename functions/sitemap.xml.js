@@ -60,7 +60,7 @@ export async function onRequestGet({ env }) {
     const gi = await env.DB.prepare("SELECT i.r2_key, i.alt, b.slug, b.name FROM EnsanMeca_images i JOIN EnsanMeca_businesses b ON i.business_id = b.id WHERE b.status = 'approved' ORDER BY i.sort_order, i.id").all();
     for (const i of gi.results || []) addImg(i.slug, i.r2_key, i.alt || i.name);
     const pr = await env.DB.prepare("SELECT p.image, p.name, b.slug FROM EnsanMeca_products p JOIN EnsanMeca_businesses b ON p.business_id = b.id WHERE p.status = 'active' AND b.status = 'approved' AND p.image IS NOT NULL AND p.image != '' ORDER BY p.id").all();
-    for (const p of pr.results || []) addImg(p.slug, p.image, p.name);
+    for (const p of pr.results || []) { addImg(p.slug, p.image, p.name); addImg('__marketplace', p.image, p.name); }
   } catch (e) {
     // Si D1 falla, igual se responde un sitemap válido con las páginas fijas
   }
@@ -68,7 +68,7 @@ export async function onRequestGet({ env }) {
   const today = new Date().toISOString().slice(0, 10);
   const urls = [
     ...ALL_STATIC.map((p) => ({ loc: ORIGIN + p.path, lastmod: p.lastmod || today, changefreq: p.changefreq, priority: p.priority,
-      images: (p.images || []).map((i) => ({ loc: imgUrl(i.loc), title: i.title })) })),
+      images: [...(p.images || []).map((i) => ({ loc: imgUrl(i.loc), title: i.title })), ...(p.path === '/marketplace' ? (imgsBySlug.get('__marketplace') || []) : [])] })),
     ...rows.map((b) => ({ loc: `${ORIGIN}/${encodeURIComponent(b.slug)}`, lastmod: day(b.updated_at || b.created_at), changefreq: 'weekly', priority: '0.8', images: imgsBySlug.get(b.slug) || [] })),
   ];
   const imgXml = (u) => (u.images || []).map((i) => `

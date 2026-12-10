@@ -1367,3 +1367,12 @@ input[type="checkbox"], input[type="radio"] { -webkit-appearance: auto; appearan
 .g-review p { font-size:.9rem; line-height:1.5; margin:0; word-break:break-word; }
 .g-attr { font-size:.75rem; color:var(--gray-500); margin-top:10px; }
 @media (max-width:575.98px) { .g-actions { margin-left:0; width:100%; } .g-actions a { flex:1; text-align:center; } }
+
+/* Confirmación al salir de la app (js/backnav.js) */
+.exit-dialog { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 5000; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.exit-box { background: #fff; border-radius: 14px; padding: 22px; max-width: 360px; width: 100%; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+.exit-box h3 { margin: 0 0 16px; font-size: 1.1rem; color: #111; }
+.exit-actions { display: flex; gap: 10px; }
+.exit-actions button { flex: 1; padding: 12px; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; border: 2px solid #dc2626; }
+.exit-stay { background: #dc2626; color: #fff; }
+.exit-go { background: #fff; color: #dc2626; }

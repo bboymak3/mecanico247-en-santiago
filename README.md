@@ -531,3 +531,7 @@ qué keyword cae, qué GBP necesita posts, qué cliente está en riesgo.
 
 _Última actualización: Diciembre 2026_
 _Autor: soluciones360_
+
+## Botón "atrás" y sitemap
+- `js/backnav.js`: en fichas y paneles, cerrar una foto ampliada o ventana con "atrás" da un paso atrás sin salir de la página; en el inicio (`/`) pide confirmar "¿Seguro que deseas salir de la aplicación?" (Salir / No salir).
+- `/sitemap.xml` se arma desde D1 en cada petición: negocios aprobados, logo, banner, galería y fotos de productos (también bajo `/marketplace`) más las páginas estáticas del generador. Lo nuevo aparece solo.
