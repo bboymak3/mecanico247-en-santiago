@@ -42,6 +42,40 @@
       <tbody id="myBizBody"><tr><td colspan="5" class="loading">Cargando...</td></tr></tbody>
     </table>
   </div>
+
+  <div class="admin-header" style="margin-top:36px;">
+    <h1><i class="fas fa-tag"></i> Mis productos</h1>
+    <button class="btn-primary" id="btnNewProd"><i class="fas fa-plus"></i> Agregar producto</button>
+  </div>
+  <p style="color:var(--gray-600);margin-bottom:12px;">Los productos se asocian a uno de tus talleres y aparecen en la tienda cuando ese taller está aprobado.</p>
+  <div class="admin-table">
+    <table>
+      <thead><tr><th>Producto</th><th>Taller</th><th>Categoría</th><th>Precio</th><th>Estado</th><th>Acciones</th></tr></thead>
+      <tbody id="myProdBody"><tr><td colspan="6" class="loading">Cargando...</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="prodModal" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:white;border-radius:12px;padding:24px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;">
+    <h2 id="prodTitle" style="margin-bottom:16px;">Agregar producto</h2>
+    <form id="prodForm">
+      <input type="hidden" id="pId">
+      <div class="form-group"><label>Taller / tienda *</label><select id="pBiz" required></select></div>
+      <div class="form-group"><label>Nombre del producto *</label><input type="text" id="pName" required maxlength="140"></div>
+      <div class="form-group"><label>Descripción</label><textarea id="pDesc" rows="3" maxlength="2000"></textarea></div>
+      <div class="form-group"><label>Precio (CLP, déjalo vacío si es "a consultar")</label><input type="number" id="pPrice" min="0" inputmode="numeric"></div>
+      <div class="form-group"><label>Categoría</label><input type="text" id="pCat" list="pCatList" placeholder="Ej: Frenos, Audio, Accesorios"><datalist id="pCatList"></datalist></div>
+      <div class="form-group"><label>Foto del producto</label>
+        <div class="img-slot"><img id="pImgPrev" alt="" hidden><div>
+          <input type="file" id="pImgFile" accept="image/*"><input type="hidden" id="pImg"><small id="pImgInfo" style="color:var(--gray-500);display:block"></small></div></div></div>
+      <div class="form-group"><label>Estado</label><select id="pStatus"><option value="active">Activo (visible)</option><option value="inactive">Oculto</option></select></div>
+      <div style="display:flex;gap:8px;margin-top:16px;">
+        <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Guardar</button>
+        <button type="button" class="btn-secondary" id="btnProdCancel">Cancelar</button>
+      </div>
+    </form>
+  </div>
 </div>
 
 <div id="bizModal" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;">
@@ -83,6 +117,6 @@
 </div>
 
 <script src="/js/app.js?v=8"></script>
-<script src="/js/cuenta.js?v=2"></script>
+<script src="/js/cuenta.js?v=3"></script>
 </body>
 </html>

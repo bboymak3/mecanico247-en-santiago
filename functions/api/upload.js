@@ -65,7 +65,7 @@ export async function onRequestPost(context) {
 
     // Palabras clave: del taller si existe; si no, las que envía el formulario
     const rawWords = biz
-      ? [biz.name, biz.categoria_slug, biz.comuna, 'santiago'].filter(Boolean).join(' ')
+      ? [kind === 'producto' ? formData.get('keywords') : '', biz.name, biz.categoria_slug, biz.comuna, 'santiago'].filter(Boolean).join(' ')
       : String(formData.get('keywords') || 'taller mecanico santiago');
     const words = slugify(rawWords).split('-').filter(Boolean);
     const dedup = [...new Set(words)].join('-').slice(0, 70).replace(/-+$/, '') || 'taller-mecanico-santiago';

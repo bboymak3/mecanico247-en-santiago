@@ -32,6 +32,7 @@ export async function onRequestPut(context) {
     if (!(await canManageBusiness(env, payload, cur.business_id))) return error('No autorizado', 403);
     const isAdmin = payload.role === 'admin';
     const body = await request.json();
+    if (!isAdmin && body.image && !String(body.image).startsWith('mecanico247/')) return error('Imagen no válida');
     if (!isAdmin && body.business_id !== undefined && body.business_id !== '' && !(await canManageBusiness(env, payload, parseInt(body.business_id, 10)))) return error('No autorizado para ese taller', 403);
     const sets = [], vals = [];
     const put = (col, v) => { sets.push(col + ' = ?'); vals.push(v); };

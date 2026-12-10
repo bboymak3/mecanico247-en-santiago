@@ -135,7 +135,7 @@ async function loadProducts() {
     // Trae todas las páginas (la API limita a 100 por llamada)
     let prods = [];
     for (let page = 1; page <= 20; page++) {
-      const res = await fetch('/api/products?limit=100&page=' + page);
+      const res = await fetch('/api/products?admin=1&limit=100&page=' + page, { headers: authHeaders() });
       const data = await res.json();
       const batch = data.products || [];
       prods = prods.concat(batch);
@@ -149,7 +149,7 @@ async function loadProducts() {
     if (dl) dl.innerHTML = [...new Set(prods.map(p => p.category).filter(Boolean))].map(c => `<option value="${c}">`).join('');
     tbody.innerHTML = prods.map(p => `
       <tr>
-        <td><strong>${p.name}</strong></td>
+        <td><strong>${p.name}</strong>${p.status !== 'active' ? ' <small style="color:var(--gray-500)">(oculto)</small>' : ''}${p.business_status && p.business_status !== 'approved' ? ' <small style="color:#92400e">(taller sin aprobar)</small>' : ''}</td>
         <td>${p.business_name || '—'}</td>
         <td>${p.category || '—'}</td>
         <td>${p.price ? '$' + Number(p.price).toLocaleString('es-CL') : '—'}</td>
@@ -186,7 +186,7 @@ function wireSingleUpload(fileSel, textSel, infoSel, kind) {
     const f = $(fileSel).files[0]; if (!f) return;
     $(infoSel).textContent = 'Convirtiendo a WebP y subiendo...';
     try {
-      const d = await window.M247Img.send(f, kind, kind === 'producto' ? ($('#prodBusiness').value || '') : (bizEditId || ''), bizKeywords(), getToken());
+      const d = await window.M247Img.send(f, kind, kind === 'producto' ? ($('#prodBusiness').value || '') : (bizEditId || ''), kind === 'producto' ? ($('#prodName').value || bizKeywords()) : bizKeywords(), getToken());
       $(textSel).value = d.key; $(infoSel).textContent = 'Imagen cargada ✓ ' + d.key.split('/').pop();
     } catch (e) { $(infoSel).textContent = ''; showErr(e.message); }
   });

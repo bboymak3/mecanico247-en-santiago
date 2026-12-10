@@ -13,9 +13,13 @@ export async function onRequestGet(context) {
     const url = new URL(request.url);
     const p = url.searchParams;
 
-    // Solo productos activos de negocios aprobados
-    const conditions = ['p.status = ?', "b.status = 'approved'"];
-    const bindings = ['active'];
+    // Público: solo productos activos de negocios aprobados.
+    // mine=1 (dueño) → todos los productos de sus talleres; admin=1 (admin) → todos.
+    const auth = (p.get('mine') || p.get('admin')) ? await requireAuth(request, env) : null;
+    let conditions = ['p.status = ?', "b.status = 'approved'"];
+    let bindings = ['active'];
+    if (auth && p.get('admin') && auth.role === 'admin') { conditions = ['1 = 1']; bindings = []; }
+    else if (auth && p.get('mine')) { conditions = ['b.user_id = ?']; bindings = [auth.sub]; }
 
     if (p.get('featured')) { conditions.push('p.featured = 1'); }
     if (p.get('business_id')) { conditions.push('p.business_id = ?'); bindings.push(parseInt(p.get('business_id'), 10)); }
@@ -38,8 +42,8 @@ export async function onRequestGet(context) {
 
     const where = conditions.join(' AND ');
     const rows = await env.DB.prepare(`
-      SELECT p.id, p.name, p.slug, p.description, p.price, p.image, p.category, p.featured,
-             b.name as business_name, b.slug as business_slug, b.whatsapp as business_whatsapp, b.website as business_website
+      SELECT p.id, p.name, p.slug, p.description, p.price, p.image, p.category, p.featured, p.status, p.business_id,
+             b.status as business_status, b.name as business_name, b.slug as business_slug, b.whatsapp as business_whatsapp, b.website as business_website
       FROM EnsanMeca_products p
       JOIN EnsanMeca_businesses b ON p.business_id = b.id
       WHERE ${where}
@@ -72,6 +76,11 @@ export async function onRequestPost(context) {
     if (!body.business_id) return error('business_id es requerido');
     if (!(await canManageBusiness(env, payload, parseInt(body.business_id, 10)))) return error('No autorizado para este taller', 403);
     const isAdmin = payload.role === 'admin';
+    if (!isAdmin && body.image && !String(body.image).startsWith('mecanico247/')) return error('Imagen no válida');
+    if (!isAdmin) {
+      const n = await env.DB.prepare('SELECT COUNT(*) c FROM EnsanMeca_products WHERE business_id = ?').bind(parseInt(body.business_id, 10)).first();
+      if (n && n.c >= 300) return error('Máximo 300 productos por taller');
+    }
 
     const slug = slugify(body.name) + '-' + Math.random().toString(36).slice(2, 6);
     const result = await env.DB.prepare(`
