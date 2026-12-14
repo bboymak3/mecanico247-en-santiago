@@ -27,6 +27,7 @@
 <meta name="google-site-verification" content="DRW4YFTfGjr1XCCprRbvBijLe0C12533-CdghNfldL0" />
 <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="/css/styles.css?v=13">
@@ -96,10 +97,10 @@
         <i class="fas fa-search"></i>
         <input type="text" name="q" id="searchQuery" placeholder="Busca taller, servicio o comuna...">
       </div>
-      <select name="categoria" id="searchCategoria">
+      <select name="categoria" id="searchCategoria" aria-label="Categoría">
         <option value="">Todas las categorías</option>
       </select>
-      <select name="comuna" id="searchComuna">
+      <select name="comuna" id="searchComuna" aria-label="Comuna">
         <option value="">Toda Santiago</option>
       </select>
       <button type="submit" class="btn-primary"><i class="fas fa-search"></i> Buscar</button>

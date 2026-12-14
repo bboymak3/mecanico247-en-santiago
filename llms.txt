@@ -1,0 +1,17 @@
+# Mecánico247 En Santiago
+
+> Directorio de talleres mecánicos y electromecánicos, autolavados, grúas, láminas de seguridad y tienda de productos automotrices en la Región Metropolitana de Santiago de Chile. Cada negocio tiene su ficha con servicios, comuna y datos de contacto.
+
+## Secciones principales
+
+- [Talleres y búsqueda](https://ensantiago.mecanico247.com/search): busca talleres por servicio, categoría y comuna.
+- [Servicios](https://ensantiago.mecanico247.com/servicios/): guías de cada servicio automotriz y los negocios que lo ofrecen.
+- [Comunas](https://ensantiago.mecanico247.com/comunas/): talleres por cada una de las 52 comunas de Santiago.
+- [Vehículos](https://ensantiago.mecanico247.com/vehiculos/): qué revisar en los modelos más comunes y dónde encontrar talleres.
+- [Blog](https://ensantiago.mecanico247.com/blog/): artículos de mantención y cuidado del vehículo.
+- [Productos](https://ensantiago.mecanico247.com/marketplace): repuestos y accesorios de los negocios del directorio.
+
+## Información útil
+
+- [Sitemap](https://ensantiago.mecanico247.com/sitemap.xml)
+- Idioma: español de Chile. Mecánico247 es un directorio: no intermedia cotizaciones ni cobra por mostrar negocios.
