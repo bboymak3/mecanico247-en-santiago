@@ -17,6 +17,13 @@ const SITE = 'Mecánico247 En Santiago';
 const RESERVED = new Set(['search', 'marketplace', 'login', 'admin', 'business', 'api', 'css', 'js', 'images', 'home', 'blog', 'comunas', 'vehiculos', 'servicios', 'data', 'content', 'scripts', 'cuenta', 'img']);
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]));
+// Imagen pública sin pasar por /api/ (Google las ve): fotos del repo en /images, el resto en /img/<clave R2>
+const imgPublic = (key) => {
+  key = String(key || '');
+  if (/^https?:\/\//.test(key)) return key;
+  if (key.startsWith('static/')) return `${ORIGIN}/images/${key.slice(7).split('/').map(encodeURIComponent).join('/')}`;
+  return `${ORIGIN}/img/${key.split('/').map(encodeURIComponent).join('/')}`;
+};
 const clip = (s, n) => { s = String(s ?? '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s; };
 
 function seoBlock(b, slug, products = []) {
@@ -24,7 +31,7 @@ function seoBlock(b, slug, products = []) {
   const title = clip(`${b.name} — ${SITE}`, 70);
   const fallback = `${b.name}${b.comuna ? ' en ' + b.comuna : ' en Santiago'}. Contacta directo al taller, sin intermediarios.`;
   const desc = clip(b.short_description || fallback, 160);
-  const image = b.banner || b.logo ? `${ORIGIN}/api/serve?key=${encodeURIComponent(b.banner || b.logo)}` : `${ORIGIN}/images/og-image.jpg`;
+  const image = b.banner || b.logo ? imgPublic(b.banner || b.logo) : `${ORIGIN}/images/og-image.jpg`;
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'AutomotiveBusiness',
@@ -63,7 +70,7 @@ function seoBlock(b, slug, products = []) {
     name: p.name,
     sku: p.slug,
     description: clip(p.description || p.name, 300),
-    ...(p.image ? { image: [`${ORIGIN}/api/serve?key=${encodeURIComponent(p.image)}`] } : {}),
+    ...(p.image ? { image: [imgPublic(p.image)] } : {}),
     ...(p.category ? { category: p.category } : {}),
     brand: { '@type': 'Brand', name: b.name },
     offers: {
@@ -115,7 +122,7 @@ export async function onRequestGet(context) {
   try {
     await ensureSchema(env);
     biz = await env.DB.prepare(
-      "SELECT name, short_description, comuna, ciudad, region, address, phone, email, website, logo, banner FROM EnsanMeca_businesses WHERE slug = ? AND status = 'approved'"
+      "SELECT name, short_description, description, services, comuna, ciudad, region, address, phone, email, website, logo, banner FROM EnsanMeca_businesses WHERE slug = ? AND status = 'approved'"
     ).bind(slug).first();
     if (biz) {
       const r = await env.DB.prepare("SELECT name, slug, description, price, category, image FROM EnsanMeca_products WHERE business_id = (SELECT id FROM EnsanMeca_businesses WHERE slug = ?) AND status = 'active' AND price > 0 ORDER BY featured DESC, id ASC LIMIT 200").bind(slug).all();
@@ -134,6 +141,17 @@ export async function onRequestGet(context) {
   }
 
   const seo = seoBlock(biz, slug, prods);
+  // Contenido visible sin JavaScript (el JS lo reemplaza al cargar): evita que Google vea una página vacía
+  let svcs = [];
+  try {
+    const v = typeof biz.services === 'string' ? JSON.parse(biz.services) : biz.services;
+    if (Array.isArray(v)) svcs = v.map((x) => (typeof x === 'string' ? x : x && x.name)).filter(Boolean).slice(0, 20);
+  } catch (e) { /* servicios en texto libre */ }
+  const ssr = `<div class="container" style="padding:24px 0"><h1>${esc(biz.name)}</h1>
+<p>${esc(clip(biz.description || biz.short_description || `${biz.name}${biz.comuna ? ' en ' + biz.comuna : ' en Santiago'}.`, 600))}</p>
+<ul>${biz.comuna ? `<li>Comuna: ${esc(biz.comuna)}</li>` : ''}${biz.address ? `<li>Dirección: ${esc(biz.address)}</li>` : ''}${biz.phone ? `<li>Teléfono: ${esc(biz.phone)}</li>` : ''}${svcs.length ? `<li>Servicios: ${esc(svcs.join(', '))}</li>` : ''}</ul>
+${prods.length ? `<h2>Productos</h2><ul>${prods.slice(0, 30).map((q) => `<li>${esc(q.name)}${Number(q.price) > 0 ? ' — $' + Math.round(Number(q.price)).toLocaleString('es-CL') : ''}</li>`).join('')}</ul>` : ''}</div>`;
+  html = html.replace('<div class="loading">Cargando taller...</div>', () => ssr);
   html = html
     .replace(/<title id="pageTitle">.*?<\/title>/, `<title id="pageTitle">${esc(seo.title)}</title>`)
     .replace(/<meta id="metaDescription"[^>]*>/, `<meta id="metaDescription" name="description" content="${esc(seo.desc)}">`)

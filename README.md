@@ -535,3 +535,8 @@ _Autor: soluciones360_
 ## Botón "atrás" y sitemap
 - `js/backnav.js`: en fichas y paneles, cerrar una foto ampliada o ventana con "atrás" da un paso atrás sin salir de la página; en el inicio (`/`) pide confirmar "¿Seguro que deseas salir de la aplicación?" (Salir / No salir).
 - `/sitemap.xml` se arma desde D1 en cada petición: negocios aprobados, logo, banner, galería y fotos de productos (también bajo `/marketplace`) más las páginas estáticas del generador. Lo nuevo aparece solo.
+
+## Indexación (Search Console)
+- `robots.txt` permite las lecturas públicas de `/api/` (businesses, products, categories, comunas, home-data, reviews, serve, images) para que Google pueda renderizar fichas y productos; sigue bloqueando `/admin`, `/cuenta`, `/api/auth` y `/api/upload`.
+- `functions/search/index.js` sirve `/search` con 200 (Pages lo redirigía a `/search/`).
+- Las fichas y `/marketplace` traen contenido visible desde el servidor (nombre, descripción, teléfono, productos), y el JSON-LD usa imágenes públicas (`/images`, `/img`) en vez de `/api/serve`.

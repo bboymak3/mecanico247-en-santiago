@@ -2,6 +2,17 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /cuenta
-Disallow: /api/
+Disallow: /api/auth
+Disallow: /api/upload
+
+# Datos públicos que las páginas leen con JavaScript: Google debe poder verlos para renderizar fichas y productos
+Allow: /api/businesses
+Allow: /api/products
+Allow: /api/categories
+Allow: /api/comunas
+Allow: /api/home-data
+Allow: /api/reviews
+Allow: /api/serve
+Allow: /api/images
 
 Sitemap: https://ensantiago.mecanico247.com/sitemap.xml

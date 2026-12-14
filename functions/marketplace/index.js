@@ -5,6 +5,13 @@
 import { ensureSchema } from '../_lib/shared.js';
 
 const ORIGIN = 'https://ensantiago.mecanico247.com';
+// Imagen pública sin pasar por /api/ (Google las ve): fotos del repo en /images, el resto en /img/<clave R2>
+const imgPublic = (key) => {
+  key = String(key || '');
+  if (/^https?:\/\//.test(key)) return key;
+  if (key.startsWith('static/')) return `${ORIGIN}/images/${key.slice(7).split('/').map(encodeURIComponent).join('/')}`;
+  return `${ORIGIN}/img/${key.split('/').map(encodeURIComponent).join('/')}`;
+};
 const clip = (s, n) => { s = String(s ?? '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s; };
 
 export async function onRequestGet(context) {
@@ -40,7 +47,7 @@ export async function onRequestGet(context) {
             name: p.name,
             sku: p.slug,
             description: clip(p.description || p.name, 300),
-            ...(p.image ? { image: [`${ORIGIN}/api/serve?key=${encodeURIComponent(p.image)}`] } : {}),
+            ...(p.image ? { image: [imgPublic(p.image)] } : {}),
             ...(p.category ? { category: p.category } : {}),
             ...(p.business_name ? { brand: { '@type': 'Brand', name: p.business_name } } : {}),
             offers: {
@@ -58,6 +65,10 @@ export async function onRequestGet(context) {
       };
       const tag = `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n`;
       html = html.replace('</head>', tag + '</head>');
+      // Lista visible sin JavaScript (el JS la reemplaza al cargar): evita que Google vea la página vacía
+      const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]));
+      const list = rows.slice(0, 48).map((p) => `<article class="product-card"><div class="product-card-body"><h3>${esc(p.name)}</h3><p>$${Math.round(Number(p.price)).toLocaleString('es-CL')}${p.business_name ? ' · ' + esc(p.business_name) : ''}</p></div></article>`).join('');
+      html = html.replace('<div class="loading">Cargando productos...</div>', () => list);
     }
   } catch (e) { /* si D1 falla, se sirve la página sin los datos extra */ }
 
