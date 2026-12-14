@@ -1,0 +1,38 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:ensantiago.mecanico247.com:docs/llms-txt",
+      "displayName": "Mecánico247 En Santiago: guía del sitio (llms.txt)",
+      "type": "text/markdown",
+      "url": "https://ensantiago.mecanico247.com/llms.txt",
+      "description": "Directorio de talleres mecánicos, autolavados, grúas y productos automotrices en Santiago de Chile, con enlaces a sus secciones.",
+      "representativeQueries": [
+        "talleres mecánicos en Santiago de Chile",
+        "dónde encontrar un mecánico a domicilio en Santiago",
+        "directorio de servicios automotrices por comuna"
+      ]
+    },
+    {
+      "identifier": "urn:air:ensantiago.mecanico247.com:catalog/sitemap",
+      "displayName": "Mecánico247 En Santiago: sitemap con fichas e imágenes",
+      "type": "application/xml",
+      "url": "https://ensantiago.mecanico247.com/sitemap.xml",
+      "description": "Todas las páginas públicas: fichas de negocios, servicios, comunas, vehículos y blog.",
+      "representativeQueries": [
+        "lista de talleres mecánicos registrados en Mecánico247",
+        "páginas de servicios automotrices en Santiago"
+      ]
+    },
+    {
+      "identifier": "urn:air:ensantiago.mecanico247.com:api/businesses",
+      "displayName": "Mecánico247 En Santiago: API pública de negocios",
+      "type": "application/json",
+      "url": "https://ensantiago.mecanico247.com/api/businesses?limit=100",
+      "description": "Listado en JSON de negocios aprobados con nombre, categoría, comuna y contacto. Solo lectura.",
+      "representativeQueries": [
+        "talleres mecánicos aprobados con su comuna y teléfono",
+        "negocios de autolavado y grúas en Santiago"
+      ]
+    }
+  ]
+}
