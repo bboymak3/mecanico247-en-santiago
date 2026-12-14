@@ -82,10 +82,59 @@ def cercanas(c, n=6):
     return sorted(others, key=lambda x: haversine(c, x))[:n]
 
 
+def rumbo(a, b):
+    """Dirección cardinal aproximada de a hacia b."""
+    dy = b["lat"] - a["lat"]
+    dx = (b["lon"] - a["lon"]) * math.cos(math.radians(a["lat"]))
+    ang = (math.degrees(math.atan2(dx, dy)) + 360) % 360
+    return ["norte", "noreste", "este", "sureste", "sur", "suroeste", "oeste", "noroeste"][int((ang + 22.5) // 45) % 8]
+
+
+def seed(txt):
+    return sum(ord(ch) * (i + 1) for i, ch in enumerate(txt))
+
+
+VEH_INFO = json.load(open(os.path.join(ROOT, "data/vehiculos_info.json"), encoding="utf-8"))
+_POSTS = None
+
+
+def indexables():
+    """Artículos que sí se publican para buscadores (los noindex quedan fuera de enlaces destacados y sitemap)."""
+    global _POSTS
+    if _POSTS is None:
+        _POSTS = [x for x in load_posts() if x.get("index", "yes") != "no"]
+    return _POSTS
+
+
+def related_posts(keys, n=3, sd=0):
+    """Artículos indexables afines a las palabras clave; completa con otros según la semilla."""
+    ps = indexables()
+    keys = [norm(k) for k in keys]
+    scored = sorted(ps, key=lambda x: -sum(norm(x["title"] + " " + x["category"] + " " + x.get("excerpt", "")).count(k) for k in keys))
+    top = [x for x in scored if any(k in norm(x["title"] + " " + x["category"] + " " + x.get("excerpt", "")) for k in keys)]
+    pick = top[:n]
+    rest = [x for x in ps if x not in pick]
+    i = sd % max(1, len(rest))
+    while len(pick) < n and rest:
+        pick.append(rest[i % len(rest)]); i += 7
+    return pick[:n]
+
+
+def related_posts_html(titulo, posts_):
+    items = "".join(f'<li><a href="/blog/{x["slug"]}">{e(x["title"])}</a> <span class="read">· {e(x["category"])}</span></li>' for x in posts_)
+    return f"""
+<section class="page-section">
+  <div class="container">
+    <h2><i class="fas fa-book-open"></i> {titulo}</h2>
+    <div class="prose"><ul>{items}</ul></div>
+  </div>
+</section>"""
+
+
 # ---------------------------------------------------------------------------
 # Cabecera, navegación y pie comunes
 # ---------------------------------------------------------------------------
-def head(title, description, canonical, og_type="website", schema=None, extra_head=""):
+def head(title, description, canonical, og_type="website", schema=None, extra_head="", robots="index, follow, max-image-preview:large, max-snippet:-1"):
     schemas = "".join(
         '<script type="application/ld+json">' + json.dumps(s, ensure_ascii=False) + "</script>\n"
         for s in (schema or [])
@@ -97,7 +146,7 @@ def head(title, description, canonical, og_type="website", schema=None, extra_he
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="robots" content="{robots}">
 <link rel="canonical" href="{ORIGIN}{canonical}">
 <meta name="theme-color" content="#dc2626">
 <link rel="icon" type="image/svg+xml" href="/images/llave-favicon.svg">
@@ -192,9 +241,9 @@ def footer():
 """
 
 
-def page(title, description, canonical, body, og_type="website", schema=None, extra_head="", scripts="", active=""):
+def page(title, description, canonical, body, og_type="website", schema=None, extra_head="", scripts="", active="", robots="index, follow, max-image-preview:large, max-snippet:-1"):
     return (
-        head(title, description, canonical, og_type, schema, extra_head)
+        head(title, description, canonical, og_type, schema, extra_head, robots)
         + navbar(active)
         + body
         + footer()
@@ -396,25 +445,39 @@ def comuna_page(c):
     near_chips = "".join(
         f'<a class="chip" href="/comunas/{x["slug"]}"><i class="fas fa-location-dot"></i> {e(x["name"])} · ~{haversine(c, x)} km</a>'
         for x in near)
+    veh_cards = "".join(veh_card(VEH_BY_SLUG[s]) for s in POPULARES)
+    # Contenido propio de cada comuna (calculado con distancias y rumbos reales entre comunas)
+    sd = seed(c["slug"])
+    vecinas = cercanas(c, 4)
+    vec_txt = ", ".join(f"{x['name']} (~{haversine(c, x)} km al {rumbo(c, x)})" for x in vecinas)
+    if c["km"] <= 6:
+        perfil = f"Está en la zona central de la ciudad, así que la oferta de talleres y repuestos es amplia y los traslados cortos; el desafío suele ser el tráfico y el estacionamiento. En {c['name']} conviene pedir hora con anticipación y confirmar dónde dejar el vehículo."
+    elif c["km"] <= 14:
+        perfil = f"Forma parte del anillo urbano consolidado de Santiago, con tráfico denso en horas punta y buena conectividad con el centro (~{c['km']} km). Es habitual combinar el taller de {c['name']} con los de las comunas vecinas según horario y disponibilidad."
+    elif c["km"] <= 28:
+        perfil = f"Está a unos {c['km']} km del centro, en la periferia urbana, donde conviene calcular el tiempo de viaje y evitar las horas punta. Si no hay talleres en {c['name']} que trabajen tu servicio, la comuna vecina más próxima es {vecinas[0]['name']}."
+    else:
+        perfil = f"Está a unos {c['km']} km del centro, ya en el borde de la Región Metropolitana, por lo que muchos conductores combinan trabajo, traslado y retorno. Antes de salir conviene confirmar horarios y, si la falla impide conducir, preguntar por servicio a domicilio o grúa."
+    acceso = f"""<p><strong>Dónde queda {e(c['name'])}:</strong> {e(c['name'])} pertenece a la provincia de {e(c['province'])}, a ~{c['km']} km del centro de Santiago. Las comunas más próximas son {e(vec_txt)}.</p>
+      <p>{e(perfil)}</p>"""
+    serv_order = sorted(SERVICIOS, key=lambda x: (seed(x[0]) + sd) % 11)
     serv_cards = "".join(
         f'<a class="category-card" href="/search?q={e(q)}"><div class="category-card-icon"><i class="fas {icon}"></i></div>'
-        f'<div class="category-card-name">{e(name)}</div></a>' for name, icon, desc, q in SERVICIOS)
-    veh_cards = "".join(veh_card(VEH_BY_SLUG[s]) for s in POPULARES)
+        f'<div class="category-card-name">{e(name)}</div></a>' for name, icon, desc, q in serv_order)
+    pop = [VEHICULOS[(sd + 5 * i) % len(VEHICULOS)] for i in range(8)]
+    pop = list({v_["slug"]: v_ for v_ in pop}.values())
+    rel_html = related_posts_html(f"Guías útiles para conductores de {e(c['name'])}", related_posts(["frenos", "mantencion", "motor", "invierno", "revision tecnica"], 3, sd))
     faqs = [
         (f"¿Cómo encuentro un taller mecánico en {c['name']}?",
          f"En esta página aparecen los talleres registrados en {c['name']}. Si todavía no hay ninguno, puedes revisar las comunas cercanas o usar el buscador para filtrar por servicio."),
         (f"¿Los talleres de {c['name']} atienden a domicilio?",
-         "Depende de cada taller. Algunos ofrecen atención a domicilio y otros solo reciben el vehículo en su local. Revisa la ficha del negocio o consulta directamente antes de trasladarte."),
+         f"Depende de cada taller. {c['name']} está a ~{c['km']} km del centro, así que para trabajos menores un mecánico a domicilio evita el traslado; para trabajos mayores conviene llevar el vehículo al taller. Revisa la ficha del negocio o consulta antes."),
         (f"¿Puedo registrar mi taller de {c['name']} en el directorio?",
-         "Sí. El registro es gratuito. Crea tu cuenta en la sección de acceso, completa la ficha con tus servicios y datos de contacto, y el taller aparecerá cuando sea aprobado."),
-        ("¿Qué servicios se pueden encontrar en el directorio?",
-         "Mecánica general, electromecánica, frenos y embrague, scanner y diagnóstico, aire acondicionado, mantención preventiva y otros servicios automotrices. La oferta depende de los talleres registrados en cada comuna."),
-        ("¿El directorio cobra por contactar a un taller?",
-         "No. Mecánico247 es un directorio: mostrar talleres y derivar contactos no tiene costo para el conductor. Cada taller fija sus precios y condiciones."),
+         f"Sí, es gratis. Crea tu cuenta, completa la ficha con tus servicios y tu dirección en {c['name']}, y el taller aparecerá cuando sea aprobado."),
         (f"¿Cómo llegar a {c['name']}?",
-         f"{c['detalle']} Si vas en auto, revisa el estado del tránsito y considera espacio para estacionar cerca del taller."),
-        ("¿Atienden vehículos híbridos o eléctricos?",
-         "Algunos talleres trabajan sistemas híbridos y eléctricos, pero no todos. Revisa los servicios declarados en la ficha y confirma con el taller antes de agendar."),
+         f"{c['detalle']} Está a ~{c['km']} km del centro; desde {vecinas[0]['name']} queda a ~{haversine(c, vecinas[0])} km al {rumbo(vecinas[0], c)}. Si vas en auto, revisa el estado del tránsito y considera espacio para estacionar cerca del taller."),
+        (f"¿Qué comunas cercanas a {c['name']} puedo revisar si no encuentro el servicio?",
+         f"Las más próximas son {vec_txt}. Cada una tiene su propia página con los talleres registrados."),
     ]
     faq_html = "".join(
         f'<details class="faq-item"><summary>{e(q)}</summary><div class="faq-body">{e(a)}</div></details>'
@@ -459,6 +522,7 @@ def comuna_page(c):
       <h2>Cómo buscar un taller en {e(c['name'])}</h2>
       <p>{e(c['name'])} es una comuna de la provincia de {e(c['province'])}, a unos {c['km']} km del centro de Santiago. {e(c['resumen'])}</p>
       <p>{e(c['detalle'])} Por eso, antes de trasladar el vehículo conviene confirmar la dirección, el horario y si el taller trabaja el sistema o la marca que necesitas.</p>
+      {acceso}
       <p>En este directorio puedes comparar talleres de {e(c['name'])} por tipo de servicio, revisar su ficha y contactarlos directamente. La información de cada negocio es responsabilidad del taller; si detectas un dato desactualizado, avísanos para corregirlo.</p>
       <p>Si tienes un taller en {e(c['name'])} y aún no aparece, puedes <a href="/login">registrarlo gratis</a> y completar sus servicios y datos de contacto.</p>
     </div>
@@ -477,13 +541,15 @@ def comuna_page(c):
   <div class="container">
     <h2><i class="fas fa-car"></i> Vehículos que atienden los talleres</h2>
     <p class="section-sub">Modelos habituales en Santiago. Abre la ficha del modelo para ver qué revisar y cómo buscar talleres.</p>
-    {veh_grid([VEH_BY_SLUG[s] for s in POPULARES])}
+    {veh_grid(pop)}
     <div class="page-actions" style="margin-top:20px">
       <a class="btn-outline" href="/vehiculos/"><i class="fas fa-list"></i> Ver los 32 modelos</a>
       <button class="btn-primary" type="button" data-abrir-vehiculos><i class="fas fa-car"></i> Buscar por vehículo</button>
     </div>
   </div>
 </section>
+
+{rel_html}
 
 <section class="page-section">
   <div class="container">
@@ -625,6 +691,12 @@ def vehiculos_index():
 
 
 def vehiculo_page(v):
+    inf = VEH_INFO["modelos"][v["slug"]]
+    seg = VEH_INFO["segmentos"][inf["seg"]]
+    nm = f"{v['make']} {v['model']}"
+    revisar_li = "".join(f"<li><strong>{e(t)}:</strong> {e(d)}</li>" for t, d in seg["revisar"])
+    rel_posts = related_posts([seg["revisar"][0][0], seg["revisar"][2][0], v["make"], "mantencion"], 3, seed(v["slug"]))
+    rel_html_v = related_posts_html(f"Guías para cuidar tu {e(nm)}", rel_posts)
     same = [x for x in VEHICULOS if x["make"] == v["make"] and x["slug"] != v["slug"]]
     related = (same + [x for x in VEHICULOS if x["slug"] != v["slug"]])[:4]
     related_html = "".join(veh_card(x) for x in related)
@@ -635,7 +707,9 @@ def vehiculo_page(v):
         (f"¿Dónde encontrar talleres para un {v['make']} {v['model']} en Santiago?",
          f"Usa el buscador del directorio y filtra por servicio o comuna. También puedes revisar las páginas de comuna para ver los talleres registrados cerca de ti."),
         (f"¿Qué conviene revisar en un {v['make']} {v['model']}?",
-         "Además de la mantención por kilometraje, revisa frenos, neumáticos, niveles, batería y los testigos del tablero. Ante un ruido o una vibración nueva, conviene hacer un diagnóstico temprano."),
+         f"Por ser un {seg['nombre']}, lo más habitual es revisar: " + "; ".join(t.lower() for t, d in seg["revisar"][:4]) + ". Confirma intervalos y especificaciones en el manual de tu versión."),
+        (f"¿Qué uso suele tener un {v['make']} {v['model']} en Santiago?",
+         f"{inf['nota']} Suele enfrentar {seg['uso']}, y de eso depende cada cuánto conviene visitar el taller."),
         ("¿Los talleres del directorio trabajan todas las marcas?",
          "No todos. Cada ficha indica los servicios y especialidades del taller. Si tu modelo no aparece, consulta directamente antes de agendar."),
         ("¿Puedo cotizar por el directorio?",
@@ -667,20 +741,15 @@ def vehiculo_page(v):
       <div class="veh-photo-big"><img src="{v['img']}" alt="{e(v['make'])} {e(v['model'])}" width="{v['w']}" height="{v['h']}"></div>
       <div class="prose">
         <h2>{e(v['make'])} {e(v['model'])}: qué revisar</h2>
-        <p>Si tienes un {e(v['make'])} {e(v['model'])}, el directorio te ayuda a encontrar un taller en Santiago para la mantención habitual y para los trabajos que surjan con el uso. No necesitas buscar solo por marca: también puedes filtrar por servicio y por comuna.</p>
-        <ul>
-          <li><strong>Mantención:</strong> aceite, filtros, correas y revisión de niveles según el kilometraje.</li>
-          <li><strong>Frenos:</strong> pastillas, discos, líquido y funcionamiento del ABS.</li>
-          <li><strong>Embrague y transmisión:</strong> ruidos, patinaje o cambios bruscos.</li>
-          <li><strong>Electrónica:</strong> batería, alternador, sensores y testigos del tablero.</li>
-          <li><strong>Aire acondicionado:</strong> carga de gas, filtro y limpieza del sistema.</li>
-          <li><strong>Suspensión y dirección:</strong> vibraciones, ruidos y desgaste de neumáticos.</li>
-        </ul>
+        <p>{e(inf['nota'])} Como {e(seg['nombre'])}, enfrenta con frecuencia {e(seg['uso'])}. Estos son los puntos que más conviene vigilar:</p>
+        <ul>{revisar_li}</ul>
         <p>Antes de agendar, confirma con el taller si trabaja tu modelo y si tiene disponibilidad. Para una revisión general, puedes <a href="/search?q={e(v['make'])}">buscar talleres que atiendan {e(v['make'])}</a> o revisar las <a href="/comunas/">comunas de la Región Metropolitana</a>.</p>
       </div>
     </div>
   </div>
 </section>
+
+{rel_html_v}
 
 {recomendados(f"Talleres recomendados para tu {e(v['make'])} {e(v['model'])}", "Empieza por Global Pro y Electromecánico a domicilio. Desliza para ver todos y toca una ficha para contactar.")}
 
@@ -765,7 +834,7 @@ def blog_index(posts):
         {"@context": "https://schema.org", "@type": "Blog", "name": "Blog Mecánico247",
          "url": ORIGIN + "/blog/", "inLanguage": "es-CL",
          "blogPost": [{"@type": "BlogPosting", "headline": p["title"],
-                       "url": f"{ORIGIN}/blog/{p['slug']}", "datePublished": p["date"]} for p in posts[:20]]},
+                       "url": f"{ORIGIN}/blog/{p['slug']}", "datePublished": p["date"]} for p in indexables()[:20]]},
     ]
     scripts = """<script src="/js/blog.js" defer></script>"""
     return page("Blog automotriz: guías para conductores en Santiago | Mecánico247",
@@ -776,8 +845,9 @@ def blog_index(posts):
 def blog_post(p, posts):
     body2, toc = make_toc(p["body"])
     toc_html = "".join(f'<a href="#{sid}">{e(text)}</a>' for sid, text in toc)
-    same = [x for x in posts if x["slug"] != p["slug"] and x["category"] == p["category"]][:2]
-    fill = [x for x in posts if x["slug"] != p["slug"] and x not in same][:3 - len(same)]
+    pool = [x for x in posts if x.get("index", "yes") != "no"]
+    same = [x for x in pool if x["slug"] != p["slug"] and x["category"] == p["category"]][:2]
+    fill = [x for x in pool if x["slug"] != p["slug"] and x not in same][:3 - len(same)]
     related = (same + fill)[:3]
     related_html = "".join(article_card(x) for x in related)
     body = f"""
@@ -847,8 +917,9 @@ def blog_post(p, posts):
          "mainEntityOfPage": {"@type": "WebPage", "@id": f"{ORIGIN}/blog/{p['slug']}"}},
     ]
     extras = f'<meta property="article:published_time" content="{p["date"]}">\n'
+    robots = "noindex, follow" if p.get("index", "yes") == "no" else "index, follow, max-image-preview:large, max-snippet:-1"
     return page(p["title"] + " | Mecánico247", p["description"], f"/blog/{p['slug']}", body,
-                og_type="article", schema=schema, extra_head=extras, active="blog")
+                og_type="article", schema=schema, extra_head=extras, active="blog", robots=robots)
 
 
 # ---------------------------------------------------------------------------
@@ -1074,6 +1145,7 @@ def servicio_page(sv):
     senales = "".join(f"<li>{e(x)}</li>" for x in sv["senales"])
     consultar = "".join(f"<li>{e(x)}</li>" for x in sv["consultar"])
     n = len(names)
+    rel_sv = related_posts_html(f"Artículos sobre {e(sv['nombre'].lower())}", related_posts(re.findall(r"\w{5,}", sv["nombre"]) + [g["nombre"]], 3, seed(sv["slug"])))
     body = f"""
 <section class="page-hero">
   <div class="container">
@@ -1109,6 +1181,7 @@ def servicio_page(sv):
   </div>
 </section>
 {otros_sec}
+{rel_sv}
 <section class="page-section" id="negocios">
   <div class="container">
     <h2><i class="fas fa-store"></i> Negocios que ofrecen {e(sv['nombre'].lower())}</h2>
@@ -1207,7 +1280,7 @@ def main():
         "servicios": home_servicios(),
         "vehiculos": home_vehiculos(),
         "comunas": home_comunas(),
-        "blog": home_blog(posts),
+        "blog": home_blog(indexables()),
         "modal": modal_vehiculos(),
     })
 
@@ -1215,13 +1288,13 @@ def main():
         {"path": "/", "changefreq": "daily", "priority": "1.0", "lastmod": TODAY},
         {"path": "/search", "changefreq": "daily", "priority": "0.9", "lastmod": TODAY},
         {"path": "/marketplace", "changefreq": "weekly", "priority": "0.7", "lastmod": TODAY},
-        {"path": "/blog/", "changefreq": "weekly", "priority": "0.9", "lastmod": posts[0]["date"] if posts else TODAY},
+        {"path": "/blog/", "changefreq": "weekly", "priority": "0.9", "lastmod": indexables()[0]["date"] if posts else TODAY},
         {"path": "/comunas/", "changefreq": "weekly", "priority": "0.9", "lastmod": TODAY},
         {"path": "/vehiculos/", "changefreq": "weekly", "priority": "0.8", "lastmod": TODAY},
         {"path": "/servicios/", "changefreq": "weekly", "priority": "0.9", "lastmod": TODAY},
     ]
     urls += [{"path": f"/servicios/{x['slug']}", "changefreq": "monthly", "priority": "0.8", "lastmod": TODAY} for x in SERVICIOS_LIST]
-    urls += [{"path": f"/blog/{p['slug']}", "changefreq": "monthly", "priority": "0.7", "lastmod": p["date"]} for p in posts]
+    urls += [{"path": f"/blog/{p['slug']}", "changefreq": "monthly", "priority": "0.7", "lastmod": p["date"]} for p in indexables()]
     urls += [{"path": f"/comunas/{c['slug']}", "changefreq": "weekly", "priority": "0.8", "lastmod": TODAY} for c in COMUNAS]
     urls += [{"path": f"/vehiculos/{v['slug']}", "changefreq": "monthly", "priority": "0.6", "lastmod": TODAY,
               "images": [{"loc": v["img"], "title": f"{v['make']} {v['model']}"}]} for v in VEHICULOS]
@@ -1230,6 +1303,23 @@ def main():
         if u["path"] == "/":
             u["images"] = [{"loc": "/images/og-image.jpg", "title": "Mecánico247 En Santiago: directorio de talleres mecánicos"},
                            {"loc": "/images/llave-512.png", "title": "Logo Mecánico247"}]
+    # lastmod real: la fecha solo cambia si cambió el HTML de la página (registro en data/lastmod.json)
+    import hashlib
+    reg_path = os.path.join(ROOT, "data/lastmod.json")
+    reg = json.load(open(reg_path, encoding="utf-8")) if os.path.exists(reg_path) else {}
+    for u in urls:
+        f = os.path.join(ROOT, u["path"].lstrip("/") + ("index.html" if u["path"].endswith("/") else ".html"))
+        if u["path"] == "/":
+            f = os.path.join(ROOT, "index.html")
+        if not os.path.exists(f) or u["path"] in ("/search", "/marketplace"):
+            continue
+        h = hashlib.sha1(open(f, "rb").read()).hexdigest()
+        prev = reg.get(u["path"])
+        if not prev or prev["hash"] != h:
+            reg[u["path"]] = {"hash": h, "date": TODAY}
+        if not u["path"].startswith("/blog/") or u["path"] == "/blog/":
+            u["lastmod"] = reg[u["path"]]["date"]
+    json.dump(reg, open(reg_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
     js = "// Generado por scripts/generate_content.py — no editar a mano.\nexport const STATIC_PAGES = " + \
          json.dumps(urls, ensure_ascii=False, indent=2) + ";\n"
     write(os.path.join(ROOT, "functions/_lib/static-pages.js"), js)
