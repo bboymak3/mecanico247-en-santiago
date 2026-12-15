@@ -26,6 +26,22 @@ SITE = "Mecánico247 En Santiago"
 TODAY = date.today().isoformat()
 
 COMUNAS = json.load(open(os.path.join(ROOT, "data/comunas.json"), encoding="utf-8"))
+
+# Cobertura geográfica para datos estructurados: Región Metropolitana de Santiago (Chile)
+REGION_WIKI = "https://es.wikipedia.org/wiki/Regi%C3%B3n_Metropolitana_de_Santiago"
+AREA_REGION = {
+    "@type": "AdministrativeArea",
+    "name": "Región Metropolitana de Santiago",
+    "alternateName": "Santiago, Chile",
+    "sameAs": REGION_WIKI,
+    "containedInPlace": {"@type": "Country", "name": "Chile", "sameAs": "https://es.wikipedia.org/wiki/Chile"},
+}
+GEO_META = (
+    '<meta name="geo.region" content="CL-RM">\n'
+    '<meta name="geo.placename" content="Santiago, Región Metropolitana, Chile">\n'
+    '<meta name="geo.position" content="-33.4489;-70.6693">\n'
+    '<meta name="ICBM" content="-33.4489, -70.6693">\n'
+)
 VEHICULOS = json.load(open(os.path.join(ROOT, "data/vehiculos.json"), encoding="utf-8"))
 VEH_BY_SLUG = {v["slug"]: v for v in VEHICULOS}
 MARCAS = sorted({v["make"] for v in VEHICULOS})
@@ -209,7 +225,7 @@ def head(title, description, canonical, og_type="website", schema=None, extra_he
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{SITE}">
 <meta property="og:locale" content="es_CL">
-<meta property="og:title" content="{e(title)}">
+{GEO_META}<meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{ORIGIN}{canonical}">
 <meta property="og:image" content="{ORIGIN}/images/og-image.jpg">
@@ -868,7 +884,10 @@ def comuna_page(c):
         {"@context": "https://schema.org", "@type": "WebPage",
          "name": title, "url": f"{ORIGIN}/comunas/{c['slug']}",
          "about": {"@type": "Place", "name": c["name"], "address": {"@type": "PostalAddress",
-                    "addressLocality": c["name"], "addressRegion": "Región Metropolitana", "addressCountry": "CL"}},
+                    "addressLocality": c["name"], "addressRegion": "Región Metropolitana de Santiago", "addressCountry": "CL"},
+                    "geo": {"@type": "GeoCoordinates", "latitude": c["lat"], "longitude": c["lon"]},
+                    "containedInPlace": AREA_REGION},
+         "spatialCoverage": AREA_REGION,
          "isPartOf": {"@type": "WebSite", "url": ORIGIN + "/"}},
         faq_schema,
     ]
@@ -1468,12 +1487,12 @@ def servicio_page(sv):
 
 {cta_registro()}
 """
-    prov = [{"@type": "LocalBusiness", "name": NEGOCIOS[s_], "url": f"{ORIGIN}/{s_}"} for s_ in sv["negocios"] if s_ in NEGOCIOS]
+    prov = [{"@type": "LocalBusiness", "name": NEGOCIOS[s_], "url": f"{ORIGIN}/{s_}", "areaServed": AREA_REGION} for s_ in sv["negocios"] if s_ in NEGOCIOS]
     schema = [
         breadcrumb_schema([("Inicio", "/"), ("Servicios", "/servicios/"), (sv["nombre"], url)]),
         {"@context": "https://schema.org", "@type": "Service", "name": sv["nombre"], "serviceType": sv["nombre"],
          "description": sv["resumen"], "url": ORIGIN + url,
-         "areaServed": {"@type": "City", "name": "Santiago de Chile"}, "provider": prov},
+         "areaServed": AREA_REGION, "provider": prov},
         {"@context": "https://schema.org", "@type": "FAQPage",
          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
     ]

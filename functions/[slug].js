@@ -42,13 +42,16 @@ function seoBlock(b, slug, products = []) {
     ...(b.phone ? { telephone: b.phone } : {}),
     ...(b.email ? { email: b.email } : {}),
     ...(b.website ? { sameAs: [b.website] } : {}),
-    areaServed: { '@type': 'City', name: b.ciudad || 'Santiago' },
+    areaServed: [
+      ...(b.comuna ? [{ '@type': 'City', name: b.comuna, containedInPlace: { '@type': 'AdministrativeArea', name: 'Región Metropolitana de Santiago' } }] : []),
+      { '@type': 'AdministrativeArea', name: 'Región Metropolitana de Santiago', containedInPlace: { '@type': 'Country', name: 'Chile' } },
+    ],
     isPartOf: { '@type': 'WebSite', name: SITE, url: `${ORIGIN}/` },
     address: {
       '@type': 'PostalAddress',
       ...(b.address ? { streetAddress: b.address } : {}),
       addressLocality: b.comuna || b.ciudad || 'Santiago',
-      addressRegion: b.region || 'Región Metropolitana',
+      addressRegion: 'Región Metropolitana de Santiago',
       addressCountry: 'CL',
     },
   };
@@ -91,6 +94,10 @@ function seoBlock(b, slug, products = []) {
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${SITE}">
 <meta property="og:locale" content="es_CL">
+<meta name="geo.region" content="CL-RM">
+<meta name="geo.placename" content="Santiago, Región Metropolitana, Chile">
+<meta name="geo.position" content="-33.4489;-70.6693">
+<meta name="ICBM" content="-33.4489, -70.6693">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
