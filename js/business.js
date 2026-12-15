@@ -126,7 +126,11 @@ async function initBusiness() {
         <div class="detail-section">
           <h2><i class="fas fa-images"></i> Galería <span class="detail-count-badge">${images.length}</span></h2>
           <div class="gallery-grid">
-            ${images.map((im, idx) => `
+            ${images.filter((im, _i, all) => {
+              // Oculta variantes -640/-960 si existe la versión base (evita fotos repetidas)
+              const m = /^(.*)-(640|960)\.webp$/.exec(im.r2_key || '');
+              return !(m && all.some(o => o.r2_key === m[1] + '.webp'));
+            }).map((im, idx) => `
               <div class="gallery-item" data-full="/api/serve?key=${encodeURIComponent(im.r2_key)}">
                 <img src="/api/serve?key=${encodeURIComponent(im.r2_key)}" alt="${escapeHtml(b.name)} - foto ${idx + 1}" loading="lazy">
               </div>
