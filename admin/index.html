@@ -47,6 +47,7 @@
     <button class="admin-tab active" data-tab="businesses"><i class="fas fa-store"></i> Talleres</button>
     <button class="admin-tab" data-tab="products"><i class="fas fa-tag"></i> Productos</button>
     <button class="admin-tab" data-tab="categories"><i class="fas fa-th-large"></i> Categorías</button>
+    <button class="admin-tab" data-tab="requests"><i class="fas fa-mobile-alt"></i> Solicitudes app <span id="requestsBadge"></span></button>
   </div>
 
   <!-- PANEL: BUSINESSES -->
@@ -93,6 +94,22 @@
         </thead>
         <tbody id="categoryTableBody">
           <tr><td colspan="6" class="loading">Cargando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- PANEL: SOLICITUDES PARA UNIRSE A MULTIMECANICO247 -->
+  <div class="admin-panel" id="panel-requests">
+    <p style="margin-bottom:12px;font-size:0.9rem;color:var(--gray-600);">Talleres que pidieron unirse a multimecanico247.app desde <a href="/unirse/" target="_blank">/unirse/</a>. Crea su invitación en el <a href="https://multimecanico247.activo.workers.dev/admin/" target="_blank" rel="noopener">administrador de multimecanico247</a>, envíales el link por WhatsApp y márcala como invitada.</p>
+    <div class="admin-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th><th>Taller</th><th>Contacto</th><th>Comuna</th><th>Mensaje</th><th>Estado</th><th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="requestTableBody">
+          <tr><td colspan="7" class="loading">Cargando...</td></tr>
         </tbody>
       </table>
     </div>
@@ -192,7 +209,7 @@
 </div>
 
 <script src="/js/imgupload.js?v=1"></script>
-<script src="/js/admin.js?v=11"></script>
+<script src="/js/admin.js?v=12"></script>
 <script src="/js/backnav.js?v=1"></script>
 </body>
 </html>

@@ -434,6 +434,71 @@ async function deleteProduct(id) {
 }
 window.deleteProduct = deleteProduct;
 
+// ─── Solicitudes para unirse a multimecanico247 ─────────────
+// Llegan desde el formulario público /unirse/. El admin crea la invitación en
+// multimecanico247, la envía por WhatsApp y marca la solicitud como invitada.
+const escR = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]));
+const REQ_LABEL = { nueva: 'Nueva', invitada: 'Invitada', descartada: 'Descartada' };
+const REQ_CLASS = { nueva: 'pending', invitada: 'approved', descartada: 'rejected' };
+function waLink(phone) {
+  let d = String(phone || '').replace(/\D/g, '');
+  if (d.length === 9 && d.startsWith('9')) d = '56' + d; // celular chileno sin código de país
+  return d.length >= 8 ? 'https://wa.me/' + d : '';
+}
+async function loadRequests() {
+  const tbody = $('#requestTableBody');
+  if (!tbody) return;
+  try {
+    const res = await fetch('/api/solicitudes', { headers: authHeaders() });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'No se pudieron cargar');
+    const list = data.requests || [];
+    const nuevas = list.filter(r => r.status === 'nueva').length;
+    const badge = $('#requestsBadge');
+    if (badge) badge.innerHTML = nuevas ? '<span class="status-badge status-pending">' + nuevas + ' nuevas</span>' : '';
+    if (!list.length) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--gray-500);">Aún no hay solicitudes.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = list.map(r => {
+      const wa = waLink(r.phone);
+      return `<tr>
+        <td><small>${escR(String(r.created_at || '').slice(0, 16))}</small></td>
+        <td><strong>${escR(r.business_name)}</strong></td>
+        <td>${escR(r.contact_name)}<br><small>${escR(r.phone)}</small>${r.email ? '<br><small>' + escR(r.email) + '</small>' : ''}</td>
+        <td>${escR(r.comuna || '—')}</td>
+        <td style="max-width:260px;white-space:pre-wrap;"><small>${escR(r.message || '—')}</small></td>
+        <td><span class="status-badge status-${REQ_CLASS[r.status] || 'pending'}">${REQ_LABEL[r.status] || escR(r.status)}</span></td>
+        <td>
+          ${wa ? `<a class="btn-secondary" href="${wa}" target="_blank" rel="noopener" style="padding:6px 10px;font-size:0.8rem;display:inline-block;"><i class="fab fa-whatsapp"></i> WhatsApp</a>` : ''}
+          ${r.status !== 'invitada' ? `<button class="btn-primary" onclick="setRequestStatus(${Number(r.id)},'invitada')" style="padding:6px 10px;font-size:0.8rem;"><i class="fas fa-check"></i> Invitada</button>` : ''}
+          ${r.status === 'nueva' ? `<button class="btn-outline" onclick="setRequestStatus(${Number(r.id)},'descartada')" style="padding:6px 10px;font-size:0.8rem;"><i class="fas fa-ban"></i> Descartar</button>` : ''}
+          <button class="btn-outline" onclick="deleteRequest(${Number(r.id)})" style="padding:6px 10px;font-size:0.8rem;border-color:var(--red);color:var(--red);"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>`;
+    }).join('');
+  } catch (e) { showErr('Error cargando solicitudes: ' + e.message); }
+}
+async function setRequestStatus(id, status) {
+  try {
+    const res = await fetch('/api/solicitudes/' + id, { method: 'PUT', headers: authHeaders(), body: JSON.stringify({ status }) });
+    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'No se pudo actualizar');
+    showOk('Solicitud actualizada');
+    loadRequests();
+  } catch (e) { showErr(e.message); }
+}
+window.setRequestStatus = setRequestStatus;
+async function deleteRequest(id) {
+  if (!confirm('¿Borrar esta solicitud?')) return;
+  try {
+    const res = await fetch('/api/solicitudes/' + id, { method: 'DELETE', headers: authHeaders() });
+    if (!res.ok) throw new Error('No se pudo borrar');
+    showOk('Solicitud borrada');
+    loadRequests();
+  } catch (e) { showErr(e.message); }
+}
+window.deleteRequest = deleteRequest;
+
 // ─── Init ───────────────────────────────────────────────────
 (async () => {
   const ok = await checkAuth();
@@ -441,6 +506,7 @@ window.deleteProduct = deleteProduct;
   await loadCategories();
   await loadBusinesses();
   await loadProducts();
+  await loadRequests();
 })();
 
 })();
