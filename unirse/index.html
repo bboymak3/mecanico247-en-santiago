@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Únete a multimecanico247.app — Mecánico247 En Santiago</title>
+<meta name="description" content="Solicita unirte a multimecanico247.app, la aplicación para gestionar tu taller: órdenes, agenda, técnicos y clientes. El acceso es por invitación.">
+<link rel="icon" type="image/svg+xml" href="/images/llave-favicon.svg">
+<meta name="theme-color" content="#dc2626">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mecánico247">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="/images/llave-apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="robots" content="noindex, follow">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="/css/styles.css?v=14">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-logo"><i class="fas fa-wrench"></i><span>Mecánico<span class="logo-accent">247</span></span><small>En Santiago</small></a>
+  </div>
+</nav>
+
+<div class="auth-wrap">
+  <h1>Únete a multimecanico247.app</h1>
+  <p>Nuestra aplicación para gestionar tu taller: órdenes de trabajo, agenda, técnicos y clientes en un solo lugar. El acceso es por invitación: déjanos tus datos y te enviamos el link para registrarte por WhatsApp.</p>
+
+  <div id="okMsg" class="form-success hidden"></div>
+  <div id="errorMsg" class="form-error hidden"></div>
+
+  <form id="joinForm" novalidate>
+    <div class="form-group">
+      <label for="business_name">Nombre del taller *</label>
+      <input type="text" id="business_name" maxlength="100" required autocomplete="organization">
+    </div>
+    <div class="form-group">
+      <label for="contact_name">Tu nombre *</label>
+      <input type="text" id="contact_name" maxlength="80" required autocomplete="name">
+    </div>
+    <div class="form-group">
+      <label for="phone">Celular o WhatsApp *</label>
+      <input type="tel" id="phone" maxlength="30" required inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678">
+    </div>
+    <div class="form-group">
+      <label for="comuna">Comuna *</label>
+      <select id="comuna" required>
+          <option value="">Elige tu comuna</option>
+          <option>Alhué</option>
+          <option>Buin</option>
+          <option>Calera de Tango</option>
+          <option>Cerrillos</option>
+          <option>Cerro Navia</option>
+          <option>Colina</option>
+          <option>Conchalí</option>
+          <option>Curacaví</option>
+          <option>El Bosque</option>
+          <option>El Monte</option>
+          <option>Estación Central</option>
+          <option>Huechuraba</option>
+          <option>Independencia</option>
+          <option>Isla de Maipo</option>
+          <option>La Cisterna</option>
+          <option>La Florida</option>
+          <option>La Granja</option>
+          <option>La Pintana</option>
+          <option>La Reina</option>
+          <option>Lampa</option>
+          <option>Las Condes</option>
+          <option>Lo Barnechea</option>
+          <option>Lo Espejo</option>
+          <option>Lo Prado</option>
+          <option>Macul</option>
+          <option>Maipú</option>
+          <option>María Pinto</option>
+          <option>Melipilla</option>
+          <option>Padre Hurtado</option>
+          <option>Paine</option>
+          <option>Pedro Aguirre Cerda</option>
+          <option>Peñaflor</option>
+          <option>Peñalolén</option>
+          <option>Pirque</option>
+          <option>Providencia</option>
+          <option>Pudahuel</option>
+          <option>Puente Alto</option>
+          <option>Quilicura</option>
+          <option>Quinta Normal</option>
+          <option>Recoleta</option>
+          <option>Renca</option>
+          <option>San Bernardo</option>
+          <option>San Joaquín</option>
+          <option>San José de Maipo</option>
+          <option>San Miguel</option>
+          <option>San Pedro</option>
+          <option>San Ramón</option>
+          <option>Santiago</option>
+          <option>Talagante</option>
+          <option>Tiltil</option>
+          <option>Vitacura</option>
+          <option>Ñuñoa</option>
+          <option>Otra</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="email">Email (opcional)</label>
+      <input type="email" id="email" maxlength="120" autocomplete="email">
+    </div>
+    <div class="form-group">
+      <label for="message">Cuéntanos de tu taller (opcional)</label>
+      <textarea id="message" maxlength="1000" placeholder="Servicios, cuántos técnicos son, etc."></textarea>
+    </div>
+    <div style="position:absolute;left:-9999px;" aria-hidden="true">
+      <label for="sitio_web">No llenar</label>
+      <input type="text" id="sitio_web" tabindex="-1" autocomplete="off">
+    </div>
+    <button type="submit" id="btnSend" class="btn-primary btn-block btn-large"><i class="fas fa-paper-plane"></i> Enviar solicitud</button>
+    <p style="margin-top:8px; font-size:0.8rem; color: var(--gray-500);">Usamos estos datos solo para responder tu solicitud.</p>
+  </form>
+
+  <p class="mt-24 text-center" style="font-size:0.85rem; color: var(--gray-500);">
+    ¿Ya tienes tu invitación? <a href="https://multimecanico247.activo.workers.dev/login/" rel="noopener">Entra a la aplicación</a>
+  </p>
+</div>
+
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const form = $('#joinForm');
+  function showError(msg) { const el = $('#errorMsg'); el.textContent = msg; el.classList.remove('hidden'); }
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('#errorMsg').classList.add('hidden');
+    const data = {
+      business_name: $('#business_name').value.trim(),
+      contact_name: $('#contact_name').value.trim(),
+      phone: $('#phone').value.trim(),
+      comuna: $('#comuna').value,
+      email: $('#email').value.trim(),
+      message: $('#message').value.trim(),
+      sitio_web: $('#sitio_web').value,
+    };
+    if (!data.business_name) return showError('Escribe el nombre de tu taller');
+    if (!data.contact_name) return showError('Escribe tu nombre');
+    if (data.phone.replace(/\D/g, '').length < 8) return showError('Escribe un celular o WhatsApp válido');
+    if (!data.comuna) return showError('Elige tu comuna');
+    const btn = $('#btnSend');
+    btn.disabled = true;
+    try {
+      const res = await fetch('/api/solicitudes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(out.error || 'No pudimos enviar tu solicitud. Inténtalo de nuevo.');
+      form.classList.add('hidden');
+      const ok = $('#okMsg');
+      ok.textContent = '¡Listo! Recibimos tu solicitud. Te escribiremos por WhatsApp con tu link de invitación.';
+      ok.classList.remove('hidden');
+    } catch (err) {
+      showError(err.message);
+      btn.disabled = false;
+    }
+  });
+})();
+</script>
+<script src="/js/backnav.js?v=1"></script>
+</body>
+</html>
