@@ -282,6 +282,8 @@ export async function ensureSchema(env) {
     `ALTER TABLE EnsanMeca_businesses ADD COLUMN google_rating REAL`,
     `ALTER TABLE EnsanMeca_businesses ADD COLUMN google_review_count INTEGER`,
     `ALTER TABLE EnsanMeca_businesses ADD COLUMN google_rating_date TEXT`,
+    `ALTER TABLE EnsanMeca_images ADD COLUMN etag TEXT`,
+    `ALTER TABLE EnsanMeca_images ADD COLUMN bytes INTEGER`,
   ];
   for (const sql of stmts) {
     try { await env.DB.prepare(sql).run(); } catch (e) { /* already exists */ }

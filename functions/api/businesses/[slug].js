@@ -32,7 +32,13 @@ export async function onRequestGet(context) {
     env.DB.prepare('UPDATE EnsanMeca_businesses SET views = views + 1 WHERE id = ?').bind(row.id).run();
 
     // Get images
-    const imgs = await env.DB.prepare('SELECT id, r2_key, alt, sort_order FROM EnsanMeca_images WHERE business_id = ? ORDER BY sort_order').bind(row.id).all();
+    const imgsAll = await env.DB.prepare('SELECT id, r2_key, alt, sort_order, etag FROM EnsanMeca_images WHERE business_id = ? ORDER BY sort_order, id').bind(row.id).all();
+    // Defensa: si dos filas tienen exactamente el mismo contenido (mismo etag), se muestra solo una.
+    const seenTag = new Set();
+    const imgs = { results: (imgsAll.results || []).filter((im) => {
+      if (im.etag && !String(im.etag).startsWith('missing:')) { if (seenTag.has(im.etag)) return false; seenTag.add(im.etag); }
+      return true;
+    }).map(({ etag, ...im }) => im) };
 
     // Get products
     const prods = await env.DB.prepare('SELECT id, name, slug, description, price, image, featured FROM EnsanMeca_products WHERE business_id = ? AND status = ? ORDER BY featured DESC, created_at DESC').bind(row.id, 'active').all();

@@ -443,4 +443,26 @@ window.deleteProduct = deleteProduct;
   await loadProducts();
 })();
 
+
+// ─── Fotos duplicadas (compara el contenido real de los archivos) ───
+async function dedupeCall(apply) {
+  for (;;) {
+    const r = await fetch('/api/admin/images-dedupe', { method: 'POST', headers: authHeaders(), body: JSON.stringify({ apply }) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || 'Error');
+    if (d.done) return d;
+    showOk('Analizando fotos… faltan ' + d.remaining);
+  }
+}
+$('#btnDedupe').addEventListener('click', async () => {
+  const btn = $('#btnDedupe'); btn.disabled = true;
+  try {
+    const d = await dedupeCall(false);
+    if (!d.duplicates) { showOk('No hay fotos duplicadas.'); return; }
+    if (!confirm('Se encontraron ' + d.duplicates + ' fotos duplicadas (mismo contenido en el mismo taller).\n¿Eliminar las copias y dejar una por foto?')) return;
+    const a = await dedupeCall(true);
+    showOk('Listo: ' + a.deleted + ' fotos duplicadas eliminadas.');
+  } catch (e) { showErr(e.message); } finally { btn.disabled = false; }
+});
+
 })();
