@@ -514,8 +514,8 @@ window.deleteRequest = deleteRequest;
 async function dedupeCall(apply) {
   for (;;) {
     const r = await fetch('/api/admin/images-dedupe', { method: 'POST', headers: authHeaders(), body: JSON.stringify({ apply }) });
-    const d = await r.json();
-    if (!r.ok) throw new Error(d.error || 'Error');
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error('No se pudo analizar (' + r.status + '): ' + (d.error || r.statusText || 'sin respuesta'));
     if (d.done) return d;
     showOk('Analizando fotos… faltan ' + d.remaining);
   }
@@ -528,7 +528,7 @@ $('#btnDedupe').addEventListener('click', async () => {
     if (!confirm('Se encontraron ' + d.duplicates + ' fotos duplicadas (mismo contenido en el mismo taller).\n¿Eliminar las copias y dejar una por foto?')) return;
     const a = await dedupeCall(true);
     showOk('Listo: ' + a.deleted + ' fotos duplicadas eliminadas.');
-  } catch (e) { showErr(e.message); } finally { btn.disabled = false; }
+  } catch (e) { showErr(e.message); const el = $('#adminError'); setTimeout(() => el.classList.remove('hidden'), 0); setTimeout(() => el.classList.add('hidden'), 20000); } finally { btn.disabled = false; }
 });
 
 })();
