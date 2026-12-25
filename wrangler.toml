@@ -13,4 +13,4 @@ bucket_name = "ensan-meca-images"
 
 [vars]
 SITE_NAME = "Mecánico247 En Santiago"
-JWT_SECRET = "cmrBRcBbxPjPJYkOhvvOuLGDA65Yd8Ro9XlPjjXLdBIuDxJzdynm4qnnK-5PUSJa"
+# La clave de sesiones (CLAVE_SESIONES) la crea el sitio y vive en su base de datos. Nunca va en este archivo.

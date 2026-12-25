@@ -1,5 +1,5 @@
 // functions/api/auth/setup.js — Crear usuario admin inicial (solo si no existe)
-import { cors, json, error, createJWT, ensureSchema, hashPassword } from '../../_lib/shared.js';
+import { cors, json, error, createJWT, claveSesiones, sinClave, ensureSchema, hashPassword } from '../../_lib/shared.js';
 
 export async function onRequestOptions() {
   return new Response(null, { headers: cors });
@@ -8,6 +8,8 @@ export async function onRequestOptions() {
 export async function onRequestPost(context) {
   const { request, env } = context;
   try {
+    const secret = await claveSesiones(env);
+    if (!secret) return sinClave();
     await ensureSchema(env);
 
     // Verificar si ya existe algún usuario
@@ -34,7 +36,6 @@ export async function onRequestPost(context) {
     ).bind(email, passwordHash, name, 'admin').run();
 
     const userId = result.meta.last_row_id;
-    const secret = env.JWT_SECRET || 'mecanico247_default_secret_2026';
     const token = await createJWT({
       sub: userId,
       email,

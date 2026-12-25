@@ -1,5 +1,5 @@
 // functions/api/auth/register.js — Registro público de dueños de taller (rol "owner")
-import { cors, json, error, createJWT, ensureSchema, hashPassword, checkRateLimit, recordFailedAttempt, getClientIP } from '../../_lib/shared.js';
+import { cors, json, error, createJWT, claveSesiones, sinClave, ensureSchema, hashPassword, checkRateLimit, recordFailedAttempt, getClientIP } from '../../_lib/shared.js';
 
 export async function onRequestOptions() {
   return new Response(null, { headers: cors });
@@ -8,6 +8,8 @@ export async function onRequestOptions() {
 export async function onRequestPost(context) {
   const { request, env } = context;
   try {
+    const secret = await claveSesiones(env);
+    if (!secret) return sinClave();
     await ensureSchema(env);
     const body = await request.json();
     const name = String(body.name || '').trim().slice(0, 80);
@@ -31,7 +33,6 @@ export async function onRequestPost(context) {
       .bind(email, hash, name, 'owner').run();
     await recordFailedAttempt(env, ip); // cuenta el registro dentro del límite
 
-    const secret = env.JWT_SECRET || 'mecanico247_default_secret_2026';
     const token = await createJWT({
       sub: r.meta.last_row_id, email, role: 'owner',
       exp: Math.floor(Date.now() / 1000) + 60 * 60 * 24 * 7,

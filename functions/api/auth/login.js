@@ -1,5 +1,5 @@
 // functions/api/auth/login.js — Login admin
-import { cors, json, error, createJWT, ensureSchema, verifyPassword, checkRateLimit, recordFailedAttempt, getClientIP } from '../../_lib/shared.js';
+import { cors, json, error, createJWT, claveSesiones, sinClave, ensureSchema, verifyPassword, checkRateLimit, recordFailedAttempt, getClientIP } from '../../_lib/shared.js';
 
 export async function onRequestOptions() {
   return new Response(null, { headers: cors });
@@ -8,6 +8,8 @@ export async function onRequestOptions() {
 export async function onRequestPost(context) {
   const { request, env } = context;
   try {
+    const secret = await claveSesiones(env);
+    if (!secret) return sinClave();
     await ensureSchema(env);
 
     const body = await request.json();
@@ -35,9 +37,8 @@ export async function onRequestPost(context) {
       return error('Credenciales inválidas', 401);
     }
 
-    // Verificar password (soporta PBKDF2 nuevo + SHA-256 legacy)
-    const secret = env.JWT_SECRET || 'mecanico247_default_secret_2026';
-    const valid = await verifyPassword(password, user.password_hash, secret);
+    // Verificar password (PBKDF2)
+    const valid = await verifyPassword(password, user.password_hash);
 
     if (!valid) {
       await recordFailedAttempt(env, ip);

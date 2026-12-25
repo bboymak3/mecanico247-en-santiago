@@ -37,8 +37,8 @@ export async function hashPassword(password) {
   return `pbkdf2$100000$${saltHex}$${hashHex}`;
 }
 
-export async function verifyPassword(password, storedHash, legacySecret) {
-  if (storedHash.startsWith('pbkdf2$')) {
+export async function verifyPassword(password, storedHash) {
+  if (String(storedHash || '').startsWith('pbkdf2$')) {
     const [, iterations, saltHex, expectedHash] = storedHash.split('$');
     const salt = new Uint8Array(saltHex.match(/.{2}/g).map((b) => parseInt(b, 16)));
     const key = await crypto.subtle.importKey('raw', enc().encode(password), { name: 'PBKDF2' }, false, ['deriveBits']);
@@ -46,9 +46,8 @@ export async function verifyPassword(password, storedHash, legacySecret) {
     const computedHash = Array.from(new Uint8Array(hashBuf)).map((b) => b.toString(16).padStart(2, '0')).join('');
     return computedHash === expectedHash;
   }
-  // Legacy: SHA-256 with secret as salt (backward compat)
-  const oldHash = await sha256(password + (legacySecret || 'mecanico247_salt_2026'));
-  return oldHash === storedHash;
+  // El formato antiguo dependía de la clave del sitio; ya no queda ninguna cuenta con él.
+  return false;
 }
 
 // ─── Rate limiting ──────────────────────────────────────────
@@ -133,10 +132,37 @@ export function getAuthFromRequest(request) {
   return match ? match[1] : null;
 }
 
+// La clave que firma los inicios de sesión la crea el propio sitio, al azar, la primera vez
+// que hace falta, y vive solo en su base de datos privada. Ninguna ruta lee esa tabla.
+// Si existe un secreto CLAVE_SESIONES en Cloudflare, manda ese. No hay clave de repuesto:
+// sin base de datos nadie entra, y las páginas públicas siguen funcionando.
+let claveGuardada = null;
+export async function claveSesiones(env) {
+  if (claveValida(env.CLAVE_SESIONES)) return env.CLAVE_SESIONES;
+  if (claveGuardada) return claveGuardada;
+  const leer = () => env.DB.prepare("SELECT valor FROM EnsanMeca_privado WHERE nombre = 'clave_sesiones'").first('valor');
+  try {
+    let c = await leer().catch(() => null);
+    if (!c) {
+      await env.DB.prepare("CREATE TABLE IF NOT EXISTS EnsanMeca_privado (nombre TEXT PRIMARY KEY, valor TEXT NOT NULL, creado_at DATETIME DEFAULT CURRENT_TIMESTAMP)").run();
+      const nueva = [...crypto.getRandomValues(new Uint8Array(48))].map(b => b.toString(16).padStart(2, '0')).join('');
+      // Si dos visitas llegan a la vez, solo una guarda la suya y las dos leen la misma.
+      await env.DB.prepare("INSERT OR IGNORE INTO EnsanMeca_privado (nombre, valor) VALUES ('clave_sesiones', ?)").bind(nueva).run();
+      c = await leer();
+    }
+    if (claveValida(c)) return (claveGuardada = c);
+  } catch { /* sin detalles en el registro, a propósito */ }
+  console.error('No se pudo leer la clave de sesiones');
+  return null;
+}
+const claveValida = (c) => typeof c === 'string' && c.length >= 32;
+export const sinClave = () => error('El inicio de sesión está en mantenimiento. Intenta más tarde.', 503);
+
 export async function requireAuth(request, env) {
   const token = getAuthFromRequest(request);
   if (!token) return null;
-  const secret = env.JWT_SECRET || 'mecanico247_default_secret_2026';
+  const secret = await claveSesiones(env);
+  if (!secret) return null;
   return await verifyJWT(token, secret);
 }
 
