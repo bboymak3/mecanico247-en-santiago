@@ -1,6 +1,7 @@
 (function() {
 'use strict';
 /* search.js — Página de búsqueda de negocios */
+const $ = (sel) => document.querySelector(sel);
 function getQueryParam(name) { return new URLSearchParams(window.location.search).get(name); }
 function escapeHtml(s) { if(!s) return ''; return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c])); }
 
@@ -67,7 +68,8 @@ async function doSearch() {
   const co = $('#filterComuna').value;
   if (s) params.set('search', s);
   if (c) params.set('categoria', c);
-  if (co) params.set('comuna', co);
+  // La API compara con el nombre real de la comuna, no con el valor de la lista
+  if (co) params.set('comuna', $('#filterComuna').selectedOptions[0].textContent);
 
   try {
     const res = await fetch('/api/businesses?' + params.toString() + '&limit=100');
