@@ -48,7 +48,14 @@ async function initBusiness() {
 
     const services = Array.isArray(b.services) ? b.services : (b.services ? JSON.parse(b.services) : []);
     const products = b.products || [];
-    const images = b.images || [];
+    // Oculta variantes -640/-960 si existe la versión base (evita fotos repetidas)
+    const images = (b.images || []).filter((im, _i, all) => {
+      const m = /^(.*)-(640|960)\.webp$/.exec(im.r2_key || '');
+      return !(m && all.some(o => o.r2_key === m[1] + '.webp'));
+    });
+    // Fotos y productos: se ven los primeros 12 y el botón muestra los demás
+    const VER = 12;
+    const verMas = (n) => n > VER ? `<button type="button" class="btn-outline ver-mas">Ver más (${n - VER})</button>` : '';
     // Landings de servicio que ofrece este negocio (js/servicios-data.js)
     const landings = (window.M247_SERVICIOS || []).filter(x => (x.negocios || []).indexOf(b.slug) !== -1);
 
@@ -122,24 +129,21 @@ async function initBusiness() {
 
       <div class="detail-section" id="gReviews" hidden></div>
 
-      <div class="detail-section" id="bVideos" hidden></div>
-
-      ${images.length ? `
-        <div class="detail-section">
-          <h2><i class="fas fa-images"></i> Galería <span class="detail-count-badge">${images.length}</span></h2>
+      <!-- Galería: si el negocio tiene videos, js/videos.js agrega las solapas Fotos y Videos -->
+      <div class="detail-section" id="bGaleria"${images.length ? '' : ' hidden'}>
+        <h2><i class="fas fa-images"></i> Galería <span class="detail-count-badge">${images.length}</span></h2>
+        <div id="bFotos">
           <div class="gallery-grid">
-            ${images.filter((im, _i, all) => {
-              // Oculta variantes -640/-960 si existe la versión base (evita fotos repetidas)
-              const m = /^(.*)-(640|960)\.webp$/.exec(im.r2_key || '');
-              return !(m && all.some(o => o.r2_key === m[1] + '.webp'));
-            }).map((im, idx) => `
-              <div class="gallery-item" data-full="/api/serve?key=${encodeURIComponent(im.r2_key)}">
+            ${images.map((im, idx) => `
+              <div class="gallery-item"${idx >= VER ? ' hidden' : ''} data-full="/api/serve?key=${encodeURIComponent(im.r2_key)}">
                 <img src="/api/serve?key=${encodeURIComponent(im.r2_key)}" alt="${escapeHtml(b.name)} - foto ${idx + 1}" loading="lazy">
               </div>
             `).join('')}
           </div>
+          ${verMas(images.length)}
         </div>
-      ` : ''}
+        <div id="bVideos" hidden></div>
+      </div>
 
       <div class="detail-section detail-contact-section">
         <h2><i class="fas fa-address-card"></i> Contacto y ubicación</h2>
@@ -186,8 +190,8 @@ async function initBusiness() {
         <div class="detail-section">
           <h2><i class="fas fa-tag"></i> Productos <span class="detail-count-badge">${products.length}</span></h2>
           <div class="grid grid-products">
-            ${products.map(p => `
-              <article class="product-card">
+            ${products.map((p, idx) => `
+              <article class="product-card"${idx >= VER ? ' hidden' : ''}>
                 <div class="product-card-img" style="${p.image ? `background-image:url('/api/serve?key=${encodeURIComponent(p.image)}')` : ''}"></div>
                 <div class="product-card-body">
                   <div class="product-card-title">${escapeHtml(p.name)}</div>
@@ -198,6 +202,7 @@ async function initBusiness() {
               </article>
             `).join('')}
           </div>
+          ${verMas(products.length)}
         </div>
       ` : ''}
 
@@ -207,7 +212,13 @@ async function initBusiness() {
       </div>
     `;
 
-    // Videos de YouTube del negocio (js/videos.js). Si no tiene, no se muestra nada.
+    // "Ver más" muestra las fotos o los productos que faltan
+    $$('.ver-mas').forEach(btn => btn.addEventListener('click', () => {
+      Array.from(btn.previousElementSibling.children).forEach(x => { x.hidden = false; });
+      btn.remove();
+    }));
+
+    // Videos de YouTube del negocio (js/videos.js). Si no tiene, la galería queda solo con fotos.
     if (window.M247Videos) window.M247Videos(b.slug);
 
     // Cargar negocios similares (misma categoría)

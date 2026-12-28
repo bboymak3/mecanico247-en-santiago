@@ -1,5 +1,5 @@
-/* videos.js — Videos de YouTube en la ficha de un negocio.
-   Muestra las portadas de los más nuevos; YouTube se carga recién al tocar uno. Sin videos, la sección no aparece. */
+/* videos.js — Solapas Fotos y Videos en la galería de la ficha de un negocio.
+   Muestra las portadas de los más nuevos; YouTube se carga recién al tocar uno. Sin videos, la galería queda solo con fotos. */
 (function () {
   'use strict';
   const crea = (tag, at, texto) => {
@@ -9,14 +9,13 @@
     return e;
   };
   window.M247Videos = function (slug) {
-    const caja = document.getElementById('bVideos');
-    if (!caja) return;
+    const galeria = document.getElementById('bGaleria'), fotos = document.getElementById('bFotos'), caja = document.getElementById('bVideos');
+    if (!galeria || !fotos || !caja) return;
     fetch('/api/videos/' + encodeURIComponent(slug)).then((r) => (r.ok ? r.json() : null)).then((d) => {
       if (!d || !d.videos || !d.videos.length) return;
-      const h = crea('h2');
-      h.append(crea('i', { class: 'fab fa-youtube' }), ' Videos');
       const visor = crea('div', { class: 'video-visor' });
       visor.hidden = true;
+      const cerrar = () => { visor.replaceChildren(); visor.hidden = true; };
       const lista = crea('div', { class: 'video-grid' });
       d.videos.forEach((v) => {
         const b = crea('button', { type: 'button', class: 'video-item' });
@@ -33,9 +32,36 @@
         });
         lista.append(b);
       });
-      const todos = crea('a', { class: 'btn-outline', href: 'https://www.youtube.com/playlist?list=' + encodeURIComponent(d.lista), target: '_blank', rel: 'noopener' }, 'Ver todos en YouTube');
-      caja.append(h, visor, lista, todos);
-      caja.hidden = false;
+      const ir = crea('a', { class: 'btn-outline', target: '_blank', rel: 'noopener', href: d.canal ? 'https://www.youtube.com/channel/' + d.canal : 'https://www.youtube.com/playlist?list=' + encodeURIComponent(d.lista) });
+      ir.append(crea('i', { class: 'fab fa-youtube', 'aria-hidden': 'true' }), d.canal ? ' Ir al canal de YouTube' : ' Ver todos en YouTube');
+      caja.append(visor, lista, ir);
+
+      const h = galeria.querySelector('h2'), nFotos = fotos.querySelectorAll('.gallery-item').length;
+      if (!nFotos) { // Solo videos: sin solapas
+        h.replaceChildren(crea('i', { class: 'fab fa-youtube' }), ' Videos');
+        fotos.hidden = true; caja.hidden = false; galeria.hidden = false;
+        return;
+      }
+      const barra = crea('div', { class: 'solapas', role: 'tablist', 'aria-label': 'Galería' });
+      const partes = [[fotos, 'fas fa-camera', 'Fotos', nFotos], [caja, 'fab fa-youtube', 'Videos', d.videos.length]].map(([panel, icono, texto, n]) => {
+        const s = crea('button', { type: 'button', class: 'solapa', role: 'tab', id: panel.id + 'Solapa', 'aria-controls': panel.id });
+        s.append(crea('i', { class: icono, 'aria-hidden': 'true' }), ' ' + texto + ' ', crea('span', { class: 'solapa-n' }, String(n)));
+        panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', s.id);
+        barra.append(s);
+        return { s, panel };
+      });
+      const abrir = (cual) => {
+        partes.forEach((p, i) => { p.panel.hidden = i !== cual; p.s.setAttribute('aria-selected', String(i === cual)); p.s.tabIndex = i === cual ? 0 : -1; });
+        if (cual !== 1) cerrar(); // Al volver a las fotos, el video se detiene
+      };
+      partes.forEach((p, i) => {
+        p.s.addEventListener('click', () => abrir(i));
+        p.s.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { abrir(1 - i); partes[1 - i].s.focus(); } });
+      });
+      const n = h.querySelector('.detail-count-badge');
+      if (n) n.remove(); // El número pasa a cada solapa
+      h.after(barra);
+      abrir(0);
     }).catch(() => { /* sin videos, la ficha sigue igual */ });
   };
 })();

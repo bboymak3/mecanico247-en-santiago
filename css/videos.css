@@ -1,5 +1,13 @@
-/* Videos de YouTube en la ficha de un negocio */
-#bVideos[hidden], .video-visor[hidden] { display: none; }
+/* Galería de la ficha de un negocio: solapas Fotos y Videos, y botón Ver más */
+#bVideos[hidden], #bFotos[hidden], .video-visor[hidden], .gallery-item[hidden], .product-card[hidden] { display: none; }
+.solapas { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 2px solid var(--gray-200); }
+.solapa { flex: 1; min-height: 48px; padding: 8px 10px; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; background: none; font: inherit; font-weight: 700; color: var(--gray-600); cursor: pointer; }
+.solapa[aria-selected="true"] { color: var(--red); border-bottom-color: var(--red); }
+.solapa:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
+.solapa-n { margin-left: 4px; padding: 1px 9px; border-radius: 999px; background: var(--gray-100); color: var(--gray-700); font-size: 0.78rem; }
+.solapa[aria-selected="true"] .solapa-n { background: var(--red); color: var(--white); }
+@media (min-width: 768px) { .solapa { flex: none; padding: 8px 22px; } }
+.ver-mas { display: flex; width: 100%; justify-content: center; margin-top: 16px; cursor: pointer; font-family: inherit; }
 .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 14px; margin-bottom: 18px; }
 .video-item { display: block; align-self: start; padding: 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
 .video-item:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
