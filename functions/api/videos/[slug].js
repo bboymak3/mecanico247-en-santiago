@@ -16,7 +16,7 @@ export async function onRequestGet({ env, params }) {
     if (!f || !/^[\w-]{10,64}$/.test(f.lista)) return json(vacio);
     const ya = Math.floor(Date.now() / 1000);
     // Un video programado aparece solo cuando llega su hora.
-    const videos = JSON.parse(f.videos).filter((x) => /^[\w-]{11}$/.test(x.y) && x.d > 0 && x.d <= ya).slice(0, 12).map((x) => ({ id: x.y, titulo: String(x.t || '') }));
+    const videos = JSON.parse(f.videos).filter((x) => /^[\w-]{11}$/.test(x.y) && x.d > 0 && x.d <= ya).slice(0, 24).map((x) => ({ id: x.y, titulo: String(x.t || '') }));
     if (!videos.length) return json(vacio);
     // El canal conectado en el panel, para el botón "Ir al canal de YouTube".
     const c = await env.DB.prepare('SELECT canal FROM rastreo_vid_google WHERE id = 1').first().catch(() => null);

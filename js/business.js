@@ -53,8 +53,8 @@ async function initBusiness() {
       const m = /^(.*)-(640|960)\.webp$/.exec(im.r2_key || '');
       return !(m && all.some(o => o.r2_key === m[1] + '.webp'));
     });
-    // Fotos y productos: se ven los primeros 12 y el botón muestra los demás
-    const VER = 12;
+    // Fotos y productos: se ven los primeros 24 y el botón muestra los demás
+    const VER = 24;
     const verMas = (n) => n > VER ? `<button type="button" class="btn-outline ver-mas">Ver más (${n - VER})</button>` : '';
     // Landings de servicio que ofrece este negocio (js/servicios-data.js)
     const landings = (window.M247_SERVICIOS || []).filter(x => (x.negocios || []).indexOf(b.slug) !== -1);
