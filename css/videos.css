@@ -1,0 +1,11 @@
+/* Videos de YouTube en la ficha de un negocio */
+#bVideos[hidden], .video-visor[hidden] { display: none; }
+.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.video-item { display: block; align-self: start; padding: 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.video-item:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.video-foto { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: var(--gray-900); }
+.video-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video-foto i { position: absolute; inset: 0; margin: auto; width: 44px; height: 44px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; }
+.video-titulo { display: block; margin-top: 8px; font-weight: 600; font-size: 0.92rem; line-height: 1.35; }
+.video-visor { aspect-ratio: 16 / 9; max-height: 80vh; margin: 0 auto 18px; border-radius: 12px; overflow: hidden; background: #000; }
+.video-visor iframe { width: 100%; height: 100%; border: 0; display: block; }

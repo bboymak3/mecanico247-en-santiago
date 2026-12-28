@@ -122,6 +122,8 @@ async function initBusiness() {
 
       <div class="detail-section" id="gReviews" hidden></div>
 
+      <div class="detail-section" id="bVideos" hidden></div>
+
       ${images.length ? `
         <div class="detail-section">
           <h2><i class="fas fa-images"></i> Galería <span class="detail-count-badge">${images.length}</span></h2>
@@ -204,6 +206,9 @@ async function initBusiness() {
         <a href="/" class="btn-outline"><i class="fas fa-home"></i> Inicio</a>
       </div>
     `;
+
+    // Videos de YouTube del negocio (js/videos.js). Si no tiene, no se muestra nada.
+    if (window.M247Videos) window.M247Videos(b.slug);
 
     // Cargar negocios similares (misma categoría)
     if (b.categoria_slug) {
