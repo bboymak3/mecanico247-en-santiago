@@ -90,10 +90,9 @@
       '<div><label for="m247cApe">Apellido</label><input type="text" id="m247cApe" name="apellido" maxlength="60" autocomplete="family-name" required></div></div>' +
       '<label for="m247cTel">Celular</label><input type="tel" id="m247cTel" name="telefono" maxlength="16" autocomplete="tel" inputmode="tel" placeholder="9 1234 5678" required>' +
       '<input type="text" class="m247c-hp" name="sitio_web" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-      '<label class="m247c-chk"><input type="checkbox" name="acepta_promos"> <span>Quiero recibir las promociones por WhatsApp</span></label>' +
       '<div class="m247c-err hidden" role="alert"></div>' +
       '<button type="submit" class="m247c-send">Registrarme gratis</button>' +
-      '<p class="m247c-priv">Tus datos no se publican: solo los ve Mecánico247 para darte tu descuento y, si marcas la casilla, enviarte promociones.</p>' +
+      '<p class="m247c-priv">Al registrarte recibes las promociones de Mecánico247 por WhatsApp.</p>' +
       '</form>';
     var f = modal.querySelector('form');
     f.addEventListener('submit', function (e) {
@@ -105,7 +104,7 @@
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           patente: f.patente.value, nombre: f.nombre.value, apellido: f.apellido.value,
-          telefono: f.telefono.value, acepta_promos: f.acepta_promos.checked, sitio_web: f.sitio_web.value,
+          telefono: f.telefono.value, acepta_promos: true, sitio_web: f.sitio_web.value,
         }),
       }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (x) {
