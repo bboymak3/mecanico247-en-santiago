@@ -499,6 +499,51 @@ async function deleteRequest(id) {
 }
 window.deleteRequest = deleteRequest;
 
+// ─── Clientes registrados (registro gratis con 5%) ──────────
+async function loadClientes() {
+  const tbody = $('#clientesTableBody');
+  if (!tbody) return;
+  try {
+    const res = await fetch('/api/clientes', { headers: authHeaders() });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'No se pudieron cargar');
+    const list = data.clientes || [];
+    const badge = $('#clientesBadge');
+    if (badge) badge.innerHTML = list.length ? '<span class="status-badge status-approved">' + list.length + '</span>' : '';
+    if (!list.length) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--gray-500);">Aún no hay clientes registrados.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = list.map(c => {
+      const wa = waLink(c.telefono);
+      const talleres = String(c.talleres || '').split(',').filter(Boolean);
+      return `<tr>
+        <td><small>${escR(String(c.created_at || '').slice(0, 16))}</small></td>
+        <td><strong>${escR(c.patente)}</strong></td>
+        <td>${escR(c.nombre)} ${escR(c.apellido)}</td>
+        <td><small>${escR(c.telefono)}</small></td>
+        <td><code>${escR(c.codigo)}</code></td>
+        <td>${c.acepta_promos ? '<span class="status-badge status-approved">Sí</span>' : '<span class="status-badge status-rejected">No</span>'}</td>
+        <td><small>${Number(c.contactos) ? Number(c.contactos) + (Number(c.contactos) === 1 ? ' vez' : ' veces') + (talleres.length ? '<br>' + talleres.map(escR).join('<br>') : '') : '—'}</small></td>
+        <td>
+          ${wa && c.acepta_promos ? `<a class="btn-secondary" href="${wa}" target="_blank" rel="noopener" style="padding:6px 10px;font-size:0.8rem;display:inline-block;"><i class="fab fa-whatsapp"></i> WhatsApp</a>` : ''}
+          <button class="btn-outline" onclick="deleteCliente(${Number(c.id)})" style="padding:6px 10px;font-size:0.8rem;border-color:var(--red);color:var(--red);"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>`;
+    }).join('');
+  } catch (e) { showErr('Error cargando clientes: ' + e.message); }
+}
+async function deleteCliente(id) {
+  if (!confirm('¿Borrar este cliente y su código?')) return;
+  try {
+    const res = await fetch('/api/clientes/' + id, { method: 'DELETE', headers: authHeaders() });
+    if (!res.ok) throw new Error('No se pudo borrar');
+    showOk('Cliente borrado');
+    loadClientes();
+  } catch (e) { showErr(e.message); }
+}
+window.deleteCliente = deleteCliente;
+
 // ─── Init ───────────────────────────────────────────────────
 (async () => {
   const ok = await checkAuth();
@@ -507,6 +552,7 @@ window.deleteRequest = deleteRequest;
   await loadBusinesses();
   await loadProducts();
   await loadRequests();
+  await loadClientes();
 })();
 
 

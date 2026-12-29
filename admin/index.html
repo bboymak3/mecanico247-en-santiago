@@ -49,6 +49,7 @@
     <button class="admin-tab" data-tab="products"><i class="fas fa-tag"></i> Productos</button>
     <button class="admin-tab" data-tab="categories"><i class="fas fa-th-large"></i> Categorías</button>
     <button class="admin-tab" data-tab="requests"><i class="fas fa-mobile-alt"></i> Solicitudes app <span id="requestsBadge"></span></button>
+    <button class="admin-tab" data-tab="clientes"><i class="fas fa-id-card"></i> Clientes registrados <span id="clientesBadge"></span></button>
   </div>
 
   <!-- PANEL: BUSINESSES -->
@@ -111,6 +112,22 @@
         </thead>
         <tbody id="requestTableBody">
           <tr><td colspan="7" class="loading">Cargando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- PANEL: CLIENTES REGISTRADOS (registro gratis con 5%) -->
+  <div class="admin-panel" id="panel-clientes">
+    <p style="margin-bottom:12px;font-size:0.9rem;color:var(--gray-600);">Personas que se registraron gratis en el directorio. Cada una tiene un código de 5% que va en su mensaje de WhatsApp al taller. Estos datos son privados: no se muestran en el sitio.</p>
+    <div class="admin-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th><th>Patente</th><th>Nombre</th><th>Celular</th><th>Código</th><th>Promos</th><th>Contactó a</th><th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="clientesTableBody">
+          <tr><td colspan="8" class="loading">Cargando...</td></tr>
         </tbody>
       </table>
     </div>
@@ -210,7 +227,7 @@
 </div>
 
 <script src="/js/imgupload.js?v=1"></script>
-<script src="/js/admin.js?v=13"></script>
+<script src="/js/admin.js?v=14"></script>
 <script src="/js/backnav.js?v=1"></script>
 </body>
 </html>
