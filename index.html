@@ -81,6 +81,7 @@
       <li><a href="/comunas/" class="nav-link">Comunas</a></li>
       <li><a href="/blog/" class="nav-link">Blog</a></li>
       <li><a href="/marketplace" class="nav-link">Productos</a></li>
+      <li><a href="https://multimecanico247.activo.workers.dev/solicitud/" class="nav-link nav-btn">Solicitar servicio</a></li>
       <li><a href="/login" class="nav-link nav-btn" id="navLoginItem">Acceso</a></li>
       <li class="hidden" id="navUserItem">
         <a href="/admin" class="nav-link" id="navUserName">Panel</a>
@@ -110,6 +111,10 @@
       </select>
       <button type="submit" class="btn-primary"><i class="fas fa-search"></i> Buscar</button>
     </form>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px">
+      <a class="btn-primary btn-large" href="https://multimecanico247.activo.workers.dev/solicitud/" style="text-decoration:none"><i class="fas fa-bolt"></i> Pedir servicio Express 24/7</a>
+      <a href="#seguimiento-express" style="display:inline-flex;align-items:center;gap:8px;background:transparent;border:2px solid #fff;color:#fff;padding:14px 32px;border-radius:8px;font-weight:700;font-size:1rem;text-decoration:none">Ver mi solicitud</a>
+    </div>
     <div class="hero-stats">
       <div><strong id="statBusinesses">—</strong><span>Negocios</span></div>
       <div><strong id="statCategories">—</strong><span>Categorías</span></div>
@@ -118,6 +123,111 @@
   </div>
 </section>
 
+<!-- ═══ SEGUIMIENTO DE SOLICITUDES EXPRESS · consulta en vivo a multimecanico247 ═══ -->
+<section class="section section-alt" id="seguimiento-express">
+<style>
+  #seguimiento-express{padding:56px 20px;background:var(--gray-50,#f9fafb)}
+  #seguimiento-express .seg-box{max-width:760px;margin:0 auto}
+  #seguimiento-express .seg-titulo{font-size:1.45rem;margin:0;font-weight:800}
+  #seguimiento-express .seg-bajada{color:var(--gray-500,#6b7280);margin:6px 0 0}
+  #seguimiento-express .seg-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  #seguimiento-express .seg-input{flex:1;min-width:230px;position:relative;display:flex;align-items:center}
+  #seguimiento-express .seg-input i{position:absolute;left:12px;color:var(--gray-400,#9ca3af)}
+  #seguimiento-express .seg-input input{padding:12px 12px 12px 38px;border:1px solid var(--gray-200,#e5e7eb);border-radius:8px;width:100%;font-size:1rem;min-height:44px;box-sizing:border-box}
+  #seguimiento-express .seg-btn{display:inline-flex;align-items:center;gap:8px;background:var(--red,#dc2626);color:#fff;border:none;padding:12px 24px;border-radius:8px;font-weight:700;font-size:.95rem;cursor:pointer;min-height:44px}
+  #seguimiento-express .seg-btn:hover{background:var(--red-dark,#991b1b)}
+  #seguimiento-express .seg-card{background:#fff;border:1px solid var(--gray-200,#e5e7eb);border-radius:12px;padding:18px 20px;margin-top:16px}
+  #seguimiento-express .seg-card h3{margin:0 0 10px;font-size:1.05rem}
+  #seguimiento-express .seg-orden{margin:16px 0 10px;font-size:1.05rem;font-weight:700}
+  #seguimiento-express .seg-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:.95rem}
+  #seguimiento-express .seg-dl dt{color:var(--gray-500,#6b7280);font-weight:600}
+  #seguimiento-express .seg-dl dd{margin:0}
+  #seguimiento-express .seg-estado{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:700;font-size:.85rem}
+  #seguimiento-express .seg-ok{background:#dcfce7;color:#166534}
+  #seguimiento-express .seg-pend{background:#fef3c7;color:#92400e}
+  #seguimiento-express .seg-mal{background:#fee2e2;color:#991b1b}
+  #seguimiento-express .seg-nota{font-size:.85rem;color:var(--gray-400,#9ca3af);margin:10px 0 0}
+  #seguimiento-express .seg-error{background:#fee2e2;color:#991b1b;border-radius:10px;padding:12px 16px;margin-top:14px;font-weight:600}
+</style>
+  <div class="seg-box">
+    <h2 class="seg-titulo">&iquest;Pediste un servicio? Sigue tu solicitud</h2>
+    <p class="seg-bajada">Escribe la patente de tu veh&iacute;culo o el c&oacute;digo SOL que te dimos al enviar la solicitud y revisa el estado en vivo.</p>
+    <form class="seg-form" id="segExForm">
+      <div class="seg-input">
+        <i class="fas fa-search"></i>
+        <input type="text" id="segExInput" placeholder="Ej: ABCD12 o SOL-A1B2C3" autocomplete="off">
+      </div>
+      <button type="submit" class="seg-btn"><i class="fas fa-search"></i> Buscar</button>
+    </form>
+    <div id="segExResult"></div>
+  </div>
+</section>
+<script>
+(function(){
+  var API='https://multimecanico247.activo.workers.dev';
+  var ES_SOL={recibida:'Recibida',notificada:'Notificada a los técnicos',aceptada:'Aceptada por un técnico',expirada:'Expiró sin aceptación',cancelada:'Cancelada'};
+  var ES_ORD={recibida:'Sin asignar',asignada:'Asignada',en_camino:'Técnico en camino',en_sitio:'Técnico en el lugar',en_progreso:'En progreso',completada:'Trabajo terminado',cerrada:'Cerrada',cancelada:'Cancelada'};
+  var CLASE={recibida:'seg-pend',notificada:'seg-pend',aceptada:'seg-ok',expirada:'seg-mal',cancelada:'seg-mal',asignada:'seg-pend',en_camino:'seg-pend',en_sitio:'seg-pend',en_progreso:'seg-pend',completada:'seg-ok',cerrada:'seg-ok'};
+  var form=document.getElementById('segExForm');
+  var inp=document.getElementById('segExInput');
+  var out=document.getElementById('segExResult');
+  var timer=null;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function fecha(iso){if(!iso)return '';try{var d=new Date(/[zZ]$/.test(iso)?iso:iso+'Z');if(isNaN(d))return iso;return d.toLocaleString('es-CL',{dateStyle:'medium',timeStyle:'short'})}catch(e){return iso}}
+  function chip(t,etq){return '<span class="seg-estado '+(CLASE[t]||'seg-pend')+'">'+esc(etq||t)+'</span>'}
+  function parar(){if(timer){clearInterval(timer);timer=null}}
+  function error(m){parar();out.innerHTML='<p class="seg-error">'+esc(m)+'</p>'}
+  function terminal(d){
+    var se=d.solicitud&&d.solicitud.estado, oe=d.orden&&d.orden.estado;
+    if(se==='expirada'||se==='cancelada')return true;
+    return !!oe&&['completada','cerrada','cancelada'].indexOf(oe)>=0;
+  }
+  function render(d){
+    var s=d.solicitud||{},o=d.orden;
+    var h='<div class="seg-card"><h3>Solicitud '+esc(s.codigo||'')+'</h3><dl class="seg-dl">';
+    h+='<dt>Estado</dt><dd>'+chip(s.estado,ES_SOL[s.estado]||s.estado)+'</dd>';
+    if(s.tipo_servicio)h+='<dt>Servicio</dt><dd>'+esc(s.tipo_servicio)+'</dd>';
+    if(s.urgencia==1)h+='<dt>Urgencia</dt><dd><b>URGENTE</b></dd>';
+    if(s.comuna)h+='<dt>Comuna</dt><dd>'+esc(s.comuna)+'</dd>';
+    h+='<dt>Creada</dt><dd>'+esc(fecha(s.creado_en))+'</dd>';
+    if(s.aceptada_en)h+='<dt>Aceptada</dt><dd>'+esc(fecha(s.aceptada_en))+'</dd>';
+    h+='</dl>';
+    if(o){
+      h+='<h3 class="seg-orden">Orden de trabajo Express '+esc(o.numero||'')+'</h3><dl class="seg-dl">';
+      h+='<dt>Estado</dt><dd>'+chip(o.estado,ES_ORD[o.estado]||o.estado)+'</dd>';
+      if(o.negocio)h+='<dt>Negocio</dt><dd>'+esc(o.negocio)+'</dd>';
+      if(o.tecnico)h+='<dt>Técnico</dt><dd>'+esc(o.tecnico)+'</dd>';
+      h+='<dt>Actualizada</dt><dd>'+esc(fecha(o.actualizado_en||o.creado_en))+'</dd></dl>';
+    }else if(s.estado==='expirada'){
+      h+='<p class="seg-nota">Ningún técnico la aceptó a tiempo. Puedes enviar una solicitud nueva.</p>';
+    }else if(s.estado==='cancelada'){
+      h+='<p class="seg-nota">Esta solicitud fue cancelada.</p>';
+    }else{
+      h+='<p class="seg-nota">Cuando un técnico la acepte, aquí aparecerá tu orden de trabajo Express con su número y el nombre del negocio.</p>';
+    }
+    h+='<p class="seg-nota">Esta tarjeta se actualiza sola cada 30 segundos.</p></div>';
+    out.innerHTML=h;
+  }
+  function consultar(auto){
+    var v=inp.value.trim();
+    if(!v){out.innerHTML='';parar();return}
+    var param,valor;
+    if(/^SOL/i.test(v)){param='codigo';valor=v.toUpperCase()}
+    else{param='patente';valor=v.toUpperCase().replace(/[\s.\u00b7-]/g,'')}
+    var url=API+'/api/v1/publico/seguimiento?'+param+'='+encodeURIComponent(valor);
+    fetch(url).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+      .then(function(res){
+        if(!res.ok){error(res.j&&res.j.error||'No encontramos solicitudes con ese dato.');return}
+        render(res.j);
+        if(terminal(res.j)){parar();return}
+        if(!timer)timer=setInterval(function(){consultar(true)},30000);
+      })
+      .catch(function(){error('No se pudo conectar. Revisa tu internet e intenta de nuevo.')});
+  }
+  form.addEventListener('submit',function(e){e.preventDefault();parar();consultar(false)});
+})();
+</script>
+<!-- ═══ FIN SEGUIMIENTO EXPRESS ═══ -->
 <!-- TODOS LOS NEGOCIOS -->
 <section class="section section-alt" id="allBusinessesSection">
   <div class="container">
@@ -349,6 +459,8 @@
           <li><a href="/blog/">Blog automotriz</a></li>
           <li><a href="/marketplace">Productos</a></li>
           <li><a href="/login">Registrar mi taller</a></li>
+          <li><a href="https://multimecanico247.activo.workers.dev/solicitud/" rel="noopener">Solicitar servicio Express</a></li>
+          <li><a href="https://multimecanico247.activo.workers.dev/seguimiento/" rel="noopener">Seguimiento de mi solicitud</a></li>
         </ul>
       </div>
       <div>
