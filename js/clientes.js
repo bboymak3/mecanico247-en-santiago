@@ -92,7 +92,7 @@
       '<input type="text" class="m247c-hp" name="sitio_web" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<div class="m247c-err hidden" role="alert"></div>' +
       '<button type="submit" class="m247c-send">Registrarme gratis</button>' +
-      '<p class="m247c-priv">Al registrarte recibes las promociones de Mecánico247 por WhatsApp.</p>' +
+      '<p class="m247c-priv">Tus datos no se publican: solo los ve Mecánico247 para darte tu descuento y enviarte promociones.</p>' +
       '</form>';
     var f = modal.querySelector('form');
     f.addEventListener('submit', function (e) {
