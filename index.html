@@ -100,12 +100,31 @@
     <p>Aplicación independiente que te conecta con talleres mecánicos, electromecánicos y mecánicos a domicilio en la Región Metropolitana. Consulta nuestra guía o pulsa el botón para solicitar un Servicio Express. También contamos con grúa y autolavado. Todo en un solo lugar: tu auto en las mejores manos.</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
       <a class="btn-primary btn-large" href="https://multimecanico247.activo.workers.dev/solicitud/" style="text-decoration:none;border-radius:999px"><i class="fas fa-bolt"></i> Pedir servicio Express 24/7</a>
-      <a href="#seguimiento-express" style="display:inline-flex;align-items:center;gap:8px;background:transparent;border:2px solid #fff;color:#fff;padding:14px 32px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none">Ver mi solicitud</a>
+      <a id="btnVerSolicitud" href="#seguimiento-express" style="display:inline-flex;align-items:center;gap:8px;background:transparent;border:2px solid #fff;color:#fff;padding:14px 32px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none">Ver mi solicitud</a>
     </div>
     <div class="hero-stats">
       <div><strong id="statBusinesses">—</strong><span>Negocios</span></div>
       <div><strong id="statCategories">—</strong><span>Categorías</span></div>
       <div><strong id="statComunas">52</strong><span>Comunas</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TODOS LOS NEGOCIOS -->
+<section class="section section-alt" id="allBusinessesSection">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h1 class="section-h1">Taller Mecánico y electromecánico Automotriz en Santiago de Chile</h1>
+        <p>Listado completo de talleres registrados en el directorio. Revisa su ficha, servicios y comuna antes de contactar.</p>
+      </div>
+      <a href="/search" class="link-more">Buscar con filtros <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="grid grid-cards" id="allBusinessesGrid">
+      <div class="loading">Cargando talleres...</div>
+    </div>
+    <div class="text-center mt-24">
+      <a class="btn-outline" href="/search"><i class="fas fa-search"></i> Buscar talleres con filtros</a>
     </div>
   </div>
 </section>
@@ -135,18 +154,41 @@
   #seguimiento-express .seg-mal{background:#fee2e2;color:#991b1b}
   #seguimiento-express .seg-nota{font-size:.85rem;color:var(--gray-400,#9ca3af);margin:10px 0 0}
   #seguimiento-express .seg-error{background:#fee2e2;color:#991b1b;border-radius:10px;padding:12px 16px;margin-top:14px;font-weight:600}
+  .seg-modal{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:18px}
+  .seg-modal.abierto{display:flex}
+  .seg-modal-box{position:relative;background:#fff;border-radius:16px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:24px 22px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:left;color:#111827}
+  .seg-modal-box h3{margin:0 0 6px;font-size:1.25rem;font-weight:800}
+  .seg-modal-x{position:absolute;top:10px;right:12px;border:none;background:transparent;font-size:1.8rem;line-height:1;cursor:pointer;color:#6b7280;padding:4px 8px}
+  .seg-modal .seg-bajada{font-size:.95rem}
 </style>
   <div class="seg-box">
     <h2 class="seg-titulo">&iquest;Pediste un servicio? Sigue tu solicitud</h2>
     <p class="seg-bajada">Escribe la patente de tu veh&iacute;culo o el c&oacute;digo SOL que te dimos al enviar la solicitud y revisa el estado en vivo.</p>
-    <form class="seg-form" id="segExForm">
+    <form class="seg-form" id="segExForm" novalidate>
       <div class="seg-input">
         <i class="fas fa-search"></i>
-        <input type="text" id="segExInput" placeholder="Ej: ABCD12 o SOL-A1B2C3" autocomplete="off">
+        <input type="text" id="segExInput" placeholder="Ej: ABCD12 o SOL-A1B2C3" autocomplete="off" maxlength="20">
       </div>
       <button type="submit" class="seg-btn"><i class="fas fa-search"></i> Buscar</button>
     </form>
     <div id="segExResult"></div>
+  </div>
+
+  <!-- Modal para el botón "Ver mi solicitud" de la portada -->
+  <div class="seg-modal" id="segExModal" role="dialog" aria-modal="true" aria-labelledby="segExModalTitulo" aria-hidden="true">
+    <div class="seg-modal-box">
+      <button type="button" class="seg-modal-x" id="segExModalCerrar" aria-label="Cerrar">&times;</button>
+      <h3 id="segExModalTitulo">Consultar mi solicitud</h3>
+      <p class="seg-bajada">Escribe la patente de tu veh&iacute;culo o el c&oacute;digo SOL que te dimos al enviar la solicitud y revisa el estado en vivo.</p>
+      <form class="seg-form" id="segExFormModal" novalidate>
+        <div class="seg-input">
+          <i class="fas fa-search"></i>
+          <input type="text" id="segExInputModal" placeholder="Ej: ABCD12 o SOL-A1B2C3" autocomplete="off" maxlength="20">
+        </div>
+        <button type="submit" class="seg-btn"><i class="fas fa-search"></i> Buscar</button>
+      </form>
+      <div id="segExResultModal"></div>
+    </div>
   </div>
 </section>
 <script>
@@ -155,21 +197,15 @@
   var ES_SOL={recibida:'Recibida',notificada:'Notificada a los técnicos',aceptada:'Aceptada por un técnico',expirada:'Expiró sin aceptación',cancelada:'Cancelada'};
   var ES_ORD={recibida:'Sin asignar',asignada:'Asignada',en_camino:'Técnico en camino',en_sitio:'Técnico en el lugar',en_progreso:'En progreso',completada:'Trabajo terminado',cerrada:'Cerrada',cancelada:'Cancelada'};
   var CLASE={recibida:'seg-pend',notificada:'seg-pend',aceptada:'seg-ok',expirada:'seg-mal',cancelada:'seg-mal',asignada:'seg-pend',en_camino:'seg-pend',en_sitio:'seg-pend',en_progreso:'seg-pend',completada:'seg-ok',cerrada:'seg-ok'};
-  var form=document.getElementById('segExForm');
-  var inp=document.getElementById('segExInput');
-  var out=document.getElementById('segExResult');
-  var timer=null;
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function fecha(iso){if(!iso)return '';try{var d=new Date(/[zZ]$/.test(iso)?iso:iso+'Z');if(isNaN(d))return iso;return d.toLocaleString('es-CL',{dateStyle:'medium',timeStyle:'short'})}catch(e){return iso}}
   function chip(t,etq){return '<span class="seg-estado '+(CLASE[t]||'seg-pend')+'">'+esc(etq||t)+'</span>'}
-  function parar(){if(timer){clearInterval(timer);timer=null}}
-  function error(m){parar();out.innerHTML='<p class="seg-error">'+esc(m)+'</p>'}
   function terminal(d){
     var se=d.solicitud&&d.solicitud.estado, oe=d.orden&&d.orden.estado;
     if(se==='expirada'||se==='cancelada')return true;
     return !!oe&&['completada','cerrada','cancelada'].indexOf(oe)>=0;
   }
-  function render(d){
+  function renderHTML(d){
     var s=d.solicitud||{},o=d.orden;
     var h='<div class="seg-card"><h3>Solicitud '+esc(s.codigo||'')+'</h3><dl class="seg-dl">';
     h+='<dt>Estado</dt><dd>'+chip(s.estado,ES_SOL[s.estado]||s.estado)+'</dd>';
@@ -193,46 +229,85 @@
       h+='<p class="seg-nota">Cuando un técnico la acepte, aquí aparecerá tu orden de trabajo Express con su número y el nombre del negocio.</p>';
     }
     h+='<p class="seg-nota">Esta tarjeta se actualiza sola cada 30 segundos.</p></div>';
-    out.innerHTML=h;
+    return h;
   }
-  function consultar(auto){
-    var v=inp.value.trim();
-    if(!v){out.innerHTML='';parar();return}
-    var param,valor;
-    if(/^SOL/i.test(v)){param='codigo';valor=v.toUpperCase()}
-    else{param='patente';valor=v.toUpperCase().replace(/[\s.\u00b7-]/g,'')}
-    var url=API+'/api/v1/publico/seguimiento?'+param+'='+encodeURIComponent(valor);
-    fetch(url).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
-      .then(function(res){
-        if(!res.ok){error(res.j&&res.j.error||'No encontramos solicitudes con ese dato.');return}
-        render(res.j);
-        if(terminal(res.j)){parar();return}
-        if(!timer)timer=setInterval(function(){consultar(true)},30000);
-      })
-      .catch(function(){error('No se pudo conectar. Revisa tu internet e intenta de nuevo.')});
+  function crearPanel(formId,inpId,outId){
+    var form=document.getElementById(formId),inp=document.getElementById(inpId),out=document.getElementById(outId);
+    if(!form||!inp||!out)return null;
+    var p={form:form,inp:inp,out:out,timer:null,param:null,valor:null};
+    p.parar=function(){if(p.timer){clearInterval(p.timer);p.timer=null;}};
+    p.error=function(m){p.parar();p.out.innerHTML='<p class="seg-error">'+esc(m)+'</p>';};
+    p.auto=function(){
+      if(!p.param||!p.valor)return;
+      fetch(API+'/api/v1/publico/seguimiento?'+p.param+'='+encodeURIComponent(p.valor))
+        .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+        .then(function(res){
+          if(!res.ok){p.error(res.j&&res.j.error||'No encontramos solicitudes con ese dato.');return;}
+          p.out.innerHTML=renderHTML(res.j);
+          if(terminal(res.j))p.parar();
+        })
+        .catch(function(){p.error('No se pudo conectar. Revisa tu internet e intenta de nuevo.');});
+    };
+    p.buscar=function(param,valor){
+      p.param=param;p.valor=valor;
+      fetch(API+'/api/v1/publico/seguimiento?'+param+'='+encodeURIComponent(valor))
+        .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+        .then(function(res){
+          if(!res.ok){p.error(res.j&&res.j.error||'No encontramos solicitudes con ese dato.');return;}
+          p.out.innerHTML=renderHTML(res.j);
+          if(terminal(res.j)){p.parar();return;}
+          if(!p.timer)p.timer=setInterval(p.auto,30000);
+        })
+        .catch(function(){p.error('No se pudo conectar. Revisa tu internet e intenta de nuevo.');});
+    };
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var v=inp.value.trim();
+      if(!v){p.error('Escribe la patente de tu vehículo o tu código SOL.');return;}
+      var param,valor;
+      if(/^SOL/i.test(v)){param='codigo';valor=v.toUpperCase();}
+      else{
+        valor=v.toUpperCase().replace(/[\s.\u00b7-]/g,'');
+        if(!/^[A-Z0-9]{4,8}$/.test(valor)){p.error('Escribe una patente válida, por ejemplo ABCD12.');return;}
+        param='patente';
+      }
+      p.parar();
+      p.buscar(param,valor);
+    });
+    return p;
   }
-  form.addEventListener('submit',function(e){e.preventDefault();parar();consultar(false)});
+  var panelSeccion=crearPanel('segExForm','segExInput','segExResult');
+  var panelModal=crearPanel('segExFormModal','segExInputModal','segExResultModal');
+
+  // Modal del botón "Ver mi solicitud" de la portada
+  var modal=document.getElementById('segExModal');
+  var cerrar=document.getElementById('segExModalCerrar');
+  var btnVer=document.getElementById('btnVerSolicitud');
+  function abrirModal(){
+    if(!modal)return;
+    modal.style.display='';
+    modal.classList.add('abierto');
+    modal.setAttribute('aria-hidden','false');
+    if(panelModal){
+      panelModal.out.innerHTML='';
+      panelModal.inp.value='';
+    }
+    setTimeout(function(){if(panelModal)panelModal.inp.focus();},60);
+  }
+  function cerrarModal(){
+    if(!modal)return;
+    modal.classList.remove('abierto');
+    modal.style.display='';
+    modal.setAttribute('aria-hidden','true');
+    if(panelModal)panelModal.parar();
+  }
+  if(btnVer)btnVer.addEventListener('click',function(e){e.preventDefault();abrirModal();});
+  if(cerrar)cerrar.addEventListener('click',cerrarModal);
+  if(modal)modal.addEventListener('click',function(e){if(e.target===modal)cerrarModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal&&modal.classList.contains('abierto'))cerrarModal();});
 })();
 </script>
 <!-- ═══ FIN SEGUIMIENTO EXPRESS ═══ -->
-<!-- TODOS LOS NEGOCIOS -->
-<section class="section section-alt" id="allBusinessesSection">
-  <div class="container">
-    <div class="section-header">
-      <div>
-        <h1 class="section-h1">Taller Mecánico y electromecánico Automotriz en Santiago de Chile</h1>
-        <p>Listado completo de talleres registrados en el directorio. Revisa su ficha, servicios y comuna antes de contactar.</p>
-      </div>
-      <a href="/search" class="link-more">Buscar con filtros <i class="fas fa-arrow-right"></i></a>
-    </div>
-    <div class="grid grid-cards" id="allBusinessesGrid">
-      <div class="loading">Cargando talleres...</div>
-    </div>
-    <div class="text-center mt-24">
-      <a class="btn-outline" href="/search"><i class="fas fa-search"></i> Buscar talleres con filtros</a>
-    </div>
-  </div>
-</section>
 
 <!-- SERVICIOS -->
 <!-- BEGIN GENERADO:servicios -->
