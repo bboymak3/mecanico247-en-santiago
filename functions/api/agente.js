@@ -75,7 +75,7 @@ function detectService(text) {
 
 function wantsExpress(text) {
   const n = norm(text);
-  return /(orden|servicio)\s+express|express|pedir\s+(un\s+)?servicio|solicitar\s+(un\s+)?servicio|urgencia|urgente|ahora mismo/.test(n);
+  return /(orden|servicios?)\s+express|\bexpress\b|pedir\s+(un\s+)?servicio|solicitar\s+(un\s+)?servicio|urgencia|urgente|ahora mismo/.test(n);
 }
 function isGreeting(text) {
   const n = norm(text);
@@ -168,22 +168,29 @@ function uniqBySlug(items) {
   return out;
 }
 
+function detectServiceLabelFallback(message) {
+  const n = norm(message);
+  const m = n
+    .replace(/\b(en|por|para|de|del|la|el|los|las|un|una|que|necesito|busco|quiero|hola|buenas|tengo|mi|auto|vehiculo|camioneta|moto|favor|ayuda|urgente|ahora)\b/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  // si el mensaje parece pedir un servicio (tiene palabras útiles), úsalo como contexto
+  const words = m.split(' ').filter(w => w.length > 2 && !COMUNAS.some(c => norm(c) === w));
+  if (words.length === 0) return '';
+  // evita devolver solo el nombre de comuna
+  const raw = words.join(' ').trim();
+  if (raw.length < 4) return '';
+  return raw.slice(0, 60);
+}
+
 function buildReply({ message, comuna, service, businesses, priority, gruas }) {
   const askingExpress = wantsExpress(message);
   const comunaLabel = comuna ? titleComuna(comuna) : '';
+  const serviceLabel = service ? service.label : detectServiceLabelFallback(message);
   const lines = [];
 
   if (isGreeting(message)) {
     lines.push('Hola. Soy el agente de Mecánico247 en Santiago. Puedo ayudarte a encontrar mecánicos y talleres, darte contacto y dejarte el botón para pedir una Orden Express.');
-  }
-
-  if (askingExpress && !service && !comuna && businesses.length === 0) {
-    return {
-      reply: 'Puedes pedir un servicio Express ahora mismo. Completa el formulario y un técnico disponible podrá tomar tu solicitud.',
-      businesses: [],
-      showExpress: true,
-      suggestions: ['Mecánico a domicilio', 'Grúa en Santiago', 'Electromecánico a domicilio', 'Batería y partida'],
-    };
   }
 
   const mobilePriority = priority.filter(isMobileBiz);
@@ -202,7 +209,7 @@ function buildReply({ message, comuna, service, businesses, priority, gruas }) {
   ordered = uniqBySlug(ordered).slice(0, 6);
 
   // Asegurar que los 3 prioritarios aparezcan cuando hay intención de servicio/comuna o cuando no hay resultados.
-  const mustShowPriority = comuna || service || businesses.length === 0 || askingExpress;
+  const mustShowPriority = comuna || service || businesses.length === 0 || askingExpress || !!serviceLabel || !isGreeting(message);
   if (mustShowPriority) {
     const ensured = [...mobilePriority];
     for (const b of ordered) if (!ensured.find(x=>x.slug===b.slug)) ensured.push(b);
@@ -221,36 +228,42 @@ function buildReply({ message, comuna, service, businesses, priority, gruas }) {
     return base;
   });
 
+  // Flujo "Servicios Express": primero el botón de solicitud, luego 3 talleres tras 4 min.
+  if (askingExpress) {
+    const deferred = (mobilePriority.length ? mobilePriority : ordered.filter(isMobileBiz)).slice(0, 3).map(b => {
+      const base = mapBiz(b);
+      base.coverage = 'Atiende a domicilio / coordinación según zona.';
+      base.description = (base.description || 'Servicio mecánico a domicilio.').slice(0, 140);
+      return base;
+    });
+    return {
+      reply: `Perfecto. Puedes solicitar tu Servicio Express ahora con el botón de abajo.${comunaLabel ? ' Indica que estás en ' + comunaLabel + '.' : ''}${serviceLabel ? ' Servicio: ' + serviceLabel + '.' : ''} En unos minutos también te mostraré talleres disponibles para contactar.`,
+      businesses: [],
+      showExpress: true,
+      deferredBusinesses: deferred,
+      deferMs: 240000,
+      suggestions: ['Mecánico a domicilio', 'Grúa', 'Batería y partida', 'Diagnóstico scanner'],
+    };
+  }
+
   if (service && service.grua) {
     lines.push(comunaLabel
-      ? `Para grúa en ${comunaLabel} estas son opciones disponibles. También puedes pedir una Orden Express.`
-      : 'Estas son opciones de grúa/traslado disponibles. También puedes pedir una Orden Express.');
+      ? `Sí, tenemos opciones de grúa para ${comunaLabel}. Puedes pedir una Orden Express o contactar directamente a estas opciones disponibles.`
+      : 'Sí, tenemos opciones de grúa y traslado disponibles. Puedes pedir una Orden Express o contactar directamente.');
   } else if (comunaLabel) {
-    lines.push(`Para ${service ? service.label + ' en ' : ''}${comunaLabel} te recomiendo primero opciones que atienden a domicilio/Express, porque no todos los talleres se trasladan a todas las comunas.`);
-    if (local.some(b => norm(b.comuna).includes(norm(comuna)) && !isMobileBiz(b))) {
-      lines.push('También incluí talleres de la comuna cuando aplica.');
-    } else {
-      lines.push('Confirma la cobertura al contactar.');
-    }
-  } else if (service) {
-    lines.push(`Estas son opciones para ${service.label}. Puedes llamar, escribir por WhatsApp o pedir una Orden Express.`);
+    lines.push(`Sí, podemos ayudarte${serviceLabel ? ' con ' + serviceLabel : ''} en ${comunaLabel}. Te recomiendo pedir una Orden Express para que un técnico disponible tome tu solicitud, y también puedes contactar a estos talleres.`);
+    lines.push('No todos los talleres se trasladan a todas las comunas, por eso te muestro primero opciones que atienden a domicilio o coordinan cobertura.');
+  } else if (serviceLabel) {
+    lines.push(`Sí, podemos ayudarte con ${serviceLabel}. Te recomiendo pedir una Orden Express para que un técnico disponible tome tu solicitud. También puedes contactar directamente a estos talleres.`);
   } else if (!isGreeting(message)) {
-    lines.push('Puedo ayudarte a encontrar un mecánico o taller. Dime qué servicio necesitas y en qué comuna estás (ej.: “mecánico a domicilio en Maipú” o “grúa en La Florida”).');
-  }
-
-  if (!service && !comuna && !askingExpress && !isGreeting(message)) {
-    lines.push('Si necesitas ayuda rápida, usa “Orden Express” y un técnico disponible podrá tomar tu solicitud.');
-  }
-
-  if (askingExpress) {
-    lines.push('También puedes enviar una Orden Express para que te contacten más rápido.');
+    lines.push('Sí, podemos ayudarte. Cuéntame la comuna y qué servicio necesitas (ej.: "cambio de aceite en Maipú"). Igual puedes pedir una Orden Express ahora y te muestro opciones disponibles.');
   }
 
   const suggestions = [];
   if (comunaLabel) {
     suggestions.push(`Mecánico a domicilio en ${comunaLabel}`, `Grúa en ${comunaLabel}`, 'Pedir servicio Express');
   } else {
-    suggestions.push('Mecánico a domicilio en Maipú', 'Grúa en Santiago', 'Batería a domicilio');
+    suggestions.push('Mecánico a domicilio en Maipú', 'Grúa en Santiago', 'Cambio de aceite a domicilio');
   }
   suggestions.push('Pedir servicio Express');
 

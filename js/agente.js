@@ -158,38 +158,63 @@
   function addBot(text) { return addMsg('bot', '<p>' + esc(text).replace(/\n/g, '<br>') + '</p>'); }
   function addMe(text) { return addMsg('user', '<p>' + esc(text) + '</p>'); }
 
+  function renderBusinesses(items, intro) {
+    var html = '';
+    if (intro) html += '<p>' + esc(intro) + '</p>';
+    html += '<div class="m247ag-cards">';
+    (items || []).forEach(function (b) {
+      var name = esc(b.name || 'Taller');
+      var meta = [b.comuna, b.category].filter(Boolean).map(esc).join(' · ');
+      var desc = esc(b.description || '');
+      var cov = esc(b.coverage || '');
+      html += '<div class="m247ag-card">';
+      html += '<h4>' + name + '</h4>';
+      if (meta) html += '<div class="ag-meta">' + meta + '</div>';
+      if (cov) html += '<div class="ag-meta" style="color:#059669;font-weight:600">' + cov + '</div>';
+      if (desc) html += '<p class="ag-desc">' + desc + '</p>';
+      html += '<div class="m247ag-actions">';
+      if (b.phone) html += '<a class="m247ag-act call" href="' + esc(telHref(b.phone)) + '"><i class="fas fa-phone"></i> Llamar</a>';
+      var wa = waHref(b.whatsapp || b.phone, b.name || 'su negocio');
+      if (wa) html += '<a class="m247ag-act wa" href="' + esc(wa) + '" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>';
+      html += '<a class="m247ag-act express" href="' + esc(EXPRESS) + '" target="_blank" rel="noopener"><i class="fas fa-bolt"></i> Orden Express</a>';
+      if (b.url) html += '<a class="m247ag-act ver" href="' + esc(b.url) + '"><i class="fas fa-store"></i> Ver ficha</a>';
+      html += '</div></div>';
+    });
+    html += '</div>';
+    return html;
+  }
+
+  function scheduleDeferred(items, ms) {
+    var wait = Math.max(0, Number(ms) || 0);
+    setTimeout(function () {
+      if (!box) return;
+      var intro = 'Aquí tienes 3 talleres disponibles que puedes contactar ahora:';
+      addMsg('bot', renderBusinesses(items, intro));
+      scrollBottom();
+    }, wait);
+  }
+
   function renderReply(data) {
     var html = '';
     if (data.reply) html += '<p>' + esc(data.reply).replace(/\n/g, '<br>') + '</p>';
     var items = Array.isArray(data.businesses) ? data.businesses : [];
     if (items.length) {
-      html += '<div class="m247ag-cards">';
-      items.forEach(function (b) {
-        var name = esc(b.name || 'Taller');
-        var meta = [b.comuna, b.category].filter(Boolean).map(esc).join(' · ');
-        var desc = esc(b.description || '');
-        var cov = esc(b.coverage || '');
-        html += '<div class="m247ag-card">';
-        html += '<h4>' + name + '</h4>';
-        if (meta) html += '<div class="ag-meta">' + meta + '</div>';
-        if (cov) html += '<div class="ag-meta" style="color:#059669;font-weight:600">' + cov + '</div>';
-        if (desc) html += '<p class="ag-desc">' + desc + '</p>';
-        html += '<div class="m247ag-actions">';
-        if (b.phone) html += '<a class="m247ag-act call" href="' + esc(telHref(b.phone)) + '"><i class="fas fa-phone"></i> Llamar</a>';
-        var wa = waHref(b.whatsapp || b.phone, b.name || 'su negocio');
-        if (wa) html += '<a class="m247ag-act wa" href="' + esc(wa) + '" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>';
-        html += '<a class="m247ag-act express" href="' + esc(EXPRESS) + '" target="_blank" rel="noopener"><i class="fas fa-bolt"></i> Orden Express</a>';
-        if (b.url) html += '<a class="m247ag-act ver" href="' + esc(b.url) + '"><i class="fas fa-store"></i> Ver ficha</a>';
-        html += '</div></div>';
-      });
-      html += '</div>';
+      html += renderBusinesses(items, '');
+      // renderBusinesses already includes wrapper; avoid double wrap by using it directly
+      html = '';
+      if (data.reply) html += '<p>' + esc(data.reply).replace(/\n/g, '<br>') + '</p>';
+      html += renderBusinesses(items, '');
     }
     if (data.showExpress && !items.length) {
-      html += '<div class="m247ag-actions" style="margin-top:10px"><a class="m247ag-act express" href="' + esc(EXPRESS) + '" target="_blank" rel="noopener"><i class="fas fa-bolt"></i> Pedir servicio Express</a></div>';
+      html += '<div class="m247ag-actions" style="margin-top:10px"><a class="m247ag-act express" href="' + esc(EXPRESS) + '" target="_blank" rel="noopener"><i class="fas fa-bolt"></i> Solicitar servicio Express</a></div>';
     }
-    if (!html) html = '<p>No encontré una respuesta para eso. Prueba indicando comuna o servicio.</p>';
+    if (!html) html = '<p>Cuéntame qué servicio necesitas y en qué comuna estás para ayudarte.</p>';
     addMsg('bot', html);
     if (Array.isArray(data.suggestions) && data.suggestions.length) setChips(data.suggestions);
+
+    if (Array.isArray(data.deferredBusinesses) && data.deferredBusinesses.length && data.deferMs > 0) {
+      scheduleDeferred(data.deferredBusinesses, data.deferMs);
+    }
   }
 
   function send(text) {
