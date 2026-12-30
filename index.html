@@ -478,34 +478,54 @@
 
 <!-- CTA REGISTRO -->
 <section class="cta-register">
+  <style>
+    .cta-flow { max-width: 940px; margin: 0 auto; text-align: left; }
+    .cta-row { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 34px; align-items: center; padding: 34px 0; }
+    .cta-row + .cta-row { border-top: 1px solid rgba(255,255,255,.3); }
+    .cta-row:first-child { padding-top: 0; }
+    .cta-row:last-child { padding-bottom: 0; }
+    .cta-row .cta-promo { display: block; width: 100%; max-width: 300px; margin: 0 auto; border-radius: 16px; overflow: hidden; background: #0f1c33; box-shadow: 0 12px 30px rgba(0,0,0,.28); transition: transform .2s ease, box-shadow .2s ease; }
+    .cta-row .cta-promo:hover { transform: translateY(-3px); box-shadow: 0 18px 38px rgba(0,0,0,.36); text-decoration: none; }
+    .cta-row .cta-promo img { display: block; width: 100%; height: auto; }
+    .cta-row .cta-promo .promo-mobile { display: none; }
+    .cta-row .cta-copy h2 { font-size: 1.85rem; margin-bottom: 12px; }
+    .cta-row .cta-copy p { font-size: 1.05rem; margin-bottom: 20px; }
+    .cta-row .cta-copy .cta-app-btn { display: inline-block; border: 2px solid #fff; color: #fff; border-radius: 999px; padding: 13px 26px; font-weight: 700; text-decoration: none; line-height: 1.25; }
+    .cta-row .cta-copy .cta-app-btn:hover { background: #fff; color: var(--red); text-decoration: none; }
+    .cta-row .cta-copy .btn-primary { border-radius: 999px; }
+    @media (max-width: 760px) {
+      .cta-flow { max-width: 420px; }
+      .cta-row { grid-template-columns: 1fr; gap: 20px; padding: 28px 0; text-align: center; }
+      .cta-row .cta-promo { max-width: 340px; }
+      .cta-row .cta-promo .promo-desktop { display: none; }
+      .cta-row .cta-promo .promo-mobile { display: block; }
+      .cta-row .cta-copy h2 { font-size: 1.55rem; }
+      .cta-row .cta-copy .cta-app-btn { width: 100%; box-sizing: border-box; }
+    }
+  </style>
   <div class="container">
-    <h2>¿Tienes un taller mecánico en Santiago?</h2>
-    <p>Registra tu negocio gratis y llega a miles de clientes buscando servicios automotrices</p>
-    <a href="/login" class="btn-primary btn-large"><i class="fas fa-plus"></i> Registrar mi taller</a>
-    <div style="margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.3);">
-      <p style="margin-bottom:14px;">Gestiona tu taller con nuestra aplicación <strong>multimecanico247.app</strong>: órdenes, agenda, técnicos y clientes.</p>
-      <a href="/unirse/" class="btn-large" style="display:inline-block;border:2px solid #fff;color:#fff;border-radius:8px;font-weight:700;text-decoration:none;"><i class="fas fa-mobile-alt"></i> Haz la solicitud para unirte a nuestra aplicación</a>
-    </div>
-    <style>
-      .cta-promos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: 760px; margin: 28px auto 0; }
-      .cta-promo { display: block; border-radius: 16px; overflow: hidden; background: #0f1c33; box-shadow: 0 12px 30px rgba(0,0,0,.28); transition: transform .2s ease, box-shadow .2s ease; }
-      .cta-promo:hover { transform: translateY(-3px); box-shadow: 0 18px 38px rgba(0,0,0,.36); text-decoration: none; }
-      .cta-promo img { display: block; width: 100%; height: auto; }
-      .cta-promo .promo-mobile { display: none; }
-      @media (max-width: 640px) {
-        .cta-promos { grid-template-columns: 1fr; max-width: 360px; gap: 16px; }
-        .cta-promo .promo-desktop { display: none; }
-        .cta-promo .promo-mobile { display: block; }
-      }
-    </style>
-    <div class="cta-promos">
-      <a class="cta-promo" href="/login" aria-label="Registrar mi taller en Mecánico247">
-        <img src="/images/promos/registra-tu-taller.jpg" alt="¿Tienes un taller mecánico en Santiago? Regístrate y llega a miles de clientes ofreciendo servicios automotrices" loading="lazy" width="1728" height="2304">
-      </a>
-      <a class="cta-promo" href="https://app.mecanico247.com" target="_blank" rel="noopener" aria-label="Abrir la aplicación para gestionar tu taller">
-        <img class="promo-desktop" src="/images/promos/gestiona-tu-taller.jpg" alt="Gestiona tu taller con nuestra aplicación app.mecanico247.com: órdenes, técnicos y clientes solicitando servicios" loading="lazy" width="1728" height="2304">
-        <img class="promo-mobile" src="/images/promos/gestiona-tu-taller.gif" alt="Gestiona tu taller con nuestra aplicación app.mecanico247.com: órdenes, técnicos y clientes solicitando servicios" loading="lazy" width="360" height="640">
-      </a>
+    <div class="cta-flow">
+      <div class="cta-row">
+        <a class="cta-promo" href="/login" aria-label="Registrar mi taller en Mecánico247">
+          <img src="/images/promos/registra-tu-taller.jpg" alt="¿Tienes un taller mecánico en Santiago? Regístrate y llega a miles de clientes ofreciendo servicios automotrices" loading="lazy" width="1728" height="2304">
+        </a>
+        <div class="cta-copy">
+          <h2>¿Tienes un taller mecánico en Santiago?</h2>
+          <p>Registra tu negocio gratis y llega a miles de clientes buscando servicios automotrices.</p>
+          <a href="/login" class="btn-primary btn-large"><i class="fas fa-plus"></i> Registrar mi taller</a>
+        </div>
+      </div>
+      <div class="cta-row">
+        <a class="cta-promo" href="https://app.mecanico247.com/login/" target="_blank" rel="noopener" aria-label="Abrir la aplicación para gestionar tu taller">
+          <img class="promo-desktop" src="/images/promos/gestiona-tu-taller.jpg" alt="Gestiona tu taller con nuestra aplicación app.mecanico247.com: órdenes, técnicos y clientes solicitando servicios" loading="lazy" width="1728" height="2304">
+          <img class="promo-mobile" src="/images/promos/gestiona-tu-taller.gif" alt="Gestiona tu taller con nuestra aplicación app.mecanico247.com: órdenes, técnicos y clientes solicitando servicios" loading="lazy" width="360" height="640">
+        </a>
+        <div class="cta-copy">
+          <h2>Gestiona tu taller con nuestra aplicación</h2>
+          <p>En <strong>app.mecanico247.com</strong>: órdenes de trabajo, agenda, técnicos, clientes y finanzas en un solo lugar.</p>
+          <a href="/unirse/" class="cta-app-btn"><i class="fas fa-mobile-alt"></i> Haz la solicitud para unirte a nuestra aplicación</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
