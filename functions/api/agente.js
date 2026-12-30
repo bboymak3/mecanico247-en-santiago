@@ -204,12 +204,17 @@ function buildReply({ message, comuna, service, businesses, priority, gruas }) {
 
   // Orden: prioridad (móvil/247) + grúas si corresponde + locales de comuna/resto.
   let ordered = [];
-  if (service && service.grua) ordered = [...gruas, ...mobilePriority, ...local];
-  else ordered = [...mobilePriority, ...local, ...gruas.filter(g => !ordered.find(x=>x.slug===g.slug))];
+  if (service && service.grua) {
+    // Para grúa: mostrar solo opciones de grúa.
+    ordered = [...gruas];
+  } else {
+    ordered = [...mobilePriority, ...local, ...gruas.filter(g => !ordered.find(x=>x.slug===g.slug))];
+  }
   ordered = uniqBySlug(ordered).slice(0, 6);
 
   // Asegurar que los 3 prioritarios aparezcan cuando hay intención de servicio/comuna o cuando no hay resultados.
-  const mustShowPriority = comuna || service || businesses.length === 0 || askingExpress || !!serviceLabel || !isGreeting(message);
+  // (No aplica para grúa: ahí se muestran solo grúas.)
+  const mustShowPriority = !(service && service.grua) && (comuna || service || businesses.length === 0 || askingExpress || !!serviceLabel || !isGreeting(message));
   if (mustShowPriority) {
     const ensured = [...mobilePriority];
     for (const b of ordered) if (!ensured.find(x=>x.slug===b.slug)) ensured.push(b);
@@ -230,19 +235,20 @@ function buildReply({ message, comuna, service, businesses, priority, gruas }) {
 
   // Flujo "Servicios Express": primero el botón de solicitud, luego 3 talleres tras 4 min.
   if (askingExpress) {
-    const deferred = (mobilePriority.length ? mobilePriority : ordered.filter(isMobileBiz)).slice(0, 3).map(b => {
+    const deferredSource = (service && service.grua) ? gruas : (mobilePriority.length ? mobilePriority : ordered.filter(isMobileBiz));
+    const deferred = deferredSource.slice(0, 3).map(b => {
       const base = mapBiz(b);
-      base.coverage = 'Atiende a domicilio / coordinación según zona.';
-      base.description = (base.description || 'Servicio mecánico a domicilio.').slice(0, 140);
+      base.coverage = (service && service.grua) ? 'Servicio de grúa / traslado.' : 'Atiende a domicilio / coordinación según zona.';
+      base.description = (base.description || ((service && service.grua) ? 'Servicio de grúa.' : 'Servicio mecánico a domicilio.')).slice(0, 140);
       return base;
     });
     return {
-      reply: `Perfecto. Puedes solicitar tu Servicio Express ahora con el botón de abajo.${comunaLabel ? ' Indica que estás en ' + comunaLabel + '.' : ''}${serviceLabel ? ' Servicio: ' + serviceLabel + '.' : ''} En unos minutos también te mostraré talleres disponibles para contactar.`,
+      reply: `Perfecto. Puedes solicitar tu Servicio Express ahora con el botón de abajo.${comunaLabel ? ' Indica que estás en ' + comunaLabel + '.' : ''}${serviceLabel ? ' Servicio: ' + serviceLabel + '.' : ''} En unos minutos también te mostraré ${(service && service.grua) ? 'opciones de grúa' : 'talleres'} disponibles para contactar.`,
       businesses: [],
       showExpress: true,
       deferredBusinesses: deferred,
       deferMs: 240000,
-      suggestions: ['Mecánico a domicilio', 'Grúa', 'Batería y partida', 'Diagnóstico scanner'],
+      suggestions: (service && service.grua) ? ['Grúa en Santiago', 'Grúa en Maipú', 'Pedir servicio Express'] : ['Mecánico a domicilio', 'Grúa', 'Batería y partida', 'Diagnóstico scanner'],
     };
   }
 
