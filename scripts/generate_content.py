@@ -321,7 +321,7 @@ def page(title, description, canonical, body, og_type="website", schema=None, ex
 <script src="/js/app.js?v=8"></script>
 {scripts}
 <script src="/js/agente.js?v=4" defer></script>
-<script src="/js/bottom-nav.js?v=2" defer></script>
+<script src="/js/bottom-nav.js?v=3" defer></script>
 </body>
 </html>
 """
