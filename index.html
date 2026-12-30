@@ -486,6 +486,27 @@
       <p style="margin-bottom:14px;">Gestiona tu taller con nuestra aplicación <strong>multimecanico247.app</strong>: órdenes, agenda, técnicos y clientes.</p>
       <a href="/unirse/" class="btn-large" style="display:inline-block;border:2px solid #fff;color:#fff;border-radius:8px;font-weight:700;text-decoration:none;"><i class="fas fa-mobile-alt"></i> Haz la solicitud para unirte a nuestra aplicación</a>
     </div>
+    <style>
+      .cta-promos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: 760px; margin: 28px auto 0; }
+      .cta-promo { display: block; border-radius: 16px; overflow: hidden; background: #0f1c33; box-shadow: 0 12px 30px rgba(0,0,0,.28); transition: transform .2s ease, box-shadow .2s ease; }
+      .cta-promo:hover { transform: translateY(-3px); box-shadow: 0 18px 38px rgba(0,0,0,.36); text-decoration: none; }
+      .cta-promo img { display: block; width: 100%; height: auto; }
+      .cta-promo .promo-mobile { display: none; }
+      @media (max-width: 640px) {
+        .cta-promos { grid-template-columns: 1fr; max-width: 360px; gap: 16px; }
+        .cta-promo .promo-desktop { display: none; }
+        .cta-promo .promo-mobile { display: block; }
+      }
+    </style>
+    <div class="cta-promos">
+      <a class="cta-promo" href="/login" aria-label="Registrar mi taller en Mecánico247">
+        <img src="/images/promos/registra-tu-taller.jpg" alt="¿Tienes un taller mecánico en Santiago? Regístrate y llega a miles de clientes ofreciendo servicios automotrices" loading="lazy" width="1728" height="2304">
+      </a>
+      <a class="cta-promo" href="https://app.mecanico247.com" target="_blank" rel="noopener" aria-label="Abrir la aplicación para gestionar tu taller">
+        <img class="promo-desktop" src="/images/promos/gestiona-tu-taller.jpg" alt="Gestiona tu taller con nuestra aplicación app.mecanico247.com: órdenes, técnicos y clientes solicitando servicios" loading="lazy" width="1728" height="2304">
+        <img class="promo-mobile" src="/images/promos/gestiona-tu-taller.gif" alt="Gestiona tu taller con nuestra aplicación app.mecanico247.com: órdenes, técnicos y clientes solicitando servicios" loading="lazy" width="360" height="640">
+      </a>
+    </div>
   </div>
 </section>
 
