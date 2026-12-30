@@ -520,7 +520,7 @@ async function loadClientes() {
       return `<tr>
         <td><small>${escR(String(c.created_at || '').slice(0, 16))}</small></td>
         <td><strong>${escR(c.patente)}</strong></td>
-        <td>${escR(c.nombre)} ${escR(c.apellido)}</td>
+        <td>${escR(c.nombre)} ${escR(c.apellido)}${c.marca || c.modelo ? '<br><small>' + escR([c.marca, c.modelo].filter(Boolean).join(' ')) + '</small>' : ''}</td>
         <td><small>${escR(c.telefono)}</small></td>
         <td><code>${escR(c.codigo)}</code></td>
         <td>${c.acepta_promos ? '<span class="status-badge status-approved">Sí</span>' : '<span class="status-badge status-rejected">No</span>'}</td>

@@ -11,6 +11,10 @@ export async function ensureClientes(env) {
     codigo TEXT UNIQUE NOT NULL,
     created_at TEXT DEFAULT (datetime('now'))
   )`).run();
+  // Columnas que se sumaron después (marca y modelo del vehículo). Si ya existen, no pasa nada.
+  for (const col of ['marca', 'modelo']) {
+    try { await env.DB.prepare(`ALTER TABLE EnsanMeca_clientes ADD COLUMN ${col} TEXT`).run(); } catch (e) { /* ya existe */ }
+  }
   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS EnsanMeca_clientes_contactos (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     cliente_id INTEGER NOT NULL,
@@ -39,4 +43,10 @@ export function nuevoCodigo() {
   const b = crypto.getRandomValues(new Uint8Array(6));
   return 'M247-' + [...b].map((x) => LETRAS[x % LETRAS.length]).join('');
 }
+// Marca o modelo: letras, números y signos simples
+export function limpiarVehiculo(v, n = 40) {
+  const t = String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
+  return /^[\p{L}0-9 .\-\/+]{1,40}$/u.test(t) ? t : '';
+}
+
 export const codigoValido = (c) => /^M247-[A-Z0-9]{6}$/.test(String(c || ''));
