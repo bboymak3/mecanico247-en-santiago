@@ -723,6 +723,9 @@ def comuna_page(c):
     serv_cards = "".join(
         f'<a class="category-card" href="/search?q={e(q)}"><div class="category-card-icon"><i class="fas {icon}"></i></div>'
         f'<div class="category-card-name">{e(name)}</div></a>' for name, icon, desc, q in SERVICIOS)
+    nuevos_cards = "".join(
+        f'<a class="category-card" href="/servicios/{SERV_BY_SLUG[s]["slug"]}"><div class="category-card-icon"><i class="fas {SERV_BY_SLUG[s]["icon"]}"></i></div>'
+        f'<div class="category-card-name">{e(SERV_BY_SLUG[s]["nombre"])}</div></a>' for s in SERVICIOS_NUEVOS_COMUNAS if s in SERV_BY_SLUG)
     veh_cards = "".join(veh_card(VEH_BY_SLUG[s]) for s in POPULARES)
 
     tipo = c.get('tipo', 'mixto')
@@ -816,8 +819,8 @@ def comuna_page(c):
 <section class="page-section">
   <div class="container">
     <h2><i class="fas fa-screwdriver-wrench"></i> Servicios que puedes encontrar</h2>
-    <p class="section-sub">Filtra el directorio por el tipo de trabajo que necesitas. La disponibilidad varía según los talleres de la comuna.</p>
-    <div class="grid grid-categories">{serv_cards}</div>
+    <p class="section-sub">Elige el tipo de trabajo que necesitas. La disponibilidad varía según los talleres de la comuna.</p>
+    <div class="grid grid-categories">{serv_cards}{nuevos_cards}</div>
   </div>
 </section>
 
@@ -1301,6 +1304,35 @@ NEGOCIOS = SERV["negocios"]                      # slug -> nombre visible
 GRUPOS = {g["slug"]: g for g in SERV["grupos"]}
 SERVICIOS_LIST = SERV["servicios"]
 SERV_BY_SLUG = {x["slug"]: x for x in SERVICIOS_LIST}
+# Servicios mecánicos agregados al catálogo (data/servicios.json) que también
+# se muestran como tarjetas en cada landing de comuna.
+SERVICIOS_NUEVOS_COMUNAS = [
+    "bateria",
+    "cambio-de-aceite-domicilio",
+    "filtros-de-aire-acondicionado",
+    "diagnostico-de-automoviles",
+    "electricidad",
+    "frenos",
+    "reparacion-de-direccion-y-suspension",
+    "aire-acondicionado-reparacion",
+    "autos-automaticos",
+    "mecanica-diesel-domicilio",
+    "mecanico-de-autos",
+    "sistemas-de-transmision",
+    "servicios-de-aire-acondicionado",
+    "servicio-y-reparacion-de-frenos",
+    "trabajos-de-electricidad",
+    "scanner-y-diagnostico-electronico",
+    "reparacion-de-alternadores-y-motores-de-arranque",
+    "deteccion-de-fugas-de-corriente-y-cortocircuitos",
+    "mantencion-del-sistema-de-inyeccion-electronica",
+    "reparacion-de-alzavidrios-y-cierre-centralizado",
+    "diagnostico-y-reparacion-de-luces-automotrices",
+    "diagnostico-de-sensores-abs-y-esp",
+    "revision-de-electroventiladores-y-sistema-termico",
+    "instalacion-de-camaras-de-retroceso-y-accesorios",
+    "diagnostico-con-escaner-automotriz-computarizado",
+]
 
 
 def clip(text, n):

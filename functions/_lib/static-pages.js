@@ -974,313 +974,313 @@ export const STATIC_PAGES = [
     "path": "/comunas/santiago",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/providencia",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/las-condes",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/vitacura",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/lo-barnechea",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/la-reina",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/macul",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/penalolen",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/la-florida",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/puente-alto",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/san-joaquin",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/san-miguel",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/san-ramon",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/la-pintana",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/la-granja",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/la-cisterna",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/el-bosque",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/san-bernardo",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/lo-espejo",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/estacion-central",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/pudahuel",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/lo-prado",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/cerro-navia",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/renca",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/quilicura",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/conchali",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/independencia",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/recoleta",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/huechuraba",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/maipu",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/colina",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/cerrillos",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/quinta-normal",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/pirque",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/san-jose-de-maipo",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/buin",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/calera-de-tango",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/paine",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/lampa",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/tiltil",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/talagante",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/el-monte",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/isla-de-maipo",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/padre-hurtado",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/penaflor",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/melipilla",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/alhue",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/curacavi",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/maria-pinto",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/san-pedro",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/nunoa",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/comunas/pedro-aguirre-cerda",
     "changefreq": "weekly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/vehiculos/chevrolet-sail",
