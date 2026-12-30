@@ -462,16 +462,108 @@
 
 <!-- PRODUCTOS DESTACADOS -->
 <section class="section" id="featuredProductsSection">
+  <style>
+    #featuredProductsSection .m247-prod-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+    #featuredProductsSection .m247-prod-card{display:block;background:#fff;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 8px rgba(0,0,0,.05);transition:transform .15s ease,box-shadow .15s ease}
+    #featuredProductsSection .m247-prod-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.1);text-decoration:none}
+    #featuredProductsSection .m247-prod-thumb{aspect-ratio:4/3;background:#f3f4f6;overflow:hidden}
+    #featuredProductsSection .m247-prod-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    #featuredProductsSection .m247-prod-body{padding:10px 10px 12px}
+    #featuredProductsSection .m247-prod-name{font-size:.88rem;font-weight:700;line-height:1.25;color:#111827;margin-bottom:4px}
+    #featuredProductsSection .m247-prod-price{font-size:.92rem;font-weight:800;color:#dc2626;margin-bottom:4px}
+    #featuredProductsSection .m247-prod-store{font-size:.72rem;color:#6b7280}
+    @media (max-width:900px){#featuredProductsSection .m247-prod-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media (max-width:640px){#featuredProductsSection .m247-prod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#featuredProductsSection .m247-prod-name{font-size:.82rem}}
+  </style>
   <div class="container">
     <div class="section-header">
       <div>
-        <h2><i class="fas fa-tag"></i> Productos Destacados</h2>
-        <p>Repuestos, accesorios y productos de los talleres</p>
+        <h2><i class="fas fa-tag"></i> Productos destacados</h2>
+        <p>Algunos productos de <a href="/optimuscarscl-tienda" style="color:#dc2626;font-weight:700">Tienda OptimusCars</a></p>
       </div>
-      <a href="/marketplace" class="link-more">Ver todos <i class="fas fa-arrow-right"></i></a>
+      <a href="/optimuscarscl-tienda" class="link-more">Ver tienda <i class="fas fa-arrow-right"></i></a>
     </div>
-    <div class="grid grid-products" id="featuredProductsGrid">
-      <div class="loading">Cargando productos...</div>
+    <div class="m247-prod-grid">
+    <a class="m247-prod-card" href="/optimuscarscl-tienda">
+      <div class="m247-prod-thumb"><img src="/images/productos/radio-con-pantalla-bowman.jpg" alt="Radio con pantalla Bowman" loading="lazy" width="400" height="300"></div>
+      <div class="m247-prod-body">
+        <div class="m247-prod-name">Radio con pantalla Bowman</div>
+        
+        <div class="m247-prod-store">Tienda OptimusCars</div>
+      </div>
+    </a>
+    <a class="m247-prod-card" href="/optimuscarscl-tienda">
+      <div class="m247-prod-thumb"><img src="/images/productos/camara-target.jpg" alt="Cámara de retroceso Target" loading="lazy" width="400" height="300"></div>
+      <div class="m247-prod-body">
+        <div class="m247-prod-name">Cámara de retroceso Target</div>
+        <div class="m247-prod-price">$114.000</div>
+        <div class="m247-prod-store">Tienda OptimusCars</div>
+      </div>
+    </a>
+    <a class="m247-prod-card" href="/optimuscarscl-tienda">
+      <div class="m247-prod-thumb"><img src="/images/productos/baterias-para-autos.jpg" alt="Baterías para autos" loading="lazy" width="400" height="300"></div>
+      <div class="m247-prod-body">
+        <div class="m247-prod-name">Baterías para autos</div>
+        <div class="m247-prod-price">$88.800</div>
+        <div class="m247-prod-store">Tienda OptimusCars</div>
+      </div>
+    </a>
+    <a class="m247-prod-card" href="/optimuscarscl-tienda">
+      <div class="m247-prod-thumb"><img src="/images/productos/cierre-centralizado.jpg" alt="Cierre centralizado" loading="lazy" width="400" height="300"></div>
+      <div class="m247-prod-body">
+        <div class="m247-prod-name">Cierre centralizado</div>
+        
+        <div class="m247-prod-store">Tienda OptimusCars</div>
+      </div>
+    </a>
+    <a class="m247-prod-card" href="/optimuscarscl-tienda">
+      <div class="m247-prod-thumb"><img src="/images/productos/carga-de-aire-acondicionado.jpg" alt="Carga de aire acondicionado" loading="lazy" width="400" height="300"></div>
+      <div class="m247-prod-body">
+        <div class="m247-prod-name">Carga de aire acondicionado</div>
+        <div class="m247-prod-price">$44.400</div>
+        <div class="m247-prod-store">Tienda OptimusCars</div>
+      </div>
+    </a>
+    <a class="m247-prod-card" href="/optimuscarscl-tienda">
+      <div class="m247-prod-thumb"><img src="/images/productos/bocina-hella-12v-118db-doble-corneta.jpg" alt="Bocina Hella doble corneta" loading="lazy" width="400" height="300"></div>
+      <div class="m247-prod-body">
+        <div class="m247-prod-name">Bocina Hella doble corneta</div>
+        <div class="m247-prod-price">$63.600</div>
+        <div class="m247-prod-store">Tienda OptimusCars</div>
+      </div>
+    </a>
+    <a class="m247-prod-card" href="/optimuscarscl-tienda">
+      <div class="m247-prod-thumb"><img src="/images/productos/plumillas.jpg" alt="Plumillas" loading="lazy" width="400" height="300"></div>
+      <div class="m247-prod-body">
+        <div class="m247-prod-name">Plumillas</div>
+        <div class="m247-prod-price">$13.200</div>
+        <div class="m247-prod-store">Tienda OptimusCars</div>
+      </div>
+    </a>
+    <a class="m247-prod-card" href="/optimuscarscl-tienda">
+      <div class="m247-prod-thumb"><img src="/images/productos/traba-rueda.jpg" alt="Traba rueda" loading="lazy" width="400" height="300"></div>
+      <div class="m247-prod-body">
+        <div class="m247-prod-name">Traba rueda</div>
+        <div class="m247-prod-price">$25.200</div>
+        <div class="m247-prod-store">Tienda OptimusCars</div>
+      </div>
+    </a>
+    <a class="m247-prod-card" href="/optimuscarscl-tienda">
+      <div class="m247-prod-thumb"><img src="/images/productos/lona-maritima-flash-cover.jpg" alt="Lona marítima Flash Cover" loading="lazy" width="400" height="300"></div>
+      <div class="m247-prod-body">
+        <div class="m247-prod-name">Lona marítima Flash Cover</div>
+        <div class="m247-prod-price">$214.800</div>
+        <div class="m247-prod-store">Tienda OptimusCars</div>
+      </div>
+    </a>
+    <a class="m247-prod-card" href="/optimuscarscl-tienda">
+      <div class="m247-prod-thumb"><img src="/images/productos/subwoofer-hawk-2.jpg" alt="Subwoofer Hawk" loading="lazy" width="400" height="300"></div>
+      <div class="m247-prod-body">
+        <div class="m247-prod-name">Subwoofer Hawk</div>
+        
+        <div class="m247-prod-store">Tienda OptimusCars</div>
+      </div>
+    </a>
     </div>
   </div>
 </section>
