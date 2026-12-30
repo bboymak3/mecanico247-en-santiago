@@ -7,6 +7,14 @@ export async function onRequestOptions() {
 const ORIGIN = 'https://ensantiago.mecanico247.com';
 const EXPRESS = 'https://multimecanico247.activo.workers.dev/solicitud/';
 
+// Negocios prioritarios: atienden a domicilio / cobertura amplia. Siempre se recomiendan.
+const PRIORITY_SLUGS = [
+  'mecanico-a-domicilio-247',
+  'dr-mecanico-automotriz',
+  'llanocar-cl-mecanico-a-domicilio',
+];
+const GRUA_SLUGS = ['gruas-en-santiago'];
+
 function norm(s) {
   return String(s || '')
     .toLowerCase()
@@ -17,7 +25,7 @@ function norm(s) {
     .trim();
 }
 
-const STOP = new Set(['el','la','los','las','un','una','de','del','al','en','por','para','con','que','mi','me','se','su','sus','y','o','a','lo','le','les','yo','tu','te','es','ya','hay','un','una','necesito','busco','quiero','donde','dónde','como','cómo','tienen','tiene','puedo','podria','podría','favor','hola','buenas','gracias','algun','alguna','algunos','algunas']);
+const STOP = new Set(['el','la','los','las','un','una','de','del','al','en','por','para','con','que','mi','me','se','su','sus','y','o','a','lo','le','les','yo','tu','te','es','ya','hay','un','una','necesito','busco','quiero','donde','como','tienen','tiene','puedo','podria','favor','hola','buenas','gracias','algun','alguna','algunos','algunas','servicio','taller','mecanico','mecanica']);
 function tokens(s) {
   return norm(s).split(' ').filter(t => t.length > 2 && !STOP.has(t));
 }
@@ -43,24 +51,24 @@ function detectComuna(text) {
 }
 
 const SERVICE_HINTS = [
-  { keys: ['grua','remolque','traslado'], label: 'grúa' },
-  { keys: ['bateria','batería','no da partida','partida'], label: 'batería y partida' },
-  { keys: ['neumatico','neumático','goma','rueda','pinch'], label: 'neumáticos' },
-  { keys: ['freno','frenos'], label: 'frenos' },
-  { keys: ['aceite','mantencion','mantención'], label: 'mantención y cambio de aceite' },
-  { keys: ['scanner','diagnostico','diagnóstico','check engine'], label: 'diagnóstico scanner' },
-  { keys: ['electrico','eléctrico','electromecan','alternador','arranque'], label: 'electromecánico' },
-  { keys: ['aire acondicionado','a c','climatiz'], label: 'aire acondicionado' },
-  { keys: ['desabolla','pintura','aboll'], label: 'desabolladura y pintura' },
-  { keys: ['lavado','autolavado','encerado','detailing','pulido'], label: 'lavado y detailing' },
-  { keys: ['parabrisa','vidrio','luneta'], label: 'vidrios y parabrisas' },
-  { keys: ['motor'], label: 'reparación de motor' },
-  { keys: ['domicilio','a domicilio'], label: 'mecánico a domicilio' },
+  { keys: ['grua','remolque','traslado','camion grua'], label: 'grúa', mobile: true, grua: true },
+  { keys: ['bateria','no da partida','partida','arranque'], label: 'batería y partida', mobile: true },
+  { keys: ['neumatico','goma','rueda','pinch','llanta'], label: 'neumáticos', mobile: true },
+  { keys: ['freno','frenos'], label: 'frenos', mobile: false },
+  { keys: ['aceite','mantencion','mantención'], label: 'mantención y cambio de aceite', mobile: false },
+  { keys: ['scanner','diagnostico','diagnóstico','check engine'], label: 'diagnóstico scanner', mobile: true },
+  { keys: ['electrico','eléctrico','electromecan','alternador'], label: 'electromecánico', mobile: true },
+  { keys: ['aire acondicionado','a c','climatiz'], label: 'aire acondicionado', mobile: false },
+  { keys: ['desabolla','pintura','aboll'], label: 'desabolladura y pintura', mobile: false },
+  { keys: ['lavado','autolavado','encerado','detailing','pulido'], label: 'lavado y detailing', mobile: false },
+  { keys: ['parabrisa','vidrio','luneta'], label: 'vidrios y parabrisas', mobile: false },
+  { keys: ['motor'], label: 'reparación de motor', mobile: false },
+  { keys: ['domicilio','a domicilio'], label: 'mecánico a domicilio', mobile: true },
 ];
 function detectService(text) {
   const n = norm(text);
   for (const s of SERVICE_HINTS) {
-    if (s.keys.some(k => n.includes(norm(k)))) return s.label;
+    if (s.keys.some(k => n.includes(norm(k)))) return s;
   }
   return null;
 }
@@ -69,41 +77,20 @@ function wantsExpress(text) {
   const n = norm(text);
   return /(orden|servicio)\s+express|express|pedir\s+(un\s+)?servicio|solicitar\s+(un\s+)?servicio|urgencia|urgente|ahora mismo/.test(n);
 }
-function wantsCall(text) {
-  const n = norm(text);
-  return /llamar|telefono|teléfono|numero|número|contacto|whatsapp|wasap/.test(n);
-}
 function isGreeting(text) {
   const n = norm(text);
   return /^(hola|buenas|hello|hi|hey|que tal|buen dia|buenos dias|buenas tardes|buenas noches)$/.test(n);
 }
+function cap(s) {
+  return String(s || '').replace(/\b\w/g, m => m.toUpperCase()).replace(/\bDe\b/g, 'de').replace(/\bDel\b/g, 'del').replace(/\bLa\b/g, 'la').replace(/\bY\b/g, 'y').replace(/\bEn\b/g, 'en');
+}
+function titleComuna(s) {
+  const small = new Set(['de','del','la','las','el','los','y','en']);
+  return String(s||'').split(' ').map((w,i) => (i>0 && small.has(w.toLowerCase())) ? w.toLowerCase() : (w.charAt(0).toUpperCase()+w.slice(1).toLowerCase())).join(' ');
+}
 
-async function findBusinesses(env, { comuna, service, q, limit = 6 }) {
-  await ensureSchema(env);
-  const where = ["b.status = 'approved'"];
-  const binds = [];
-  if (comuna) { where.push("LOWER(b.comuna) LIKE ?"); binds.push('%' + comuna.toLowerCase() + '%'); }
-  const terms = tokens([service, q].filter(Boolean).join(' ')).slice(0, 5);
-  if (terms.length) {
-    const cols = ['b.name','b.short_description','b.description','b.services','b.categoria_slug','b.comuna','b.address','c.name'];
-    const termSql = cols.map(() => null).map((_, i) => cols[i] + " LIKE ?").join(' OR ');
-    for (const t of terms) {
-      where.push('(' + termSql + ')');
-      for (let i = 0; i < cols.length; i++) binds.push('%' + t + '%');
-    }
-  }
-  const sql = `
-    SELECT b.id, b.name, b.slug, b.short_description, b.description, b.phone, b.whatsapp, b.comuna,
-           b.address, b.categoria_slug, b.services, c.name as categoria_nombre
-    FROM EnsanMeca_businesses b
-    LEFT JOIN EnsanMeca_categories c ON b.categoria_slug = c.slug
-    WHERE ${where.join(' AND ')}
-    ORDER BY b.featured DESC, b.sort_order ASC, b.id ASC
-    LIMIT ?
-  `;
-  binds.push(limit);
-  const r = await env.DB.prepare(sql).bind(...binds).all();
-  return (r.results || []).map(b => ({
+function mapBiz(b, extra = {}) {
+  return {
     name: b.name,
     slug: b.slug,
     url: `${ORIGIN}/${b.slug}`,
@@ -112,62 +99,165 @@ async function findBusinesses(env, { comuna, service, q, limit = 6 }) {
     comuna: b.comuna || '',
     category: b.categoria_nombre || b.categoria_slug || '',
     description: String(b.short_description || b.description || '').replace(/\s+/g, ' ').trim().slice(0, 140),
-  }));
+    coverage: extra.coverage || '',
+  };
 }
 
-async function countApproved(env) {
-  try {
-    await ensureSchema(env);
-    const r = await env.DB.prepare("SELECT COUNT(*) as n FROM EnsanMeca_businesses WHERE status='approved'").first();
-    return (r && r.n) || 0;
-  } catch { return 0; }
+async function getBySlugs(env, slugs) {
+  if (!slugs.length) return [];
+  const ph = slugs.map(() => '?').join(',');
+  const r = await env.DB.prepare(`
+    SELECT b.id,b.name,b.slug,b.short_description,b.description,b.phone,b.whatsapp,b.comuna,b.address,b.categoria_slug,b.services,c.name as categoria_nombre
+    FROM EnsanMeca_businesses b
+    LEFT JOIN EnsanMeca_categories c ON b.categoria_slug = c.slug
+    WHERE b.status='approved' AND b.slug IN (${ph})
+  `).bind(...slugs).all();
+  const rows = r.results || [];
+  // preserve requested order
+  return slugs.map(s => rows.find(x => x.slug === s)).filter(Boolean);
 }
 
-function buildReply({ message, comuna, service, businesses, total }) {
-  const lines = [];
-  const askingExpress = wantsExpress(message);
-  if (isGreeting(message)) {
-    lines.push('Hola. Soy el agente del directorio Mecánico247 en Santiago. Puedo ayudarte a encontrar talleres por comuna o servicio, y darte botones para llamar o pedir un servicio Express.');
+async function findBusinesses(env, { comuna, serviceLabel, q, grua, limit = 8 }) {
+  await ensureSchema(env);
+  const where = ["b.status = 'approved'"];
+  const binds = [];
+
+  if (comuna) {
+    // No excluir por comuna: preferimos mostrar opciones y marcar cobertura.
+    // Pero traemos matches de comuna o móviles/domicilio.
+    where.push("(LOWER(b.comuna) LIKE ? OR b.categoria_slug IN ('mecanico-domicilio','gruas') OR LOWER(COALESCE(b.name,'')) LIKE '%domicilio%' OR LOWER(COALESCE(b.short_description,'')) LIKE '%domicilio%' OR LOWER(COALESCE(b.description,'')) LIKE '%domicilio%')");
+    binds.push('%' + comuna.toLowerCase() + '%');
   }
 
-  if (askingExpress && businesses.length === 0 && !service && !comuna) {
-    return {
-      reply: 'Puedes pedir un servicio Express ahora mismo. Completa el formulario y un técnico o taller podrá tomar tu solicitud.',
-      businesses: [],
-      showExpress: true,
-      suggestions: ['Mecánico a domicilio', 'Grúa en Santiago', 'Talleres en Maipú', 'Electromecánico en Puente Alto'],
-    };
-  }
-
-  if (businesses.length > 0) {
-    const parts = [];
-    if (service) parts.push(service);
-    if (comuna) parts.push('en ' + comuna.replace(/\b\w/g, m => m.toUpperCase()));
-    const ctx = parts.length ? (' para ' + parts.join(' ')) : '';
-    lines.push(`Encontré ${businesses.length} negocio${businesses.length === 1 ? '' : 's'}${ctx}. Puedes llamar, escribir por WhatsApp o abrir su ficha.`);
-    if (askingExpress) lines.push('Si prefieres, también puedes enviar una Orden Express para que te contacten.');
-  } else {
-    if (service || comuna) {
-      const parts = [];
-      if (service) parts.push(service);
-      if (comuna) parts.push('en ' + comuna.replace(/\b\w/g, m => m.toUpperCase()));
-      lines.push(`No encontré negocios aprobados${parts.length ? ' para ' + parts.join(' ') : ''} en este momento.`);
-      lines.push('Puedes probar con otra comuna o pedir un servicio Express para recibir ayuda.');
-    } else if (!isGreeting(message)) {
-      lines.push('Puedo ayudarte con el directorio. Dime qué servicio necesitas y en qué comuna estás (por ejemplo: "mecánico a domicilio en Maipú" o "grúa en Santiago").');
+  const terms = tokens([serviceLabel, q].filter(Boolean).join(' ')).slice(0, 5);
+  if (terms.length) {
+    const cols = ['b.name','b.short_description','b.description','b.services','b.categoria_slug','b.comuna','b.address','c.name'];
+    for (const t of terms) {
+      const ors = cols.map(c => c + " LIKE ?").join(' OR ');
+      where.push('(' + ors + ')');
+      for (let i = 0; i < cols.length; i++) binds.push('%' + t + '%');
     }
   }
 
+  const sql = `
+    SELECT b.id,b.name,b.slug,b.short_description,b.description,b.phone,b.whatsapp,b.comuna,b.address,b.categoria_slug,b.services,c.name as categoria_nombre
+    FROM EnsanMeca_businesses b
+    LEFT JOIN EnsanMeca_categories c ON b.categoria_slug = c.slug
+    WHERE ${where.join(' AND ')}
+    ORDER BY b.featured DESC, b.sort_order ASC, b.id ASC
+    LIMIT ?
+  `;
+  binds.push(limit);
+  const r = await env.DB.prepare(sql).bind(...binds).all();
+  return r.results || [];
+}
+
+function isMobileBiz(b) {
+  const txt = norm([b.categoria_slug, b.name, b.short_description, b.description, b.services].join(' '));
+  return b.categoria_slug === 'mecanico-domicilio' || b.categoria_slug === 'gruas' || txt.includes('domicilio') || txt.includes('a domicilio') || txt.includes('24 7') || txt.includes('24/7');
+}
+
+function uniqBySlug(items) {
+  const seen = new Set();
+  const out = [];
+  for (const it of items) {
+    if (!it || !it.slug || seen.has(it.slug)) continue;
+    seen.add(it.slug);
+    out.push(it);
+  }
+  return out;
+}
+
+function buildReply({ message, comuna, service, businesses, priority, gruas }) {
+  const askingExpress = wantsExpress(message);
+  const comunaLabel = comuna ? titleComuna(comuna) : '';
+  const lines = [];
+
+  if (isGreeting(message)) {
+    lines.push('Hola. Soy el agente de Mecánico247 en Santiago. Puedo ayudarte a encontrar mecánicos y talleres, darte contacto y dejarte el botón para pedir una Orden Express.');
+  }
+
+  if (askingExpress && !service && !comuna && businesses.length === 0) {
+    return {
+      reply: 'Puedes pedir un servicio Express ahora mismo. Completa el formulario y un técnico disponible podrá tomar tu solicitud.',
+      businesses: [],
+      showExpress: true,
+      suggestions: ['Mecánico a domicilio', 'Grúa en Santiago', 'Electromecánico a domicilio', 'Batería y partida'],
+    };
+  }
+
+  const mobilePriority = priority.filter(isMobileBiz);
+  const local = businesses.filter(b => {
+    if (PRIORITY_SLUGS.includes(b.slug)) return false;
+    if (!comuna) return true;
+    const same = norm(b.comuna).includes(norm(comuna));
+    // Para comunas: mostrar locales de la comuna; los no-locales solo si son móviles.
+    return same || isMobileBiz(b);
+  });
+
+  // Orden: prioridad (móvil/247) + grúas si corresponde + locales de comuna/resto.
+  let ordered = [];
+  if (service && service.grua) ordered = [...gruas, ...mobilePriority, ...local];
+  else ordered = [...mobilePriority, ...local, ...gruas.filter(g => !ordered.find(x=>x.slug===g.slug))];
+  ordered = uniqBySlug(ordered).slice(0, 6);
+
+  // Asegurar que los 3 prioritarios aparezcan cuando hay intención de servicio/comuna o cuando no hay resultados.
+  const mustShowPriority = comuna || service || businesses.length === 0 || askingExpress;
+  if (mustShowPriority) {
+    const ensured = [...mobilePriority];
+    for (const b of ordered) if (!ensured.find(x=>x.slug===b.slug)) ensured.push(b);
+    ordered = uniqBySlug(ensured).slice(0, 6);
+  }
+
+  const mapped = ordered.map(b => {
+    const base = mapBiz(b);
+    if (PRIORITY_SLUGS.includes(b.slug) || isMobileBiz(b)) {
+      base.coverage = comuna ? `Atiende a domicilio. Consulta cobertura en ${comunaLabel}.` : 'Atiende a domicilio / coordinación según zona.';
+      // no mostrar comuna fija como si fuera la única cobertura
+      if (PRIORITY_SLUGS.includes(b.slug)) base.description = (base.description || 'Servicio mecánico a domicilio.').slice(0, 140);
+    } else if (comuna && norm(b.comuna).includes(norm(comuna))) {
+      base.coverage = `Atiende en ${titleComuna(b.comuna)}.`;
+    }
+    return base;
+  });
+
+  if (service && service.grua) {
+    lines.push(comunaLabel
+      ? `Para grúa en ${comunaLabel} estas son opciones disponibles. También puedes pedir una Orden Express.`
+      : 'Estas son opciones de grúa/traslado disponibles. También puedes pedir una Orden Express.');
+  } else if (comunaLabel) {
+    lines.push(`Para ${service ? service.label + ' en ' : ''}${comunaLabel} te recomiendo primero opciones que atienden a domicilio/Express, porque no todos los talleres se trasladan a todas las comunas.`);
+    if (local.some(b => norm(b.comuna).includes(norm(comuna)) && !isMobileBiz(b))) {
+      lines.push('También incluí talleres de la comuna cuando aplica.');
+    } else {
+      lines.push('Confirma la cobertura al contactar.');
+    }
+  } else if (service) {
+    lines.push(`Estas son opciones para ${service.label}. Puedes llamar, escribir por WhatsApp o pedir una Orden Express.`);
+  } else if (!isGreeting(message)) {
+    lines.push('Puedo ayudarte a encontrar un mecánico o taller. Dime qué servicio necesitas y en qué comuna estás (ej.: “mecánico a domicilio en Maipú” o “grúa en La Florida”).');
+  }
+
+  if (!service && !comuna && !askingExpress && !isGreeting(message)) {
+    lines.push('Si necesitas ayuda rápida, usa “Orden Express” y un técnico disponible podrá tomar tu solicitud.');
+  }
+
+  if (askingExpress) {
+    lines.push('También puedes enviar una Orden Express para que te contacten más rápido.');
+  }
+
   const suggestions = [];
-  if (!comuna) suggestions.push('Talleres en Santiago', 'Mecánico en Maipú', 'Grúa en Puente Alto');
-  else suggestions.push(`Mecánico a domicilio en ${comuna.replace(/\b\w/g,m=>m.toUpperCase())}`, `Grúa en ${comuna.replace(/\b\w/g,m=>m.toUpperCase())}`, 'Pedir servicio Express');
-  if (!service) suggestions.push('Cambio de aceite', 'Diagnóstico scanner');
+  if (comunaLabel) {
+    suggestions.push(`Mecánico a domicilio en ${comunaLabel}`, `Grúa en ${comunaLabel}`, 'Pedir servicio Express');
+  } else {
+    suggestions.push('Mecánico a domicilio en Maipú', 'Grúa en Santiago', 'Batería a domicilio');
+  }
   suggestions.push('Pedir servicio Express');
 
   return {
     reply: lines.join('\n'),
-    businesses,
-    showExpress: askingExpress || businesses.length === 0,
+    businesses: mapped,
+    showExpress: true,
     suggestions: [...new Set(suggestions)].slice(0, 4),
   };
 }
@@ -183,27 +273,27 @@ export async function onRequestPost(context) {
     const service = detectService(message);
     const q = wantsExpress(message) && !service && !comuna ? '' : message;
 
-    const businesses = await findBusinesses(env, { comuna, service, q, limit: 5 });
-    const total = businesses.length ? undefined : await countApproved(env);
-    const payload = buildReply({ message, comuna, service, businesses, total });
+    const [businesses, priority, gruas] = await Promise.all([
+      findBusinesses(env, { comuna, serviceLabel: service ? service.label : '', q, grua: service && service.grua, limit: 10 }),
+      getBySlugs(env, PRIORITY_SLUGS),
+      (service && service.grua) ? getBySlugs(env, GRUA_SLUGS) : Promise.resolve([]),
+    ]);
 
-    // Si existe un binding de Workers AI, se puede mejorar la redacción.
-    // No es obligatorio: la respuesta basada en el directorio ya funciona.
-    if (env.AI && typeof env.AI.run === 'function' && businesses.length === 0 && !wantsExpress(message) && !service && !comuna && !isGreeting(message)) {
+    const payload = buildReply({ message, comuna, service, businesses, priority, gruas });
+
+    // Mejora opcional de redacción con Workers AI (si existe binding AI). No inventa negocios.
+    if (env.AI && typeof env.AI.run === 'function' && !service && !comuna && !isGreeting(message) && !wantsExpress(message)) {
       try {
         const ai = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
           messages: [
-            { role: 'system', content: 'Eres el agente del directorio Mecánico247 En Santiago (Chile). Responde breve, en español chileno neutro. Ayuda a encontrar talleres por servicio y comuna. Si no sabes un dato específico, pide comuna y tipo de servicio. No inventes teléfonos ni negocios. Puedes sugerir pedir una Orden Express en https://multimecanico247.activo.workers.dev/solicitud/.' },
+            { role: 'system', content: 'Eres el agente del directorio Mecánico247 En Santiago (Chile). Responde breve y útil en español. No inventes negocios, teléfonos ni coberturas. Si falta información, pide servicio y comuna. Recomienda opciones a domicilio (Mecánico 24/7, Dr Mecánico, Llanocar) cuando no haya certeza de cobertura. Puedes sugerir Orden Express: https://multimecanico247.activo.workers.dev/solicitud/.' },
             { role: 'user', content: message }
           ],
-          max_tokens: 220,
+          max_tokens: 180,
         });
         const text = (ai && (ai.response || ai.result || ai.text)) ? String(ai.response || ai.result || ai.text).trim() : '';
-        if (text) {
-          payload.reply = text;
-          payload.showExpress = /express|orden/i.test(text) || payload.showExpress;
-        }
-      } catch (_) { /* fallback silencioso a respuesta del directorio */ }
+        if (text) payload.reply = text;
+      } catch (_) { /* fallback a respuesta del directorio */ }
     }
 
     return json(payload);

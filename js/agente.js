@@ -168,9 +168,11 @@
         var name = esc(b.name || 'Taller');
         var meta = [b.comuna, b.category].filter(Boolean).map(esc).join(' · ');
         var desc = esc(b.description || '');
+        var cov = esc(b.coverage || '');
         html += '<div class="m247ag-card">';
         html += '<h4>' + name + '</h4>';
         if (meta) html += '<div class="ag-meta">' + meta + '</div>';
+        if (cov) html += '<div class="ag-meta" style="color:#059669;font-weight:600">' + cov + '</div>';
         if (desc) html += '<p class="ag-desc">' + desc + '</p>';
         html += '<div class="m247ag-actions">';
         if (b.phone) html += '<a class="m247ag-act call" href="' + esc(telHref(b.phone)) + '"><i class="fas fa-phone"></i> Llamar</a>';
