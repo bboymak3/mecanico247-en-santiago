@@ -1,7 +1,7 @@
 {
  "/": {
-  "date": "2026-12-15",
-  "hash": "668327bd9044f167dc8575a77982c03a0b526e4b"
+  "date": "2026-12-30",
+  "hash": "22724ef68c47cd9592b5bf25d090791c2d31332c"
  },
  "/blog/": {
   "date": "2026-12-15",
@@ -476,12 +476,16 @@
   "hash": "e24841d2ed3a224ba49e2a4b194b7acd8e371ed0"
  },
  "/servicios/": {
-  "date": "2026-12-15",
-  "hash": "5bea612a0c9292d0013ce2a944d601c5ce895b84"
+  "date": "2026-12-30",
+  "hash": "fe41f623675be42cec5d64dc040445516628af80"
  },
  "/servicios/aire-acondicionado": {
-  "date": "2026-12-15",
-  "hash": "f99f9467d1af61574b2f6d186f29b3f341f7e02e"
+  "date": "2026-12-30",
+  "hash": "026fd62b37851ac04364639041c1ed7a35b462a7"
+ },
+ "/servicios/aire-acondicionado-reparacion": {
+  "date": "2026-12-30",
+  "hash": "ef4f3ee445c13de1a5f9c75258a141be7c5c9d2a"
  },
  "/servicios/alarmas-para-auto": {
   "date": "2026-12-15",
@@ -499,25 +503,37 @@
   "date": "2026-12-15",
   "hash": "2c4ecc1114b8dd79c176ca94667a31de36d50b49"
  },
+ "/servicios/autos-automaticos": {
+  "date": "2026-12-30",
+  "hash": "9b49192b19677ad900d62c489df49f2ae6280006"
+ },
+ "/servicios/bateria": {
+  "date": "2026-12-30",
+  "hash": "04c641c98c16c2e4e386db51ecc524d65a746cd6"
+ },
  "/servicios/camaras-de-retroceso": {
   "date": "2026-12-15",
   "hash": "5e56117c51a176e8331aedd9596b109ea0bd2cb8"
  },
  "/servicios/cambio-de-aceite": {
-  "date": "2026-12-15",
-  "hash": "55b998e47781e62ff044c86a200e8e5a5c154b62"
+  "date": "2026-12-30",
+  "hash": "bfd4fd406b5d59c77ee61184e5a7cc87c718337c"
+ },
+ "/servicios/cambio-de-aceite-domicilio": {
+  "date": "2026-12-30",
+  "hash": "e7e959073782e314ac48ed14944b7e3c2b5a54a9"
  },
  "/servicios/cambio-de-frenos": {
-  "date": "2026-12-15",
-  "hash": "fb61f969f019ef6151f2b922022c10587aff15bb"
+  "date": "2026-12-30",
+  "hash": "7076f97d106bcb3fa4863f65d66f36a767c2cd9e"
  },
  "/servicios/cierre-centralizado": {
   "date": "2026-12-15",
   "hash": "ff1149534d2faa71483bd688352272476ecb3df5"
  },
  "/servicios/compresion-de-motor": {
-  "date": "2026-12-15",
-  "hash": "f74c79378c47e42f72f5adfc722557e5e900c4aa"
+  "date": "2026-12-30",
+  "hash": "30d27efc40af218a2c1cc6f54955f644c73befcb"
  },
  "/servicios/desabolladura-y-pintura": {
   "date": "2026-12-15",
@@ -535,6 +551,22 @@
   "date": "2026-12-15",
   "hash": "2d360b6a4a9f87aafeb32682577aeccfcce9f732"
  },
+ "/servicios/deteccion-de-fugas-de-corriente-y-cortocircuitos": {
+  "date": "2026-12-30",
+  "hash": "a17554067a6507ec68e26ebfba73e6cf4f91e2ec"
+ },
+ "/servicios/diagnostico-con-escaner-automotriz-computarizado": {
+  "date": "2026-12-30",
+  "hash": "e5943a7fe93d5f9375b0c3fdde17182bf6dd6992"
+ },
+ "/servicios/diagnostico-de-automoviles": {
+  "date": "2026-12-30",
+  "hash": "e3f47d9bc2d353cae0d891d7a714a39c2f5d2468"
+ },
+ "/servicios/diagnostico-de-sensores-abs-y-esp": {
+  "date": "2026-12-30",
+  "hash": "655d10975ba6601254896a91db0ffae595ac4a9c"
+ },
  "/servicios/diagnostico-scanner": {
   "date": "2026-12-15",
   "hash": "085b856940868484eafc7c4e4b5f0bb63664e26a"
@@ -542,6 +574,14 @@
  "/servicios/diagnostico-sensores-abs-esp": {
   "date": "2026-12-15",
   "hash": "50b121913315a6f6e4b59e9c340f444bff7b870b"
+ },
+ "/servicios/diagnostico-y-reparacion-de-luces-automotrices": {
+  "date": "2026-12-30",
+  "hash": "30e7100a53c87bd3687c0c499be48aa7ce89df91"
+ },
+ "/servicios/electricidad": {
+  "date": "2026-12-30",
+  "hash": "cd928430c67bb719f9ebee125dd0c75b36ce351b"
  },
  "/servicios/electricidad-automotriz": {
   "date": "2026-12-15",
@@ -552,8 +592,8 @@
   "hash": "f5b9d44f28ee01be7f5c521107e1b7efa3bcbd7e"
  },
  "/servicios/embragues-y-distribucion": {
-  "date": "2026-12-15",
-  "hash": "f0ae97416b2ba84a4253b69ff0a6ca02d228947e"
+  "date": "2026-12-30",
+  "hash": "fe03f09b31410cbfda498496c37f72ab22f2e374"
  },
  "/servicios/estetica-interior": {
   "date": "2026-12-15",
@@ -566,6 +606,14 @@
  "/servicios/fabricacion-de-espejos-retrovisores": {
   "date": "2026-12-15",
   "hash": "b0e9d573ee73588f8df65c682876479bf38e45ad"
+ },
+ "/servicios/filtros-de-aire-acondicionado": {
+  "date": "2026-12-30",
+  "hash": "d560830173e83e9415833a77f3aaa8155e7ee266"
+ },
+ "/servicios/frenos": {
+  "date": "2026-12-30",
+  "hash": "e86124b128821e5f79f212c2d7d2e52e402b2d25"
  },
  "/servicios/gps-corta-corriente-y-flotas": {
   "date": "2026-12-15",
@@ -600,8 +648,12 @@
   "hash": "d592debbbcbed89753aad290fdaa56cd7a4ad9b2"
  },
  "/servicios/inspeccion-mecanica": {
-  "date": "2026-12-15",
-  "hash": "e87a4cb52f6792ce3217b0c0e62bde7fb957bb84"
+  "date": "2026-12-30",
+  "hash": "655c85e6995b0c14fba31fa64c9c07f400519624"
+ },
+ "/servicios/instalacion-de-camaras-de-retroceso-y-accesorios": {
+  "date": "2026-12-30",
+  "hash": "6f1479afd7bf591f4db4e9742315f24e1ea83bf9"
  },
  "/servicios/instalaciones-automotrices": {
   "date": "2026-12-15",
@@ -648,24 +700,36 @@
   "hash": "7ab20ff89471193c3cfd117c3191b43aea4dc44d"
  },
  "/servicios/mantencion-automotriz": {
-  "date": "2026-12-15",
-  "hash": "6ed0b3342c54994c9458fee4aff88efcc3ae2882"
+  "date": "2026-12-30",
+  "hash": "c3d4dac0bdfc7d4a56c125484a14450bc1b1b860"
  },
  "/servicios/mantencion-de-inyeccion-electronica": {
   "date": "2026-12-15",
   "hash": "a3cac9099fc3ca47f580065a749e0af0c72caa49"
  },
+ "/servicios/mantencion-del-sistema-de-inyeccion-electronica": {
+  "date": "2026-12-30",
+  "hash": "c4f5b865e71eefeee6360ef70e84c23368656790"
+ },
  "/servicios/mecanica-diesel": {
-  "date": "2026-12-15",
-  "hash": "9921bca26448069fce21606f9ff625ab5dde6014"
+  "date": "2026-12-30",
+  "hash": "addc85fd073732479807c0d0d86960a91d2be367"
+ },
+ "/servicios/mecanica-diesel-domicilio": {
+  "date": "2026-12-30",
+  "hash": "9cc4edb582a2d38e75e89af1c405e130c6239d1b"
  },
  "/servicios/mecanico-24-horas": {
-  "date": "2026-12-15",
-  "hash": "bbcfff2f8ed58d8b04f202d6412b469cb7588c8d"
+  "date": "2026-12-30",
+  "hash": "9b5aeb09a92aca23433fb2504cc2312276216c41"
  },
  "/servicios/mecanico-a-domicilio": {
-  "date": "2026-12-15",
-  "hash": "c6424d49146614b656ac242adb16f977c3d97f64"
+  "date": "2026-12-30",
+  "hash": "299513c811ca9c7701b7f5cf3471c9c097f71c48"
+ },
+ "/servicios/mecanico-de-autos": {
+  "date": "2026-12-30",
+  "hash": "f7e2a1fdc483377fe3ae5c82c129ac285b199229"
  },
  "/servicios/pintura-de-llantas": {
   "date": "2026-12-15",
@@ -695,13 +759,33 @@
   "date": "2026-12-15",
   "hash": "820e90868316c845aa054fdd5a6a2aa6cc8e3339"
  },
+ "/servicios/reparacion-de-alternadores-y-motores-de-arranque": {
+  "date": "2026-12-30",
+  "hash": "f1087195929efbd1529feca9881bcd8af4c14654"
+ },
+ "/servicios/reparacion-de-alzavidrios-y-cierre-centralizado": {
+  "date": "2026-12-30",
+  "hash": "c5ae4819d4f0506c3f14f828f662312d74bcea81"
+ },
+ "/servicios/reparacion-de-direccion-y-suspension": {
+  "date": "2026-12-30",
+  "hash": "26b4100808735fe29e28b7c869c807ea8f473782"
+ },
  "/servicios/reparacion-de-motor": {
-  "date": "2026-12-15",
-  "hash": "36f683e6f1a39c3d340c750fad994ad861a23eec"
+  "date": "2026-12-30",
+  "hash": "716a0389b0adf10ecc17ac0f1aa21f8bf75cf3cd"
+ },
+ "/servicios/revision-de-electroventiladores-y-sistema-termico": {
+  "date": "2026-12-30",
+  "hash": "638a624218b9f40da274693f2ec5069b0adb0778"
  },
  "/servicios/revision-tecnica": {
-  "date": "2026-12-15",
-  "hash": "e1fd0d507fab410b14569358d4ca06ef69c5b8f9"
+  "date": "2026-12-30",
+  "hash": "29fae9a9d2ee61bdf4b82a7ae8a9bbf730e53bf7"
+ },
+ "/servicios/scanner-y-diagnostico-electronico": {
+  "date": "2026-12-30",
+  "hash": "d7b859a4c9aff5c0276d79f5fb84aab7d7c72de2"
  },
  "/servicios/sellado-ceramico": {
   "date": "2026-12-15",
@@ -711,6 +795,18 @@
   "date": "2026-12-15",
   "hash": "ee5dc5901b30defadb71bb81fa99d59cfe5045d5"
  },
+ "/servicios/servicio-y-reparacion-de-frenos": {
+  "date": "2026-12-30",
+  "hash": "0065535deecd50fe2f783c6ff8b6e3b5fd134c94"
+ },
+ "/servicios/servicios-de-aire-acondicionado": {
+  "date": "2026-12-30",
+  "hash": "1e7904953130012cca3194b7908d15c16727384b"
+ },
+ "/servicios/sistemas-de-transmision": {
+  "date": "2026-12-30",
+  "hash": "d7310a68dc823fdb97013c29d74f7f7d07d74ed6"
+ },
  "/servicios/taller-electrico-24-horas": {
   "date": "2026-12-15",
   "hash": "242f0bc51f4016ad6493a8cb49d5fa54d8656edb"
@@ -719,13 +815,17 @@
   "date": "2026-12-15",
   "hash": "30e09c54e8164fdebd03c5a8267c791f0068ad76"
  },
+ "/servicios/trabajos-de-electricidad": {
+  "date": "2026-12-30",
+  "hash": "0f0d1340740a391ff5127110a015a92c2b400a15"
+ },
  "/servicios/transmision-y-cajas-de-cambio": {
-  "date": "2026-12-15",
-  "hash": "b3b25d138ab184b73ca3fce3c44815bc36d049ba"
+  "date": "2026-12-30",
+  "hash": "c3928987842323cbfd7ad0cda4bff5571b16a233"
  },
  "/servicios/tren-delantero": {
-  "date": "2026-12-15",
-  "hash": "a28954b003f7320f02d28c0107269ffa9b95caf5"
+  "date": "2026-12-30",
+  "hash": "3417e6f42b321c43156839182b7420437414637b"
  },
  "/servicios/vidrios-y-parabrisas": {
   "date": "2026-12-15",

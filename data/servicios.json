@@ -1392,6 +1392,576 @@
     "Si el servicio incluye tratamiento hidrofóbico después del pulido",
     "Cuánto tiempo dura el proceso y cuándo se puede conducir"
    ]
+  },
+  {
+   "slug": "bateria",
+   "nombre": "Batería",
+   "grupo": "mecanica",
+   "icon": "fa-car-battery",
+   "resumen": "Diagnóstico, recarga y cambio de batería en Santiago con servicio a domicilio. Revisamos alternador, fugas de corriente y bornes para garantizar arranque rápido y óptimo voltaje.",
+   "senales": [
+    "El auto no da partida o la batería se descarga con frecuencia",
+    "Las luces se atenúan o el tablero muestra bajo voltaje",
+    "Necesitas recargar o cambiar la batería en tu casa o lugar de trabajo"
+   ],
+   "consultar": [
+    "Si prueban la batería y el sistema de carga antes de cambiarla",
+    "Si incluyen la instalación y el retiro de la batería antigua",
+    "Cuánto demora la visita a domicilio y qué zonas cubren"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247",
+    "electro-mecanico-a-domicilio",
+    "laminas-de-seguridad",
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "cambio-de-aceite-domicilio",
+   "nombre": "Cambio de aceite",
+   "grupo": "mecanica",
+   "icon": "fa-oil-can",
+   "resumen": "Cambio de aceite y filtro de motor en Santiago con servicio a domicilio. Utilizamos lubricantes y filtros según pauta del fabricante para alargar la vida útil de tu motor.",
+   "senales": [
+    "Se cumplió el kilometraje o el plazo indicado para el próximo cambio",
+    "El aceite se ve oscuro o el nivel está bajo",
+    "Quieres hacer la mantención sin llevar el auto al taller"
+   ],
+   "consultar": [
+    "Qué viscosidad y tipo de filtro corresponde a tu motor",
+    "Si el precio incluye aceite, filtro y mano de obra",
+    "Si revisan otros niveles y filtros durante la visita"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247",
+    "dr-mecanico-automotriz",
+    "electro-mecanico-a-domicilio"
+   ]
+  },
+  {
+   "slug": "filtros-de-aire-acondicionado",
+   "nombre": "Cambio de filtros de A/A y ventilación de autos",
+   "grupo": "mecanica",
+   "icon": "fa-wind",
+   "resumen": "Reemplazo de filtro de polen y sanitización del aire en Santiago con servicio a domicilio. Eliminamos malos olores, polvo y bacterias para un flujo de aire limpio en la cabina.",
+   "senales": [
+    "Sale mal olor por las rejillas de ventilación",
+    "El flujo de aire de la calefacción o del aire acondicionado está débil",
+    "Hay polvo o síntomas de alergia al viajar en el auto"
+   ],
+   "consultar": [
+    "Si incluyen filtro de polen y sanitización de ductos",
+    "Cada cuánto conviene cambiarlo según el uso del auto",
+    "Si el servicio se puede hacer en la calle o requiere enchufe"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247",
+    "dr-mecanico-automotriz",
+    "electro-mecanico-a-domicilio",
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "diagnostico-de-automoviles",
+   "nombre": "Diagnóstico de automóviles",
+   "grupo": "mecanica",
+   "icon": "fa-laptop-medical",
+   "resumen": "Scanner computarizado profesional en Santiago con servicio a domicilio. Lectura y borrado de códigos Check Engine, análisis de sensores en vivo y diagnóstico certero en terreno.",
+   "senales": [
+    "Se encendió la luz Check Engine o alguna alerta en el tablero",
+    "El auto presenta tirones, fallas intermitentes o consumo elevado",
+    "Necesitas revisar el vehículo antes de comprarlo o viajar"
+   ],
+   "consultar": [
+    "Si entregan un informe con los códigos encontrados",
+    "Si el diagnóstico incluye prueba de sensores en vivo",
+    "Si el valor del escaneo se descuenta si contratas la reparación"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247",
+    "car-wash-hn-autolavado-en-santiago",
+    "laminas-de-seguridad",
+    "dr-mecanico-automotriz",
+    "electro-mecanico-a-domicilio"
+   ]
+  },
+  {
+   "slug": "electricidad",
+   "nombre": "Electricidad",
+   "grupo": "mecanica",
+   "icon": "fa-bolt",
+   "resumen": "Reparación de sistemas eléctricos automotrices en Santiago con servicio a domicilio: alternadores, motores de partida, fusibles, cableados y solución de cortocircuitos.",
+   "senales": [
+    "El auto no parte o la batería se descarga sin motivo aparente",
+    "Alguna función eléctrica dejó de funcionar o hay fusibles que se queman",
+    "Hueles a quemado o ves chispas en el cableado"
+   ],
+   "consultar": [
+    "Si revisan el sistema de carga y partida antes de cambiar piezas",
+    "Si trabajan con cableados, fusibles y relays en terreno",
+    "Si garantizan la reparación y cuánto demora la visita"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247",
+    "electro-mecanico-a-domicilio",
+    "llanocar-cl-mecanico-a-domicilio",
+    "laminas-de-seguridad"
+   ]
+  },
+  {
+   "slug": "frenos",
+   "nombre": "Frenos",
+   "grupo": "mecanica",
+   "icon": "fa-circle-stop",
+   "resumen": "Inspección y cambio de pastillas, balatas y discos en Santiago con servicio a domicilio. Purgado de líquido de frenos para asegurar máxima respuesta, agarre y seguridad al frenar.",
+   "senales": [
+    "El pedal se siente blando, largo o esponjoso",
+    "Se escucha un chirrido o rechinido al frenar",
+    "El auto se desvía o vibra al frenar"
+   ],
+   "consultar": [
+    "Si el precio incluye pastillas, discos y mano de obra",
+    "Si realizan purgado de líquido y revisión de sensores ABS",
+    "Si pueden atender en tu casa o necesitas llevar el auto a taller"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247",
+    "car-wash-hn-autolavado-en-santiago",
+    "laminas-de-seguridad",
+    "dr-mecanico-automotriz",
+    "electro-mecanico-a-domicilio"
+   ]
+  },
+  {
+   "slug": "reparacion-de-direccion-y-suspension",
+   "nombre": "Reparación de dirección y suspensión",
+   "grupo": "mecanica",
+   "icon": "fa-car-burst",
+   "resumen": "Cambio y mantención de amortiguadores, bandejas, rótulas y terminales en Santiago con servicio a domicilio. Elimina ruidos molestos y mejora la estabilidad de tu auto.",
+   "senales": [
+    "Se escuchan golpes o rechinidos al pasar por baches",
+    "El auto se siente inestable o desvía en la carretera",
+    "Las llantas se gastan de forma despareja"
+   ],
+   "consultar": [
+    "Si revisan amortiguadores, rótulas, bandejas y terminales",
+    "Si incluyen alineación o te derivan para hacerla",
+    "Si el trabajo se puede hacer en tu domicilio o requiere elevador"
+   ],
+   "negocios": [
+    "llanocar-cl-mecanico-a-domicilio",
+    "dr-mecanico-automotriz",
+    "mecanico-a-domicilio-247"
+   ]
+  },
+  {
+   "slug": "aire-acondicionado-reparacion",
+   "nombre": "Aire acondicionado",
+   "grupo": "mecanica",
+   "icon": "fa-snowflake",
+   "resumen": "Reparación, prueba de vacío y recarga de gas para aire acondicionado en Santiago con servicio a domicilio. Dejamos el sistema de climatización enfriando al 100%.",
+   "senales": [
+    "El aire enfría poco o solo sale aire tibio",
+    "Hay fugas de gas o mal olor al encender el aire",
+    "El compresor no conecta o hace ruidos extraños"
+   ],
+   "consultar": [
+    "Si hacen prueba de vacío antes de recargar el gas",
+    "Si el precio incluye detección de fugas y mano de obra",
+    "Qué tipo de refrigerante utiliza tu vehículo"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247",
+    "laminas-de-seguridad",
+    "car-wash-hn-autolavado-en-santiago",
+    "dr-mecanico-automotriz",
+    "electro-mecanico-a-domicilio"
+   ]
+  },
+  {
+   "slug": "autos-automaticos",
+   "nombre": "Autos automáticos",
+   "grupo": "mecanica",
+   "icon": "fa-gears",
+   "resumen": "Diagnóstico electromecánico para cajas automáticas en Santiago con servicio a domicilio. Escaneo de transmisión, revisión de solenoides, fugas de fluido y mantención preventiva.",
+   "senales": [
+    "La caja patina, tira golpes o tarda en cambiar de marcha",
+    "Se enciende la luz de falla de transmisión",
+    "Hay manchas o fugas de aceite de caja bajo el auto"
+   ],
+   "consultar": [
+    "Si escanean la transmisión y revisan solenoides y fluido",
+    "Si ofrecen cambio de aceite de caja según el kilometraje",
+    "Si el diagnóstico puede hacerse en tu domicilio o en taller"
+   ],
+   "negocios": [
+    "llanocar-cl-mecanico-a-domicilio",
+    "dr-mecanico-automotriz",
+    "mecanico-a-domicilio-247"
+   ]
+  },
+  {
+   "slug": "mecanica-diesel-domicilio",
+   "nombre": "Mecánica diésel",
+   "grupo": "mecanica",
+   "icon": "fa-gas-pump",
+   "resumen": "Diagnóstico y mantenimiento para motores diésel en Santiago con servicio a domicilio: inyección electrónica, calentadores, filtros de combustible y sensores de motor.",
+   "senales": [
+    "El motor diésel cuesta partir en frío o echa humo",
+    "Se encendió la luz de falla o hay pérdida de potencia",
+    "Toca mantención de filtros y sistema de inyección"
+   ],
+   "consultar": [
+    "Si trabajan con inyección electrónica y sensores diésel",
+    "Si revisan calentadores y filtros de combustible",
+    "Si cuentan con equipo para diagnóstico en terreno"
+   ],
+   "negocios": [
+    "llanocar-cl-mecanico-a-domicilio",
+    "dr-mecanico-automotriz",
+    "mecanico-a-domicilio-247"
+   ]
+  },
+  {
+   "slug": "mecanico-de-autos",
+   "nombre": "Mecánico de autos",
+   "grupo": "mecanica",
+   "icon": "fa-screwdriver-wrench",
+   "resumen": "Servicio integral de mecánica y electromecánica en Santiago con servicio a domicilio. Mantenciones por kilometraje, revisiones preventivas y reparaciones multimarca garantizadas.",
+   "senales": [
+    "Necesitas una mantención completa por kilometraje",
+    "El auto presenta fallas o ruidos que no sabes identificar",
+    "Quieres una revisión preventiva antes de un viaje"
+   ],
+   "consultar": [
+    "Si la atención es a domicilio en tu comuna",
+    "Si entregan garantía por los trabajos realizados",
+    "Qué incluye la mantención preventiva y cada cuánto hacerla"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247",
+    "llanocar-cl-mecanico-a-domicilio",
+    "dr-mecanico-automotriz",
+    "electro-mecanico-a-domicilio"
+   ]
+  },
+  {
+   "slug": "sistemas-de-transmision",
+   "nombre": "Reparación y mantenimiento de sistemas de transmisión",
+   "grupo": "mecanica",
+   "icon": "fa-gears",
+   "resumen": "Diagnóstico de cajas manuales y automáticas en Santiago con servicio a domicilio: cambio de embrague, homocinéticas, fuelles y fluido para cambios suaves y seguros.",
+   "senales": [
+    "Se escuchan ruidos o golpes al cambiar de marcha",
+    "El embrague patina o el pedal está muy alto o bajo",
+    "Hay pérdidas de grasa en fuelles u homocinéticas"
+   ],
+   "consultar": [
+    "Si revisan embrague, homocinéticas y fuelles antes de reparar",
+    "Si el cambio de fluido está incluido en el servicio",
+    "Si el trabajo se puede hacer a domicilio o requiere taller"
+   ],
+   "negocios": [
+    "llanocar-cl-mecanico-a-domicilio",
+    "dr-mecanico-automotriz",
+    "mecanico-a-domicilio-247"
+   ]
+  },
+  {
+   "slug": "servicios-de-aire-acondicionado",
+   "nombre": "Servicios de A/A",
+   "grupo": "mecanica",
+   "icon": "fa-snowflake",
+   "resumen": "Mantención integral de climatización en Santiago con servicio a domicilio: revisión de compresores, condensadores, presostatos y carga de gas con control de presión.",
+   "senales": [
+    "El equipo enfría de forma irregular o pierde potencia",
+    "Nunca le han hecho mantención al sistema de climatización",
+    "Quieres revisar el sistema antes del verano"
+   ],
+   "consultar": [
+    "Si miden presiones antes y después de la carga de gas",
+    "Si revisan compresor, condensador y presostatos",
+    "Si ofrecen mantención preventiva a domicilio"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247",
+    "laminas-de-seguridad",
+    "car-wash-hn-autolavado-en-santiago",
+    "dr-mecanico-automotriz",
+    "electro-mecanico-a-domicilio"
+   ]
+  },
+  {
+   "slug": "servicio-y-reparacion-de-frenos",
+   "nombre": "Servicio y reparación de frenos",
+   "grupo": "mecanica",
+   "icon": "fa-circle-stop",
+   "resumen": "Mantenimiento completo de frenos en Santiago con servicio a domicilio: cambio de pastillas, ajuste de freno de mano y diagnóstico electrónico para sensores ABS y ESP.",
+   "senales": [
+    "Frena con ruido, vibración o el pedal está blando",
+    "El freno de mano no retiene bien el auto",
+    "Se encendió la luz de ABS o ESP en el tablero"
+   ],
+   "consultar": [
+    "Si incluyen pastillas, discos y ajuste de freno de mano",
+    "Si diagnostican sensores ABS y ESP con scanner",
+    "Si revisan el líquido de frenos y realizan purgado"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247",
+    "car-wash-hn-autolavado-en-santiago",
+    "laminas-de-seguridad",
+    "dr-mecanico-automotriz",
+    "electro-mecanico-a-domicilio"
+   ]
+  },
+  {
+   "slug": "trabajos-de-electricidad",
+   "nombre": "Trabajos de electricidad",
+   "grupo": "mecanica",
+   "icon": "fa-plug-circle-bolt",
+   "resumen": "Reparación de alzavidrios, cierre centralizado, alarmas, GPS y cableado en Santiago con servicio a domicilio. Atención técnica profesional directa en la puerta de tu hogar.",
+   "senales": [
+    "Los alzavidrios o el cierre centralizado fallan",
+    "Necesitas instalar alarmas, GPS o accesorios eléctricos",
+    "Hay cortocircuitos o cableado en mal estado"
+   ],
+   "consultar": [
+    "Si instalan y reparan alarmas, GPS y cierre centralizado",
+    "Si el trabajo se realiza en tu casa o lugar de trabajo",
+    "Si entregan garantía por la instalación o reparación"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247",
+    "electro-mecanico-a-domicilio",
+    "llanocar-cl-mecanico-a-domicilio",
+    "laminas-de-seguridad"
+   ]
+  },
+  {
+   "slug": "scanner-y-diagnostico-electronico",
+   "nombre": "Scanner y diagnóstico electrónico automotriz",
+   "grupo": "mecanica",
+   "icon": "fa-laptop-medical",
+   "resumen": "Diagnóstico computarizado avanzado en Santiago con servicio a domicilio. Lectura y borrado de códigos Check Engine, ABS y Airbag, monitoreo de sensores en vivo y reseteo de fallas.",
+   "senales": [
+    "Se encendió Check Engine, ABS o Airbag",
+    "El auto tiene fallas intermitentes o consumo alto",
+    "Necesitas borrar códigos y verificar sensores en vivo"
+   ],
+   "consultar": [
+    "Si leen y borran códigos de Check Engine, ABS y Airbag",
+    "Si entregan detalle de los códigos y sensores monitoreados",
+    "Si el diagnóstico incluye reseteo de fallas y prueba en ruta"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247",
+    "car-wash-hn-autolavado-en-santiago",
+    "laminas-de-seguridad",
+    "dr-mecanico-automotriz",
+    "electro-mecanico-a-domicilio"
+   ]
+  },
+  {
+   "slug": "reparacion-de-alternadores-y-motores-de-arranque",
+   "nombre": "Reparación de alternadores y motores de arranque",
+   "grupo": "mecanica",
+   "icon": "fa-car-battery",
+   "resumen": "Solución a fallas de arranque y carga eléctrica en Santiago con servicio a domicilio. Reparación y cambio de carbones, placas rectificadoras, bendix, relays y solenoides en terreno.",
+   "senales": [
+    "El auto no da partida o solo hace clic al girar la llave",
+    "La batería se descarga porque el alternador no carga",
+    "Hay ruidos metálicos en el motor de arranque"
+   ],
+   "consultar": [
+    "Si prueban alternador y motor de partida antes de reparar",
+    "Si cuentan con repuestos o deben traerlos aparte",
+    "Si la reparación se hace en terreno o retiran la pieza"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247",
+    "electro-mecanico-a-domicilio",
+    "laminas-de-seguridad",
+    "car-wash-hn-autolavado-en-santiago"
+   ]
+  },
+  {
+   "slug": "deteccion-de-fugas-de-corriente-y-cortocircuitos",
+   "nombre": "Detección de fugas de corriente y cortocircuitos",
+   "grupo": "mecanica",
+   "icon": "fa-battery-quarter",
+   "resumen": "Revisión técnica de consumos que descargan la batería en Santiago con servicio a domicilio. Detección de cortocircuitos, reparación de ramales de cableado y cajas de fusibles.",
+   "senales": [
+    "La batería se descarga de un día para otro",
+    "Se queman fusibles o huele a quemado en el cableado",
+    "Algún equipo queda consumiendo corriente con el auto apagado"
+   ],
+   "consultar": [
+    "Si miden el consumo parásito con instrumentos",
+    "Si reparan el cableado o la caja de fusibles en terreno",
+    "Cuánto demora encontrar y corregir la fuga"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247",
+    "electro-mecanico-a-domicilio",
+    "dr-mecanico-automotriz"
+   ]
+  },
+  {
+   "slug": "mantencion-del-sistema-de-inyeccion-electronica",
+   "nombre": "Mantención del sistema de inyección electrónica",
+   "grupo": "mecanica",
+   "icon": "fa-gas-pump",
+   "resumen": "Diagnóstico electromecánico de inyectores, cuerpo de aceleración, bomba de bencina y sensores MAF/MAP en Santiago con servicio a domicilio para optimizar consumo y potenciar el rendimiento.",
+   "senales": [
+    "El auto consume más combustible de lo normal",
+    "Tiene ralentí inestable, tirones o pérdida de potencia",
+    "Se encendió una falla relacionada con inyección o mezcla"
+   ],
+   "consultar": [
+    "Si limpian inyectores, cuerpo de aceleración y mariposa",
+    "Si revisan bomba de bencina y sensores MAF/MAP",
+    "Si el servicio incluye escaneo y prueba de funcionamiento"
+   ],
+   "negocios": [
+    "electro-mecanico-a-domicilio",
+    "mecanico-a-domicilio-247",
+    "dr-mecanico-automotriz"
+   ]
+  },
+  {
+   "slug": "reparacion-de-alzavidrios-y-cierre-centralizado",
+   "nombre": "Reparación de alzavidrios y cierre centralizado",
+   "grupo": "mecanica",
+   "icon": "fa-window-maximize",
+   "resumen": "Solución rápida para botoneras rotas, motores elevavidrios trabados y fallas de cierre centralizado en Santiago con servicio a domicilio directo en tu casa o lugar de trabajo.",
+   "senales": [
+    "El alzavidrio no sube, no baja o se queda trabado",
+    "La botonera no responde o el cierre centralizado no acciona",
+    "Se escucha el motor pero la ventanilla no se mueve"
+   ],
+   "consultar": [
+    "Si reparan botonera, motor y mecanismo en terreno",
+    "Si revisan el cableado del cierre centralizado",
+    "Si cuentan con repuestos para tu modelo de auto"
+   ],
+   "negocios": [
+    "car-wash-hn-autolavado-en-santiago",
+    "electro-mecanico-a-domicilio",
+    "llanocar-cl-mecanico-a-domicilio"
+   ]
+  },
+  {
+   "slug": "diagnostico-y-reparacion-de-luces-automotrices",
+   "nombre": "Diagnóstico y reparación de luces automotrices",
+   "grupo": "mecanica",
+   "icon": "fa-lightbulb",
+   "resumen": "Reparación de focos principales, neblineros, luces de freno y cableados en Santiago con servicio a domicilio. Instalación y adaptación de sistemas LED con relays de protección.",
+   "senales": [
+    "Una o más luces no encienden o parpadean",
+    "Quieres instalar o adaptar luces LED",
+    "Hay fallas en luces de freno, neblineros o intermitentes"
+   ],
+   "consultar": [
+    "Si revisan cableado, fusibles y relays antes de cambiar focos",
+    "Si instalan LED con relays de protección",
+    "Si el trabajo se realiza a domicilio y cuánto demora"
+   ],
+   "negocios": [
+    "laminas-de-seguridad",
+    "car-wash-hn-autolavado-en-santiago",
+    "electro-mecanico-a-domicilio"
+   ]
+  },
+  {
+   "slug": "diagnostico-de-sensores-abs-y-esp",
+   "nombre": "Diagnóstico de sensores ABS y control de estabilidad (ESP)",
+   "grupo": "mecanica",
+   "icon": "fa-triangle-exclamation",
+   "resumen": "Inspección técnica de cableados y sensores de velocidad de rueda para frenos ABS en Santiago con servicio a domicilio, garantizando frenado seguro y borrado de testigos en tablero.",
+   "senales": [
+    "La luz de ABS o ESP está encendida en el tablero",
+    "El pedal de freno vibra o el auto pierde estabilidad al frenar",
+    "Hay fallas eléctricas en una rueda o sensor"
+   ],
+   "consultar": [
+    "Si escanean el módulo ABS/ESP y prueban sensores de rueda",
+    "Si revisan cableados y conectores en cada rueda",
+    "Si incluyen borrado de testigos después de reparar"
+   ],
+   "negocios": [
+    "electro-mecanico-a-domicilio",
+    "mecanico-a-domicilio-247",
+    "dr-mecanico-automotriz"
+   ]
+  },
+  {
+   "slug": "revision-de-electroventiladores-y-sistema-termico",
+   "nombre": "Revisión de electroventiladores y sistema térmico",
+   "grupo": "mecanica",
+   "icon": "fa-temperature-half",
+   "resumen": "Diagnóstico de relay de ventilador, bulbos de temperatura y resistencias en Santiago con servicio a domicilio para prevenir sobrecalentamientos y proteger la vida de tu motor.",
+   "senales": [
+    "La aguja de temperatura sube más de lo normal",
+    "El electroventilador no gira o gira siempre a máxima velocidad",
+    "Hay pérdida de refrigerante o el motor se sobrecalienta en tacos"
+   ],
+   "consultar": [
+    "Si prueban relay, electroventilador y bulbos de temperatura",
+    "Si revisan fugas y estado del sistema de refrigeración",
+    "Si el diagnóstico se realiza a domicilio con equipo de prueba"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247",
+    "electro-mecanico-a-domicilio",
+    "dr-mecanico-automotriz"
+   ]
+  },
+  {
+   "slug": "instalacion-de-camaras-de-retroceso-y-accesorios",
+   "nombre": "Instalación de cámaras de retroceso y accesorios",
+   "grupo": "mecanica",
+   "icon": "fa-camera",
+   "resumen": "Montaje limpio y profesional de radios touch, cámaras de retroceso y sensores de estacionamiento en Santiago con servicio a domicilio, integrados al cableado original.",
+   "senales": [
+    "Quieres instalar una cámara de retroceso o sensor de estacionamiento",
+    "Necesitas cambiar o instalar una radio touch",
+    "Buscas una instalación prolija integrada al cableado original"
+   ],
+   "consultar": [
+    "Si instalan radios touch, cámaras y sensores a domicilio",
+    "Si la instalación respeta el cableado original del auto",
+    "Si incluyen garantía y pruebas de funcionamiento"
+   ],
+   "negocios": [
+    "car-wash-hn-autolavado-en-santiago",
+    "laminas-de-seguridad",
+    "electro-mecanico-a-domicilio"
+   ]
+  },
+  {
+   "slug": "diagnostico-con-escaner-automotriz-computarizado",
+   "nombre": "Diagnóstico con Escáner Automotriz Computarizado",
+   "grupo": "mecanica",
+   "icon": "fa-laptop-medical",
+   "resumen": "Lectura y borrado de códigos de falla (DTC), revisión de parámetros en tiempo real, apagado de luz Check Engine y diagnóstico de sensores y módulos electrónicos directo en tu ubicación.",
+   "senales": [
+    "Se encendió la luz Check Engine o hay códigos de falla pendientes",
+    "El auto presenta fallas eléctricas o electrónicas intermitentes",
+    "Necesitas revisar parámetros en tiempo real antes de reparar"
+   ],
+   "consultar": [
+    "Si entregan los códigos DTC y el detalle de cada uno",
+    "Si revisan sensores y módulos electrónicos con scanner",
+    "Si el diagnóstico se hace en tu ubicación y cuánto dura"
+   ],
+   "negocios": [
+    "mecanico-a-domicilio-247",
+    "car-wash-hn-autolavado-en-santiago",
+    "laminas-de-seguridad",
+    "dr-mecanico-automotriz",
+    "electro-mecanico-a-domicilio"
+   ]
   }
  ]
 }

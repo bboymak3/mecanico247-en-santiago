@@ -4,7 +4,7 @@ export const STATIC_PAGES = [
     "path": "/",
     "changefreq": "daily",
     "priority": "1.0",
-    "lastmod": "2026-12-15",
+    "lastmod": "2026-12-30",
     "images": [
       {
         "loc": "/images/og-image.jpg",
@@ -50,67 +50,67 @@ export const STATIC_PAGES = [
     "path": "/servicios/",
     "changefreq": "weekly",
     "priority": "0.9",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/servicios/mecanico-a-domicilio",
     "changefreq": "monthly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/servicios/mecanico-24-horas",
     "changefreq": "monthly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/servicios/cambio-de-aceite",
     "changefreq": "monthly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/servicios/cambio-de-frenos",
     "changefreq": "monthly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/servicios/embragues-y-distribucion",
     "changefreq": "monthly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/servicios/tren-delantero",
     "changefreq": "monthly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/servicios/inspeccion-mecanica",
     "changefreq": "monthly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/servicios/mantencion-automotriz",
     "changefreq": "monthly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/servicios/aire-acondicionado",
     "changefreq": "monthly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/servicios/revision-tecnica",
     "changefreq": "monthly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/servicios/electromecanico-a-domicilio",
@@ -410,25 +410,25 @@ export const STATIC_PAGES = [
     "path": "/servicios/mecanica-diesel",
     "changefreq": "monthly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/servicios/transmision-y-cajas-de-cambio",
     "changefreq": "monthly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/servicios/reparacion-de-motor",
     "changefreq": "monthly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/servicios/compresion-de-motor",
     "changefreq": "monthly",
     "priority": "0.8",
-    "lastmod": "2026-12-15"
+    "lastmod": "2026-12-30"
   },
   {
     "path": "/servicios/pulido-de-vidrios",
@@ -437,388 +437,538 @@ export const STATIC_PAGES = [
     "lastmod": "2026-12-15"
   },
   {
+    "path": "/servicios/aire-acondicionado-reparacion",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-30"
+  },
+  {
+    "path": "/servicios/autos-automaticos",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-30"
+  },
+  {
+    "path": "/servicios/bateria",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-30"
+  },
+  {
+    "path": "/servicios/cambio-de-aceite-domicilio",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-30"
+  },
+  {
+    "path": "/servicios/deteccion-de-fugas-de-corriente-y-cortocircuitos",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-30"
+  },
+  {
+    "path": "/servicios/diagnostico-con-escaner-automotriz-computarizado",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-30"
+  },
+  {
+    "path": "/servicios/diagnostico-de-automoviles",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-30"
+  },
+  {
+    "path": "/servicios/diagnostico-de-sensores-abs-y-esp",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-30"
+  },
+  {
+    "path": "/servicios/diagnostico-y-reparacion-de-luces-automotrices",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-30"
+  },
+  {
+    "path": "/servicios/electricidad",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-30"
+  },
+  {
+    "path": "/servicios/filtros-de-aire-acondicionado",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-30"
+  },
+  {
+    "path": "/servicios/frenos",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-30"
+  },
+  {
+    "path": "/servicios/instalacion-de-camaras-de-retroceso-y-accesorios",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-30"
+  },
+  {
+    "path": "/servicios/mantencion-del-sistema-de-inyeccion-electronica",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-30"
+  },
+  {
+    "path": "/servicios/mecanica-diesel-domicilio",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-30"
+  },
+  {
+    "path": "/servicios/mecanico-de-autos",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-30"
+  },
+  {
+    "path": "/servicios/reparacion-de-alternadores-y-motores-de-arranque",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-30"
+  },
+  {
+    "path": "/servicios/reparacion-de-alzavidrios-y-cierre-centralizado",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-30"
+  },
+  {
+    "path": "/servicios/reparacion-de-direccion-y-suspension",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-30"
+  },
+  {
+    "path": "/servicios/revision-de-electroventiladores-y-sistema-termico",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-30"
+  },
+  {
+    "path": "/servicios/scanner-y-diagnostico-electronico",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-30"
+  },
+  {
+    "path": "/servicios/servicio-y-reparacion-de-frenos",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-30"
+  },
+  {
+    "path": "/servicios/servicios-de-aire-acondicionado",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-30"
+  },
+  {
+    "path": "/servicios/sistemas-de-transmision",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-30"
+  },
+  {
+    "path": "/servicios/trabajos-de-electricidad",
+    "changefreq": "monthly",
+    "priority": "0.8",
+    "lastmod": "2026-12-30"
+  },
+  {
     "path": "/blog/laminas-de-seguridad-en-4x4-suzuki-jimny-y-jeep-wrangler",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-11-20"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/laminas-de-seguridad-8-o-12-micras-toyota-hilux-y-rav4",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-11-20"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/limpieza-de-tapiceria-hyundai-tucson-antes-y-despues",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-11-20"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/recarga-de-aire-acondicionado-a-domicilio-como-lo-hacemos",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-11-20"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/vinilos-graficas-personalizadas-jimny-y-proteccion-zocalos-rubicon",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-11-20"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/polarizado-nanoceramico-bmw-550i-retiro-y-medicion",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-11-20"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/laminas-de-seguridad-a-domicilio-maipu-y-conchali",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-11-20"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/pintura-de-llantas-negro-satinado-jeep-patriot",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-11-20"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/cambio-de-optico-a-domicilio-exeed-lx-lo-barnechea",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-11-20"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/cambio-de-parabrisas-bmw-218-paso-a-paso",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-11-20"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/como-funciona-un-motor",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-11-18"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/extraccion-de-humedad-en-alfombra-de-auto",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-11-15"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/cada-cuanto-lavar-el-auto-en-santiago",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-11-09"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/lavado-a-mano-vs-autolavado-automatico",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-11-06"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/se-puede-lavar-el-motor-del-auto-con-agua",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-11-03"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/limpieza-de-tapiz-de-auto-manchas-y-olores",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-10-30"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/el-motor-y-sus-componentes",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-10-27"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/lavado-en-seco-de-autos-raya-la-pintura",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-10-27"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/lavado-a-vapor-de-autos-ventajas",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-10-24"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/pulido-y-encerado-de-autos-diferencias",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-10-21"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/gps-para-auto-con-corta-corriente",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-10-18"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/que-hace-un-electromecanico-automotriz",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-10-15"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/precio-lavado-de-autos-que-influye",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-10-12"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/cuidado-de-los-componentes-del-motor",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-09-15"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/tecnologias-del-motor-de-combustion",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-08-11"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/sistema-de-distribucion",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-07-14"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/mando-de-distribucion",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-06-09"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/distribucion-sincronizada",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-05-12"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/transmision-y-distribucion",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-04-07"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/tipos-de-transmision",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-03-03"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/embrague",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-02-10"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/frenos-seguridad",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2026-01-20"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/mantenimiento-de-frenos",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2025-12-09"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/mantencion-preventiva",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2025-11-25"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/revision-tecnica-fallas",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2025-11-04"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/revision-tecnica-rechazos",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2025-10-14"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/como-elegir-refrigerante",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2025-09-16"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/altas-temperaturas",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2025-08-19"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/esenciales-de-invierno",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2025-07-15"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/proteger-el-vehiculo-del-invierno",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2025-06-17"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/mantencion-en-invierno",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2025-05-20"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/verano-y-vacaciones",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2025-04-22"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/inundaciones",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2025-03-18"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/sistema-electronico",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2025-02-11"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/repuestos-de-alto-impacto",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2025-01-14"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/piezas-mas-caras",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2024-12-10"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/grabado-de-patente",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2024-11-12"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/robos-de-vehiculos",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2024-10-15"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/necesidades-del-taller",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2024-09-17"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/servicios-automotrices-especializados",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2024-08-13"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/checklist-revision-vehiculo",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2024-07-09"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/auto-chocado-que-hacer-y-como-trasladarlo",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2024-06-28"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/auto-se-queda-en-la-calle-que-hacer",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2024-06-24"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/auto-sobrecalentado-en-un-taco-que-hacer",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2024-06-20"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/algunos-tips-que-te-ayudaran-a-superar-estos-dias-frios",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2024-06-16"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/cuanto-cuesta-una-grua-en-santiago",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2024-06-16"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/grua-de-plataforma-o-grua-con-gancho",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2024-06-12"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/mudar-un-vehiculo-a-otra-ciudad",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2024-06-08"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/bieleta-de-alta-tecnologia-de-ctr",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2024-06-04"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/trasladar-maquinaria-liviana-en-santiago",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2024-06-04"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/como-elegir-el-camion-adecuado-segun-su-motor",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2024-05-23"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/el-cuidado-del-vehiculo-en-cuarentena",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2024-03-28"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/la-rotula-ctr",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2024-02-13"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/blog/los-otros-detalles-que-no-pueden-faltar-en-nuestra-revision",
     "changefreq": "monthly",
     "priority": "0.7",
-    "lastmod": "2024-01-24"
+    "lastmod": "2026-12-15"
   },
   {
     "path": "/comunas/santiago",

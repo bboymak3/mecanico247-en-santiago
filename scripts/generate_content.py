@@ -1505,7 +1505,7 @@ def home_servicios():
     cards = []
     for g in SERV["grupos"]:
         items = [x for x in SERVICIOS_LIST if x["grupo"] == g["slug"]]
-        chips = "".join(f'<a class="chip" href="/servicios/{x["slug"]}">{e(x["nombre"])}</a>' for x in items[:5])
+        chips = "".join(f'<a class="chip" href="/servicios/{x["slug"]}">{e(x["nombre"])}</a>' for x in items)
         cards.append(f"""<div class="srv-home-card">
   <h3><i class="fas {g['icon']}"></i> {e(g['nombre'])}</h3>
   <p>{e(g['descripcion'])}</p>
