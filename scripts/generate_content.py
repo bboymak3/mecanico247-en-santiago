@@ -1411,7 +1411,7 @@ def servicios_index():
 <section class="page-hero">
   <div class="container">
     {crumbs([('Inicio', '/'), ('Servicios', '')])}
-    <span class="kicker"><i class="fas fa-screwdriver-wrench"></i> Servicios del directorio</span>
+    <span class="kicker"><i class="fas fa-screwdriver-wrench"></i> Servicios de mecánica a domicilio que ofrecemos en la Región Metropolitana y sus comunas</span>
     <h1>Servicios mecánicos, electromecánicos y de autolavado en Santiago</h1>
     <p class="lead">{len(SERVICIOS_LIST)} servicios que ofrecen los negocios del directorio. Cada uno tiene su propia página con qué es, cuándo lo necesitas y los negocios que lo realizan.</p>
     <div class="page-actions">
@@ -1436,7 +1436,7 @@ def servicios_index():
 """
     schema = [
         breadcrumb_schema([("Inicio", "/"), ("Servicios", "/servicios/")]),
-        {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Servicios del directorio",
+        {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Servicios de mecánica a domicilio que ofrecemos en la Región Metropolitana y sus comunas",
          "url": ORIGIN + "/servicios/", "isPartOf": {"@type": "WebSite", "name": SITE, "url": ORIGIN + "/"}},
         {"@context": "https://schema.org", "@type": "ItemList",
          "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["nombre"],
@@ -1550,7 +1550,7 @@ def home_servicios():
   <div class="container">
     <div class="section-header">
       <div>
-        <h2><i class="fas fa-screwdriver-wrench"></i> Servicios del directorio</h2>
+        <h2><i class="fas fa-screwdriver-wrench"></i> Servicios de mecánica a domicilio que ofrecemos en la Región Metropolitana y sus comunas</h2>
         <p>{len(SERVICIOS_LIST)} servicios, cada uno con su página y los negocios que lo ofrecen</p>
       </div>
       <a href="/servicios/" class="link-more">Ver todos los servicios <i class="fas fa-arrow-right"></i></a>
